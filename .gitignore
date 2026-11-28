@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.deps/
+.uv-cache/
+models_cache/
+results/
+.DS_Store
+data/.manifest.lock
+data/acquisition/
+data/clips/

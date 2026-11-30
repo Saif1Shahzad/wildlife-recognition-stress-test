@@ -1,0 +1,329 @@
+{
+  "african elephant": {
+    "common": "african elephant",
+    "scientific": "Loxodonta",
+    "synonyms": [
+      "Loxodonta"
+    ]
+  },
+  "baird's tapir": {
+    "common": "baird's tapir",
+    "scientific": "Tapirus bairdii",
+    "synonyms": [
+      "Tapirus bairdii"
+    ]
+  },
+  "bird": {
+    "common": "bird",
+    "scientific": null,
+    "synonyms": []
+  },
+  "blue duiker": {
+    "common": "blue duiker",
+    "scientific": "Philantomba monticola",
+    "synonyms": [
+      "Philantomba monticola"
+    ]
+  },
+  "capuchin monkey": {
+    "common": "capuchin monkey",
+    "scientific": null,
+    "synonyms": []
+  },
+  "chimpanzee": {
+    "common": "chimpanzee",
+    "scientific": "Pan troglodytes",
+    "synonyms": [
+      "Pan troglodytes"
+    ]
+  },
+  "collared peccary": {
+    "common": "collared peccary",
+    "scientific": "Dicotyles tajacu",
+    "synonyms": [
+      "Dicotyles tajacu"
+    ]
+  },
+  "common opossum": {
+    "common": "common opossum",
+    "scientific": "Didelphis marsupialis",
+    "synonyms": [
+      "Didelphis marsupialis"
+    ]
+  },
+  "cow": {
+    "common": "cow",
+    "scientific": "Bos taurus",
+    "synonyms": [
+      "Bos taurus"
+    ]
+  },
+  "crab-eating raccoon": {
+    "common": "crab-eating raccoon",
+    "scientific": "Procyon cancrivorus",
+    "synonyms": [
+      "Procyon cancrivorus"
+    ]
+  },
+  "crested guan": {
+    "common": "crested guan",
+    "scientific": "Penelope purpurascens",
+    "synonyms": [
+      "Penelope purpurascens"
+    ]
+  },
+  "dog": {
+    "common": "dog",
+    "scientific": "Canis lupus familiaris",
+    "synonyms": [
+      "Canis lupus familiaris"
+    ]
+  },
+  "dove": {
+    "common": "dove",
+    "scientific": null,
+    "synonyms": []
+  },
+  "four-eyed opossum": {
+    "common": "four-eyed opossum",
+    "scientific": null,
+    "synonyms": []
+  },
+  "fox": {
+    "common": "fox",
+    "scientific": null,
+    "synonyms": []
+  },
+  "giant armadillo": {
+    "common": "giant armadillo",
+    "scientific": "Priodontes maximus",
+    "synonyms": [
+      "Priodontes maximus"
+    ]
+  },
+  "great curassow": {
+    "common": "great curassow",
+    "scientific": "Crax rubra",
+    "synonyms": [
+      "Crax rubra"
+    ]
+  },
+  "great tinamou, squirrel": {
+    "common": "great tinamou, squirrel",
+    "scientific": null,
+    "synonyms": []
+  },
+  "grevy's zebra": {
+    "common": "grevy's zebra",
+    "scientific": "Equus grevyi",
+    "synonyms": [
+      "Equus grevyi"
+    ]
+  },
+  "iberian lynx": {
+    "common": "iberian lynx",
+    "scientific": "Lynx pardinus",
+    "synonyms": [
+      "Lynx pardinus"
+    ]
+  },
+  "jaguar": {
+    "common": "jaguar",
+    "scientific": "Panthera onca",
+    "synonyms": [
+      "Panthera onca"
+    ]
+  },
+  "jaguarundi": {
+    "common": "jaguarundi",
+    "scientific": "Herpailurus yagouaroundi",
+    "synonyms": [
+      "Herpailurus yagouaroundi"
+    ]
+  },
+  "kinkajou": {
+    "common": "kinkajou",
+    "scientific": "Potos flavus",
+    "synonyms": [
+      "Potos flavus"
+    ]
+  },
+  "night monkey": {
+    "common": "night monkey",
+    "scientific": null,
+    "synonyms": []
+  },
+  "ninebanded armadillo": {
+    "common": "nine-banded armadillo",
+    "scientific": "Dasypus novemcinctus",
+    "synonyms": [
+      "nine-banded armadillo",
+      "Dasypus novemcinctus"
+    ]
+  },
+  "northern tamandua": {
+    "common": "northern tamandua",
+    "scientific": "Tamandua mexicana",
+    "synonyms": [
+      "Tamandua mexicana"
+    ]
+  },
+  "ocelot": {
+    "common": "ocelot",
+    "scientific": "Leopardus pardalis",
+    "synonyms": [
+      "Leopardus pardalis"
+    ]
+  },
+  "olingo": {
+    "common": "olingo",
+    "scientific": null,
+    "synonyms": []
+  },
+  "paca": {
+    "common": "paca",
+    "scientific": "Cuniculus paca",
+    "synonyms": [
+      "Cuniculus paca"
+    ]
+  },
+  "pacarana": {
+    "common": "pacarana",
+    "scientific": "Dinomys branickii",
+    "synonyms": [
+      "Dinomys branickii"
+    ]
+  },
+  "peccary": {
+    "common": "peccary",
+    "scientific": null,
+    "synonyms": []
+  },
+  "peters's duiker": {
+    "common": "peters's duiker",
+    "scientific": "Cephalophus callipygus",
+    "synonyms": [
+      "Cephalophus callipygus"
+    ]
+  },
+  "porcupine": {
+    "common": "porcupine",
+    "scientific": null,
+    "synonyms": []
+  },
+  "puma": {
+    "common": "puma",
+    "scientific": "Puma concolor",
+    "synonyms": [
+      "Puma concolor"
+    ]
+  },
+  "rabbit": {
+    "common": "rabbit",
+    "scientific": null,
+    "synonyms": []
+  },
+  "red brocket deer": {
+    "common": "red brocket deer",
+    "scientific": "Mazama americana",
+    "synonyms": [
+      "Mazama americana"
+    ]
+  },
+  "red howler": {
+    "common": "red howler",
+    "scientific": null,
+    "synonyms": []
+  },
+  "red river hog": {
+    "common": "red river hog",
+    "scientific": "Potamochoerus porcus",
+    "synonyms": [
+      "Potamochoerus porcus"
+    ]
+  },
+  "red-billed currasow": {
+    "common": "red-billed curassow",
+    "scientific": "Crax blumenbachii",
+    "synonyms": [
+      "red-billed curassow",
+      "Crax blumenbachii"
+    ]
+  },
+  "reticulated giraffe": {
+    "common": "reticulated giraffe",
+    "scientific": "Giraffa reticulata",
+    "synonyms": [
+      "Giraffa reticulata"
+    ]
+  },
+  "saddleback tamarin ": {
+    "common": "saddleback tamarin",
+    "scientific": null,
+    "synonyms": [
+      "saddleback tamarin"
+    ]
+  },
+  "spider monkey": {
+    "common": "spider monkey",
+    "scientific": null,
+    "synonyms": []
+  },
+  "spix's guan": {
+    "common": "spix's guan",
+    "scientific": "Penelope jacquacu",
+    "synonyms": [
+      "Penelope jacquacu"
+    ]
+  },
+  "squirrel": {
+    "common": "squirrel",
+    "scientific": null,
+    "synonyms": []
+  },
+  "squirrel monkey": {
+    "common": "squirrel monkey",
+    "scientific": null,
+    "synonyms": []
+  },
+  "tayra": {
+    "common": "tayra",
+    "scientific": "Eira barbara",
+    "synonyms": [
+      "Eira barbara"
+    ]
+  },
+  "trumpeter": {
+    "common": "trumpeter",
+    "scientific": null,
+    "synonyms": []
+  },
+  "white-lipped peccary": {
+    "common": "white-lipped peccary",
+    "scientific": "Tayassu pecari",
+    "synonyms": [
+      "Tayassu pecari"
+    ]
+  },
+  "white-nosed coati": {
+    "common": "white-nosed coati",
+    "scientific": "Nasua narica",
+    "synonyms": [
+      "Nasua narica"
+    ]
+  },
+  "wild boar": {
+    "common": "wild boar",
+    "scientific": "Sus scrofa",
+    "synonyms": [
+      "Sus scrofa"
+    ]
+  },
+  "woolly opossum": {
+    "common": "woolly opossum",
+    "scientific": "Caluromys",
+    "synonyms": [
+      "Caluromys"
+    ]
+  }
+}

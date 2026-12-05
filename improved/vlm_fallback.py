@@ -12,14 +12,16 @@ from improved.track_aggregation import aggregate_votes, ranked_crops
 from models import VLM
 
 
-def prompt_for(candidates, cues, aerial):
+def prompt_for(candidates, cues, aerial, require_confidence=False):
     view = ('Use the dorsal outline, legs, body proportions and shadows from a drone view.' if aerial else
             'Use muzzle, ears, body silhouette, feet and tail from the camera-trap view.')
     applicable = [cue for cue in cues if sum(name.casefold() in cue.casefold() for name in candidates) >= 2]
+    output = ('Reply with the letter of your choice, a pipe, and High or Low. Example: B|Low'
+              if require_confidence else 'Reply with only the letter of your choice: A, B, or C.')
     return '\n'.join(['Identify the same tracked animal across these crops. Choose one of the three candidate labels.',
                       view, 'Check shape and pattern across crops. In infrared, ignore color.', *applicable,
                       'Candidates:', *(f'{letter}. {name}' for letter, name in zip('ABC', candidates)),
-                      'Reply with only the letter of your choice: A, B, or C.'])
+                      output])
 
 
 def inspect_clip(row, detector, classifier, vlm, params, cues, ceiling):

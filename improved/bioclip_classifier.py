@@ -6,9 +6,9 @@ TEMPLATES = ('common', 'scientific', 'photo')
 
 
 class Classifier:
-    def __init__(self, labels, templates):
-        names = read_json(CONFIGS / 'species_names.json')
-        self.model = BioCLIP()
+    def __init__(self, labels, templates, names=None, model=None):
+        names = names if names is not None else read_json(CONFIGS / 'species_names.json')
+        self.model = model if model is not None else BioCLIP()
         self.labels = labels
         self.features = {}
         for template in templates:

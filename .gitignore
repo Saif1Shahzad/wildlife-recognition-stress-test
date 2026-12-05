@@ -9,3 +9,5 @@ results/
 data/.manifest.lock
 data/acquisition/
 data/clips/
+.app-deps/
+logs/

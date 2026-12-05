@@ -1,7 +1,7 @@
 """Local detector, VLM and BioCLIP inference adapters."""
 import gc
 
-from config import BIOCLIP_REPO, DETECTOR_PATH, QWEN_LOCAL, VLM_REPOS, settings
+from config import BIOCLIP_REPO, DETECTOR_PATH, MODELS, QWEN_LOCAL, VLM_REPOS, settings
 
 
 class Detector:
@@ -20,6 +20,10 @@ class Detector:
         self.model.predictor.model.device = torch.device(self.device)
 
     def detect(self, frame, threshold):
+        detections = self.detect_all(frame, threshold)
+        return detections[detections.class_id == 0]
+
+    def detect_all(self, frame, threshold):
         try:
             result = self.model.single_image_detection(frame, det_conf_thres=threshold)
         except (RuntimeError, NotImplementedError):
@@ -27,8 +31,7 @@ class Detector:
                 raise
             self.__init__('cpu')
             result = self.model.single_image_detection(frame, det_conf_thres=threshold)
-        detections = result['detections']
-        return detections[detections.class_id == 0]
+        return result['detections']
 
 
 class VLM:
@@ -62,9 +65,11 @@ class BioCLIP:
 
         self.torch = torch
         self.device = device or ('mps' if torch.backends.mps.is_available() else 'cpu')
-        self.model, _, self.preprocess = open_clip.create_model_and_transforms(BIOCLIP_REPO, device=self.device)
+        cache_dir = str(MODELS / 'huggingface' / 'hub')
+        self.model, _, self.preprocess = open_clip.create_model_and_transforms(
+            BIOCLIP_REPO, device=self.device, cache_dir=cache_dir)
         self.model.eval()
-        self.tokenize = open_clip.get_tokenizer(BIOCLIP_REPO)
+        self.tokenize = open_clip.get_tokenizer(BIOCLIP_REPO, cache_dir=cache_dir)
 
     def text_features(self, prompts):
         with self.torch.inference_mode():

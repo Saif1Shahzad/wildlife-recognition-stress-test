@@ -35,3 +35,11 @@ tuned:
   template: common
   count_method: max
   confidence_threshold: 0.8
+app:
+  max_duration_s: 60
+  max_width: 1920
+  max_frames: 30
+  person_threshold: 0.25
+  unknown_threshold: 0.20
+  sahi_threshold: 0.35
+  sample_video_fps: 3

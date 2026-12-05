@@ -60,18 +60,19 @@ def _(mo):
     )
     safari_source_input = mo.ui.text(
         value="",
-        placeholder="Optional: local folder path or direct https:// URL to sa_fari_clips.zip",
-        label="Or SA-FARI local path / URL",
+        placeholder="Local folder path or direct HTTPS URL to a ZIP",
+        label="Optional SA-FARI source override",
         full_width=True,
     )
     run_setup = mo.ui.run_button(label="1. Install CUDA Deps & Verify Models (+ SpeciesNet)")
     run_public_confirmatory = mo.ui.run_button(label="1B. Run Public Confirmatory + A0–A7 Ablations (No SA-FARI Needed)")
-    run_dataset = mo.ui.run_button(label="2. Load SA-FARI + Fetch Public Data + Build Stress/Splits")
+    run_dataset = mo.ui.run_button(label="2. Download SA-FARI + Generate Stress Clips")
     run_gpu_queue = mo.ui.run_button(label="3. Run Prioritized GPU Experiments (Baseline + Ablations)")
     export_summaries = mo.ui.run_button(label="4. Export Tracked Summaries to results/summary/")
     mo.vstack([
-        safari_zip_upload,
-        safari_source_input,
+        mo.md("**No upload needed.** Step 2 downloads the 120 source clips (about 1.35 GB), "
+              "then generates the 120 stress variants in MoLab. Allow about 4 GB for both sets."),
+        mo.accordion({"Optional local or ZIP source": mo.vstack([safari_zip_upload, safari_source_input])}),
         mo.hstack([run_setup, run_public_confirmatory]),
         mo.hstack([run_dataset, run_gpu_queue, export_summaries]),
     ])
@@ -157,8 +158,98 @@ def _(Path, mo, run_public_confirmatory, subprocess, sys):
 
 
 @app.cell
+def _():
+    def fetch_safari_clips(clips_dir, names, progress=None):
+        """Download the official test videos listed in the project's manifest."""
+        import base64
+        import hashlib
+        import json
+        import re
+        from concurrent.futures import ThreadPoolExecutor, as_completed
+        from http.client import HTTPException
+        from pathlib import Path
+        from tempfile import NamedTemporaryFile
+        from time import sleep
+        from urllib.parse import quote, urlencode
+        from urllib.request import urlopen
+
+        if not names or any(not re.fullmatch(r"sa_fari_[0-9]{6}\.mp4", name) for name in names):
+            raise ValueError("Expected base SA-FARI clip IDs from data/ground_truth.json.")
+        clips_dir.mkdir(parents=True, exist_ok=True)
+        missing = [name for name in sorted(set(names))
+                   if not (clips_dir / name).is_file() or not (clips_dir / name).stat().st_size]
+        if not missing:
+            return 0
+
+        host = "https://storage.googleapis.com"
+        bucket = "cxl-public-camera-trap"
+        prefix = "sa_fari/sa_fari_test/videos/"
+        catalog = {}
+        options = {"prefix": prefix, "maxResults": 1000, "fields": "items(name,size,md5Hash),nextPageToken"}
+        while True:
+            with urlopen(f"{host}/storage/v1/b/{bucket}/o?{urlencode(options)}", timeout=45) as response:
+                page = json.load(response)
+            catalog.update((item["name"], item) for item in page.get("items", []))
+            if not page.get("nextPageToken"):
+                break
+            options["pageToken"] = page["nextPageToken"]
+        objects = {name: f"{prefix}{name.removesuffix('.mp4')}" for name in missing}
+        unavailable = [name for name, key in objects.items() if key not in catalog]
+        if unavailable:
+            raise ValueError(f"Official SA-FARI storage is missing {len(unavailable)} manifest clips: "
+                             + ", ".join(unavailable[:5]))
+
+        def download(name, key):
+            target = clips_dir / name
+            metadata = catalog[key]
+            for attempt in range(3):
+                with NamedTemporaryFile(dir=clips_dir, prefix=f".{name}.", suffix=".part", delete=False) as stream:
+                    temporary = Path(stream.name)
+                    try:
+                        digest = hashlib.md5(usedforsecurity=False)
+                        length = 0
+                        with urlopen(f"{host}/{bucket}/{quote(key, safe='/')}", timeout=90) as response:
+                            while chunk := response.read(1024 * 1024):
+                                stream.write(chunk)
+                                digest.update(chunk)
+                                length += len(chunk)
+                        checksum = base64.b64encode(digest.digest()).decode("ascii")
+                        if length != int(metadata["size"]) or (metadata.get("md5Hash") and
+                                                                 checksum != metadata["md5Hash"]):
+                            raise OSError("Downloaded file did not match the official size or checksum.")
+                        stream.close()
+                        temporary.replace(target)
+                        return
+                    except (OSError, HTTPException) as error:
+                        if attempt == 2:
+                            raise RuntimeError(f"{name}: {error}") from error
+                    finally:
+                        stream.close()
+                        temporary.unlink(missing_ok=True)
+                sleep(2 ** attempt)
+
+        failures = []
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            futures = [pool.submit(download, name, key) for name, key in objects.items()]
+            completed = as_completed(futures)
+            for future in progress(completed, len(futures)) if progress else completed:
+                try:
+                    future.result()
+                except RuntimeError as error:
+                    failures.append(str(error))
+        if failures:
+            raise RuntimeError(f"{len(failures)} SA-FARI downloads failed. Click Step 2 to retry the missing clips. "
+                               + " ".join(failures[:3]))
+        return len(missing)
+
+    return (fetch_safari_clips,)
+
+
+@app.cell
 def _(
     Path,
+    fetch_safari_clips,
+    json,
     mo,
     run_dataset,
     safari_source_input,
@@ -168,65 +259,68 @@ def _(
     sys,
     zipfile,
 ):
-    dataset_status = "Upload/link SA-FARI clips (if available) and click Button 2."
+    dataset_status = "Click Step 2 to fetch the official SA-FARI source clips and build the stress variants."
     if run_dataset.value:
-        _py = sys.executable
+        from tempfile import NamedTemporaryFile as _tempfile
+        from urllib.request import urlopen as _urlopen
+
         _clips_dir = Path("data/clips")
         _clips_dir.mkdir(parents=True, exist_ok=True)
+        _manifest_path = Path("data/ground_truth.json")
+        _rows = json.loads(_manifest_path.read_text(encoding="utf-8"))
+        _base_ids = {row["clip_id"] for row in _rows if row["source"] == "safari" and row["category"] != "stress"}
         _logs = []
 
-        if safari_zip_upload.value is not None:
-            _zip_tmp = Path("data/acquisition/uploaded_safari.zip")
-            _zip_tmp.parent.mkdir(parents=True, exist_ok=True)
-            _zip_tmp.write_bytes(safari_zip_upload.value.contents)
-            with zipfile.ZipFile(_zip_tmp) as _zf:
-                _extracted = 0
-                for _member in _zf.infolist():
-                    _fname = Path(_member.filename).name
-                    if _fname.startswith("sa_fari_") and _fname.endswith(".mp4"):
-                        (_clips_dir / _fname).write_bytes(_zf.read(_member))
-                        _extracted += 1
-            _logs.append(f"Extracted {_extracted} SA-FARI clips from uploaded zip.")
+        def _extract_safari(archive):
+            with zipfile.ZipFile(archive) as source:
+                for member in source.infolist():
+                    name = Path(member.filename).name
+                    if name in _base_ids and not (_clips_dir / name).is_file():
+                        with source.open(member) as incoming, _tempfile(dir=_clips_dir, delete=False) as output:
+                            temporary = Path(output.name)
+                            try:
+                                shutil.copyfileobj(incoming, output)
+                                output.close()
+                                temporary.replace(_clips_dir / name)
+                            finally:
+                                output.close()
+                                temporary.unlink(missing_ok=True)
 
-        _src_val = safari_source_input.value.strip()
-        if _src_val:
-            if _src_val.startswith("http://") or _src_val.startswith("https://"):
-                from urllib.request import urlretrieve
+        try:
+            _url_or_path = safari_source_input.value.strip()
+            if safari_zip_upload.value:
+                from io import BytesIO as _bytes_io
 
-                _dl_zip = Path("data/acquisition/remote_safari.zip")
-                _dl_zip.parent.mkdir(parents=True, exist_ok=True)
-                urlretrieve(_src_val, _dl_zip)
-                with zipfile.ZipFile(_dl_zip) as _zf:
-                    _extracted = 0
-                    for _member in _zf.infolist():
-                        _fname = Path(_member.filename).name
-                        if _fname.startswith("sa_fari_") and _fname.endswith(".mp4"):
-                            (_clips_dir / _fname).write_bytes(_zf.read(_member))
-                            _extracted += 1
-                _logs.append(f"Extracted {_extracted} SA-FARI clips from URL.")
-            elif Path(_src_val).is_dir():
-                _copied = 0
-                for _mp4 in Path(_src_val).rglob("sa_fari_*.mp4"):
-                    shutil.copy2(_mp4, _clips_dir / _mp4.name)
-                    _copied += 1
-                _logs.append(f"Copied {_copied} SA-FARI clips from {_src_val}.")
+                _extract_safari(_bytes_io(safari_zip_upload.value[0].contents))
+            if _url_or_path.startswith(("https://", "http://")):
+                with _tempfile() as _zip, _urlopen(_url_or_path, timeout=90) as _response:
+                    shutil.copyfileobj(_response, _zip)
+                    _zip.seek(0)
+                    _extract_safari(_zip)
+            elif _url_or_path:
+                if not Path(_url_or_path).is_dir():
+                    raise ValueError("The optional SA-FARI folder does not exist.")
+                for _mp4 in Path(_url_or_path).rglob("sa_fari_*.mp4"):
+                    if _mp4.name in _base_ids and not (_clips_dir / _mp4.name).is_file():
+                        shutil.copy2(_mp4, _clips_dir / _mp4.name)
 
-        _safari_count = len([p for p in _clips_dir.glob("sa_fari_*.mp4") if "_" not in p.stem.removeprefix("sa_fari_")])
-        _logs.append(f"Base SA-FARI clips present: {_safari_count}/120")
-
-        for _mod in ["scripts.fetch_aerial_dataset", "scripts.fetch_empty_clips"]:
-            _proc = subprocess.run([_py, "-m", _mod], capture_output=True, text=True)
-            _logs.append(f"$ python -m {_mod} -> rc={_proc.returncode}\n{_proc.stdout[-500:]}")
-
-        if _safari_count >= 120:
-            for _mod in ["scripts.make_stress_variants", "scripts.make_splits", "scripts.make_species_names"]:
-                _proc = subprocess.run([_py, "-m", _mod], capture_output=True, text=True)
-                _logs.append(f"$ python -m {_mod} -> rc={_proc.returncode}\n{_proc.stdout[-400:]}")
-        else:
-            _logs.append(
-                "NOTE: Provide all 120 base sa_fari_*.mp4 clips above before running stress-variant "
-                "generation and full-manifest evaluation."
+            _downloaded = fetch_safari_clips(
+                _clips_dir,
+                _base_ids,
+                progress=lambda steps, total: mo.status.progress_bar(steps, total=total, title="Downloading SA-FARI"),
             )
+            _logs.append(f"SA-FARI source clips ready: {len(_base_ids)}/{len(_base_ids)} ({_downloaded} downloaded).")
+            # Generate the requested data before fetching any independent public subsets.
+            for _module in ("scripts.make_stress_variants", "scripts.fetch_aerial_dataset", "scripts.fetch_empty_clips",
+                            "scripts.make_splits", "scripts.make_species_names"):
+                with mo.status.spinner(title=f"Running {_module}"):
+                    _proc = subprocess.run([sys.executable, "-m", _module], capture_output=True, text=True)
+                _logs.append(f"$ python -m {_module} -> rc={_proc.returncode}\n"
+                             f"{_proc.stdout[-600:]}\n{_proc.stderr[-500:]}")
+                if _proc.returncode != 0:
+                    break
+        except (OSError, ValueError, RuntimeError, zipfile.BadZipFile) as _err:
+            _logs.append(str(_err))
         dataset_status = "\n\n".join(_logs)
     mo.md(f"```\n{dataset_status}\n```")
     return (dataset_status,)

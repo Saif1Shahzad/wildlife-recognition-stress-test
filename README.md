@@ -109,7 +109,7 @@ python -m eval.make_visuals --split test --baseline results/baseline_qwen_baseli
   Provides an offline Curated Failure Explorer (backed by `data/ground_truth.json` and `docs/report_assets/failure_analysis/`) plus a Live Video Inference tab with `hybrid` viewpoint routing and benchmark figures.
 
 ### MoLab GPU Execution (`notebooks/molab_gpu_experiments.py`)
-Launch on [molab.marimo.io](https://molab.marimo.io/) (or locally with `marimo edit notebooks/molab_gpu_experiments.py`) to run queued GPU experiments (`p1`/`p2` test baseline, expanded empty-threshold sweep, `A0–A7` ablations) and export summary metrics into `results/summary/`.
+Open the notebook on [MoLab](https://molab.marimo.io/) or run `marimo edit notebooks/molab_gpu_experiments.py` locally. After setup, click **2. Download SA-FARI + Generate Stress Clips**. Leave the optional source fields empty. The notebook downloads the exact 120 base clips from the [official SA-FARI bucket](https://console.cloud.google.com/storage/browser/cxl-public-camera-trap/sa_fari/sa_fari_test/videos), using about 1.35 GB for the originals, and generates the 120 stress variants locally. The two sets use about 4 GB together, before the other public subsets and model weights. Completed downloads are reused if you retry. Step 2 then fetches the other public subsets and prepares the splits. Use Step 3 for the queued experiments and Step 4 to export summary metrics into `results/summary/`.
 
 ## Recorded Test-Split Findings (218 Clips: 183 Non-Empty, 35 Empty)
 

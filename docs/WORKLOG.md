@@ -54,3 +54,5 @@
 
 - 2026-12-05T14:14:14+05:00 Completed both SpeciesNet evaluations on the 218 previously evaluated clips.
 - Audited SpeciesNet scoring with no inference changes. The earlier 37.2% measures exact manifest-label matches across 183 animal clips. The strict species audit uses the same 134 species-level targets for all models and reports broad-label matches and unavailable taxa separately. It retains the reused-test designation for the SpeciesNet follow-up. See `results/speciesnet_strict_audit.json`.
+
+- Built the localhost Wildlife Analyzer with Analyze, Compare, Batch, Results Explorer, and About. Added shared application/CLI inference, bounded media sampling, detector person flags, temporary file expiry, and real JSON/CSV exports. The measured day/night/aerial/empty shared-inference smoke ran before UI testing. The live Gradio suite passed 10 tests after correcting BioCLIP cache initialization. See `docs/APP_GUIDE.md` and `docs/APP_TEST_LOG.md`.

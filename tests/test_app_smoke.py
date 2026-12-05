@@ -1,0 +1,184 @@
+"""Smoke checks for the app. Run with WILDLIFE_LIVE_TESTS=1 to test localhost."""
+import json
+import os
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+from app.rendering import annotated_frames
+from app.tabs.batch import batch_metrics, read_truth
+from common.labels import active_vocabulary
+from common.schema import ClipResult
+from common.video_io import Media
+from dataset import CLIPS
+from eval.metrics import measure
+
+
+class LocalSmoke(unittest.TestCase):
+    def test_five_tabs(self):
+        from app.main import build_app
+
+        components = build_app().get_config_file()['components']
+        tabs = [item['props']['label'] for item in components if item['type'] == 'tabitem']
+        self.assertEqual(tabs[:5], ['Analyze', 'Compare', 'Batch', 'Results explorer', 'About'])
+
+    def test_bad_media_and_trim(self):
+        import cv2
+        import numpy as np
+
+        with TemporaryDirectory() as directory:
+            folder = Path(directory)
+            broken = folder / 'broken.mp4'
+            broken.write_bytes(b'not a movie')
+            with self.assertRaisesRegex(ValueError, 'could not be decoded'):
+                Media(broken)
+            video = folder / 'long.mp4'
+            writer = cv2.VideoWriter(str(video), cv2.VideoWriter_fourcc(*'mp4v'), 1, (64, 64))
+            self.assertTrue(writer.isOpened())
+            try:
+                for _ in range(65):
+                    writer.write(np.zeros((64, 64, 3), dtype=np.uint8))
+            finally:
+                writer.release()
+            media = Media(video)
+            self.assertEqual(media.count, 60)
+            self.assertIn('first 60 seconds', media.warnings[0])
+
+    def test_person_flag_withholds_media(self):
+        record = ClipResult('improved', 'example', False, 'uncertain', 0, [], {'person_detected': True}, {}, {}, [])
+        self.assertEqual(annotated_frames(record, {}), [])
+
+    def test_custom_vocabulary_and_batch_metric_parity(self):
+        vocab = active_vocabulary('Custom', 'Okapi | Okapia johnstoni\nOcelot')
+        self.assertEqual(vocab.aliases()['okapia johnstoni'], 'Okapi')
+        pred = {'clip_name': 'a.mp4', 'pipeline': 'improved', 'species': 'ocelot', 'is_empty': False,
+                'animal_count': 2, 'latency_seconds': 1.234}
+        with TemporaryDirectory() as directory:
+            labels = Path(directory) / 'ground_truth.csv'
+            labels.write_text('clip_id,species,animal_count,is_empty\na.mp4,ocelot,1,false\n')
+            actual = read_truth(labels)
+            self.assertEqual(batch_metrics([pred], actual)['improved'], measure([(actual['a.mp4'], pred)]))
+
+
+@unittest.skipUnless(os.getenv('WILDLIFE_LIVE_TESTS') == '1', 'Requires the live local Gradio app')
+class LiveSmoke(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from gradio_client import Client
+
+        cls.output = TemporaryDirectory()
+        cls.client = Client('http://127.0.0.1:7860', download_files=cls.output.name, verbose=False)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.output.cleanup()
+
+    def request_analysis(self, clip, preset='Dataset species', custom='', thresholds=(0.4, 0.20, 5)):
+        from gradio_client import handle_file
+
+        return self.client.predict([handle_file(str(clip))], preset, custom, 'speciesnet', True, False,
+                                   False, False, False, *thresholds, '', None, api_name='/analyze')
+
+    def test_analysis_real_clips_and_threshold_config(self):
+        checks = ('sa_fari_000805.mp4', 'sa_fari_000269.mp4', 'kabr_21_01_2023_session_5-DJI_0206_002700.mp4',
+                  'caltech_6f18b44a-5567-11e8-b0ee-dca9047ef277.mp4')
+        for clip in checks:
+            with self.subTest(clip=clip):
+                output = self.request_analysis(CLIPS / clip)
+                record = json.loads(Path(output[6]).read_text())
+                self.assertEqual(record['clip_name'], clip)
+                self.assertEqual(record['config_snapshot']['classifier'], 'speciesnet')
+                self.assertGreater(record['timings']['total'], 0)
+                if clip.startswith('caltech'):
+                    self.assertIs(record['is_empty'], True)
+                    self.assertEqual(record['timings']['vlm'], 0)
+                    self.assertEqual(record['timings']['classification'], 0)
+        output = self.request_analysis(CLIPS / checks[0], thresholds=(0.41, 0.32, 3))
+        snapshot = json.loads(Path(output[6]).read_text())['config_snapshot']
+        self.assertEqual((snapshot['empty_threshold'], snapshot['unknown_threshold'], snapshot['crop_count']), (0.41, 0.32, 3))
+
+    def test_custom_label_appears_in_candidates(self):
+        result = self.request_analysis(CLIPS / 'sa_fari_000805.mp4', 'Custom', 'ocelot\nokapi\nwild boar')
+        record = json.loads(Path(result[6]).read_text())
+        self.assertEqual(record['config_snapshot']['classifier'], 'bioclip')
+        self.assertIn('okapi', {label for track in record['tracks'] for label, _ in track['top3']})
+
+    def test_compare_api(self):
+        from gradio_client import handle_file
+
+        path = CLIPS / 'sa_fari_000805.mp4'
+        result = self.client.predict(handle_file(str(path)), 'baseline', '', '', None, api_name='/compare')
+        baseline, improved = (json.loads(Path(result[index]).read_text()) for index in (5, 11))
+        self.assertEqual(baseline['pipeline'], 'baseline:qwen:baseline')
+        self.assertEqual(baseline['config_snapshot']['vlm_frames'], 10)
+        self.assertGreater(baseline['timings']['vlm'], 0)
+        self.assertEqual(improved['pipeline'], 'improved')
+
+    def test_batch_ground_truth_and_new_image_cli_parity(self):
+        import subprocess
+        import sys
+
+        from baseline.frame_sampling import paper_images
+        from gradio_client import handle_file
+
+        with TemporaryDirectory() as temporary:
+            folder = Path(temporary)
+            image = folder / 'unlisted-local-image.png'
+            paper_images(CLIPS / 'sa_fari_000805.mp4', 1, 512)[0].save(image)
+            output = self.request_analysis(image)
+            app_record = json.loads(Path(output[6]).read_text())
+            subprocess.run([sys.executable, '-m', 'scripts.infer_cli', '--input', str(image), '--out', str(folder)],
+                           check=True, capture_output=True, text=True)
+            cli_record = json.loads((folder / (image.name + '.improved.json')).read_text())
+            for key in ('species', 'animal_count', 'is_empty', 'config_snapshot'):
+                self.assertEqual(app_record[key], cli_record[key])
+            truth = folder / 'ground_truth.csv'
+            truth.write_text(f'clip_id,species,animal_count,is_empty\n{image.name},ocelot,1,false\n')
+            payload = self.client.predict([handle_file(str(image))], '', handle_file(str(truth)), False, api_name='/batch')
+            result = json.loads(Path(payload[3]).read_text())
+            prediction = result['predictions'][0]
+            expected = read_truth(truth)[image.name]
+            self.assertEqual(result['metrics']['improved'], measure([(expected, prediction)]))
+
+    def test_invalid_upload_and_trim_messages(self):
+        import cv2
+        import numpy as np
+        from gradio_client.exceptions import AppError
+
+        with TemporaryDirectory() as temporary:
+            folder = Path(temporary)
+            broken = folder / 'corrupt.mp4'
+            broken.write_bytes(b'broken video')
+            with self.assertRaisesRegex(AppError, 'could not be decoded'):
+                self.request_analysis(broken)
+            long_video = folder / 'long-test.mp4'
+            writer = cv2.VideoWriter(str(long_video), cv2.VideoWriter_fourcc(*'mp4v'), 1, (64, 64))
+            self.assertTrue(writer.isOpened())
+            try:
+                for _ in range(65):
+                    writer.write(np.zeros((64, 64, 3), dtype=np.uint8))
+            finally:
+                writer.release()
+            output = self.request_analysis(long_video)
+            record = json.loads(Path(output[6]).read_text())
+            self.assertTrue(any('first 60 seconds' in warning for warning in record['warnings']))
+
+    def test_one_resident_vlm_when_switching_modes(self):
+        from baseline.frame_sampling import paper_images
+        from gradio_client import handle_file
+
+        with TemporaryDirectory() as temporary:
+            image = Path(temporary) / 'fallback-image.png'
+            paper_images(CLIPS / 'sa_fari_000805.mp4', 1, 512)[0].save(image)
+            file = handle_file(str(image))
+            result = self.client.predict([file], 'Dataset species', '', 'speciesnet', True, False, False,
+                                         True, False, 0.4, 1.0, 3, '', None, api_name='/analyze')
+            record = json.loads(Path(result[6]).read_text())
+            self.assertTrue(record['flags']['vlm_fallback_used'])
+            self.assertEqual(result[-1].count('Qwen 7B'), 1)
+            next_result = self.client.predict(file, 'baseline', '', '', None, api_name='/compare')
+            self.assertEqual(next_result[-1].count('Qwen 7B'), 1)
+
+
+if __name__ == '__main__':
+    unittest.main()

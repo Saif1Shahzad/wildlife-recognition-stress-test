@@ -1,0 +1,43 @@
+"""Build a single vocabulary for both models in a comparison."""
+from dataclasses import dataclass
+
+from baseline.parse_output import alias_map, normalize
+from config import CONFIGS, read_json
+from dataset import vocabulary
+
+
+@dataclass(frozen=True)
+class Vocabulary:
+    labels: tuple[str, ...]
+    names: dict
+
+    def aliases(self):
+        aliases = alias_map(self.labels)
+        for label, entry in self.names.items():
+            if entry.get('scientific'):
+                aliases.setdefault(normalize(entry['scientific']), label)
+        return aliases
+
+
+def active_vocabulary(preset='Dataset species', text=''):
+    known = read_json(CONFIGS / 'species_names.json')
+    if preset == 'Dataset species':
+        return Vocabulary(tuple(vocabulary()), known)
+    custom = {}
+    normalized = set()
+    for line in text.splitlines():
+        if not line.strip():
+            continue
+        fields = [value.strip() for value in line.split('|')]
+        if len(fields) > 2 or not fields[0] or any(len(field) > 100 for field in fields):
+            raise ValueError('Enter one common name or common name | scientific name per line.')
+        label = fields[0]
+        key = normalize(label)
+        if key in {'empty', 'none', 'uncertain'} or key in normalized:
+            raise ValueError(f'Duplicate or reserved species label: {label}')
+        normalized.add(key)
+        provided = fields[1] if len(fields) == 2 and fields[1] else None
+        custom[label] = {'common': label, 'scientific': provided or known.get(label, {}).get('scientific')}
+    if not 1 <= len(custom) <= 150:
+        raise ValueError('Enter between 1 and 150 unique species names.')
+    return Vocabulary(tuple(custom), custom)

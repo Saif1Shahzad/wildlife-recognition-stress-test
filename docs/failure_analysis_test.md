@@ -71,3 +71,12 @@ Example IDs are drawn without replacement from each sorted bucket with the confi
 - Undercount (small_camouflaged) (8): sa_fari_000521.mp4, sa_fari_000728.mp4
 - Undercount (standard_day) (4): sa_fari_000340.mp4, sa_fari_000605.mp4
 - Undercount (stress) (26): sa_fari_000156_blur.mp4, sa_fari_000807_blur.mp4
+
+## Root-cause investigation (test)
+
+1. **Empty false positives (`26/35` overcounts, `35/35` species hallucinations):** Plain Qwen hallucinates a species on every confirmed empty clip (`1.000` FPR), while MegaDetector at `0.25` fires on `26/35` empty Caltech events (`MAE = 1.343`). Raising the threshold to `0.40` (the top of the original `dev` search grid) still leaves empty-rejection F1 at `36.4%`, showing that static background detections require higher thresholds and multi-frame motion gating (`improved/temporal_gate.py`).
+2. **Low `standard_day` (`4.8%`) vs. `low_light` (`19.0%`) anomaly:** Plain Qwen scores only `1/21` (`4.8%`) on clean `standard_day` test clips while scoring `4/21` on `low_light` and `3/21` on `downscale`. Two structural causes explain this inversion: first, `30/51` manifest species appear solely in `test` with dense forest background clutter where small mammals (`kinkajou -> squirrel` 8, `porcupine -> squirrel` 7, `common/woolly opossum -> squirrel` 10) trigger a strong `squirrel` prior on full frames; second, slight darkening or downscaling suppresses high-frequency leaf-litter noise that otherwise distracts the VLM, and at least one `standard_day` parent (`sa_fari_000542`) is already monochrome night IR.
+3. **Small/camouflaged & motion-blur detector misses:** MegaDetector misses `10.7%` of `stress` clips (`9` clips, e.g., `sa_fari_000340_low_light`, `sa_fari_000424_blur`) and `9.5%` of `small_camouflaged` (`2/21`), confirming the need for adaptive SAHI tiling when full-frame detection returns empty.
+4. **Aerial counting collapse (`MAE = 4.533`):** `9/15` aerial test clips are severely undercounted because distant herd members merge or fall below single-pass full-frame resolution.
+5. **Unmeasured `p1`/`p2` test baseline:** `p1` and `p2` were omitted from `test` (`0/218`) by `scripts/run_submission.py`; running them via `notebooks/molab_gpu_experiments.py` is required for a symmetric empty-rejection comparison.
+

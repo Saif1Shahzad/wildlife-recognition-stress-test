@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#131C31"/>
+    </linearGradient>
+    <marker id="arrowCyan" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrowIndigo" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#818CF8"/>
+    </marker>
+    <marker id="arrowCoral" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#FB7185"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="420" rx="18" fill="url(#bgGrad)" stroke="#1E293B" stroke-width="2"/>
+  <text x="40" y="44" fill="#F8FAFC" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">BASELINE ARCHITECTURE: REAL-WILD-VLM + SA-FARI</text>
+  <text x="40" y="68" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="13">Parallel full-frame VLM recognition (24.74 s/clip) and detector-tracker counting (1.22 MAE)</text>
+
+  <!-- Node 1: Video Input -->
+  <rect x="40" y="155" width="170" height="110" rx="14" fill="#0F172A" stroke="#38BDF8" stroke-width="2.5"/>
+  <text x="125" y="198" text-anchor="middle" fill="#38BDF8" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">RAW VIDEO</text>
+  <text x="125" y="220" text-anchor="middle" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="12">Camera Trap / Drone</text>
+  <text x="125" y="240" text-anchor="middle" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="11">.mp4 (312 clips)</text>
+
+  <!-- Top Branch: VLM Path -->
+  <path d="M210,190 L290,130" stroke="#38BDF8" stroke-width="2.5" fill="none" marker-end="url(#arrowCyan)"/>
+  <circle r="5" fill="#38BDF8">
+    <animateMotion dur="2.4s" repeatCount="indefinite" path="M210,190 L290,130"/>
+  </circle>
+
+  <rect x="295" y="85" width="220" height="92" rx="14" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+  <text x="405" y="118" text-anchor="middle" fill="#38BDF8" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">SEGMENT SAMPLER</text>
+  <text x="405" y="140" text-anchor="middle" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="12">N=10 center frames</text>
+  <text x="405" y="158" text-anchor="middle" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="11">Resize long side = 768 px</text>
+
+  <path d="M515,131 L595,131" stroke="#C084FC" stroke-width="2.5" fill="none"/>
+  <circle r="5" fill="#C084FC">
+    <animateMotion dur="2.0s" repeatCount="indefinite" path="M515,131 L595,131"/>
+  </circle>
+
+  <rect x="595" y="85" width="270" height="92" rx="14" fill="#0F172A" stroke="#C084FC" stroke-width="2.5">
+    <animate attributeName="stroke-opacity" values="0.6;1;0.6" dur="2.5s" repeatCount="indefinite"/>
+  </rect>
+  <text x="730" y="116" text-anchor="middle" fill="#C084FC" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">QWEN2.5-VL-7B (4-BIT)</text>
+  <text x="730" y="138" text-anchor="middle" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="12">Prompts: baseline | p1 | p2</text>
+  <text x="730" y="156" text-anchor="middle" fill="#FB7185" font-family="Segoe UI, Arial, sans-serif" font-size="11">51-label full-frame ID + parser</text>
+
+  <!-- Bottom Branch: Counting Path -->
+  <path d="M210,230 L290,290" stroke="#818CF8" stroke-width="2.5" fill="none" marker-end="url(#arrowIndigo)"/>
+  <circle r="5" fill="#818CF8">
+    <animateMotion dur="2.4s" repeatCount="indefinite" path="M210,230 L290,290"/>
+  </circle>
+
+  <rect x="295" y="245" width="220" height="92" rx="14" fill="#0F172A" stroke="#818CF8" stroke-width="2"/>
+  <text x="405" y="278" text-anchor="middle" fill="#818CF8" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">MEGADETECTOR V6</text>
+  <text x="405" y="300" text-anchor="middle" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="12">MDV6-yolov10-c (15 frames)</text>
+  <text x="405" y="318" text-anchor="middle" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="11">Confidence &gt;= 0.25</text>
+
+  <path d="M515,291 L595,291" stroke="#818CF8" stroke-width="2.5" fill="none" marker-end="url(#arrowIndigo)"/>
+  <rect x="595" y="245" width="270" height="92" rx="14" fill="#0F172A" stroke="#818CF8" stroke-width="2"/>
+  <text x="730" y="278" text-anchor="middle" fill="#818CF8" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">BYTETRACK COUNTER</text>
+  <text x="730" y="300" text-anchor="middle" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="12">det_track_count</text>
+  <text x="730" y="318" text-anchor="middle" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="11">26/35 empty false triggers</text>
+
+  <!-- Output -->
+  <path d="M865,131 L945,195" stroke="#FB7185" stroke-width="2.5" fill="none" marker-end="url(#arrowCoral)"/>
+  <path d="M865,291 L945,225" stroke="#818CF8" stroke-width="2.5" fill="none" marker-end="url(#arrowIndigo)"/>
+
+  <rect x="950" y="140" width="210" height="145" rx="14" fill="#1F1222" stroke="#FB7185" stroke-width="2.5"/>
+  <text x="1055" y="175" text-anchor="middle" fill="#FB7185" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">BASELINE OUTPUT</text>
+  <text x="1055" y="202" text-anchor="middle" fill="#F8FAFC" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">18.6% Test Acc</text>
+  <text x="1055" y="224" text-anchor="middle" fill="#FB7185" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">0.0% Empty F1</text>
+  <text x="1055" y="246" text-anchor="middle" fill="#FBBF24" font-family="Segoe UI, Arial, sans-serif" font-size="12">1.22 Count MAE</text>
+  <text x="1055" y="268" text-anchor="middle" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="12">24.74 s / clip</text>
+</svg>

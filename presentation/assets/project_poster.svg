@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <rect width="1600" height="900" fill="#0B1120"/>
+  <!-- Top Header Banner -->
+  <rect x="30" y="24" width="1540" height="110" rx="14" fill="#131C31" stroke="#38BDF8" stroke-width="2"/>
+  <text x="64" y="72" fill="#F8FAFC" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="800">WILDLIFE RECOGNITION STRESS TEST</text>
+  <text x="64" y="106" fill="#38BDF8" font-family="Segoe UI, Arial, sans-serif" font-size="17">Detector-First Specialist Pipelines vs. Real-Wild-VLM Qwen2.5-VL-7B Across Camera-Trap, Aerial, and Stress Footage</text>
+  <text x="1535" y="88" text-anchor="end" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="15">Saif Shahzad &amp; Shahoud Shahid</text>
+
+  <!-- Col 1: Problem & Dataset -->
+  <rect x="30" y="156" width="490" height="710" rx="14" fill="#131C31" stroke="#1E293B" stroke-width="2"/>
+  <text x="58" y="198" fill="#38BDF8" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700">1. PROBLEM &amp; 312-CLIP BENCHMARK</text>
+  <text x="58" y="232" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="14">Field wildlife video breaks clean VLM assumptions:</text>
+  <rect x="58" y="252" width="434" height="58" rx="8" fill="#0B1120" stroke="#FB7185" stroke-width="1.5"/>
+  <text x="76" y="286" fill="#FB7185" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Empty Bias: 100% false positives on plain prompt</text>
+  <rect x="58" y="324" width="434" height="58" rx="8" fill="#0B1120" stroke="#FBBF24" stroke-width="1.5"/>
+  <text x="76" y="358" fill="#FBBF24" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Over-Rejection: p1/p2 drop 58%–75% of real animals</text>
+  <rect x="58" y="396" width="434" height="58" rx="8" fill="#0B1120" stroke="#818CF8" stroke-width="1.5"/>
+  <text x="76" y="430" fill="#818CF8" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Latency Bottleneck: 24.74 s/clip on 10x768px VLM</text>
+
+  <text x="58" y="498" fill="#38BDF8" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700">Grouped Splits (94 Dev / 218 Test, 0 Leaks)</text>
+  <text x="58" y="530" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="14">• SA-FARI (120): standard_day, night, small_camo, occlusion</text>
+  <text x="58" y="558" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="14">• Synthetic Stress (120): low_light, blur, downscale, occlusion</text>
+  <text x="58" y="586" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="14">• Caltech Empty Bursts (50): camera-grouped negatives</text>
+  <text x="58" y="614" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="14">• KABR Aerial Drone (22): zebra &amp; giraffe herds (2–21)</text>
+  <text x="58" y="654" fill="#FBBF24" font-family="Segoe UI, Arial, sans-serif" font-size="13.5">51 species labels (30 test-only, 26 clean singletons)</text>
+
+  <!-- Col 2: Architecture & Modules -->
+  <rect x="550" y="156" width="500" height="710" rx="14" fill="#131C31" stroke="#1E293B" stroke-width="2"/>
+  <text x="578" y="198" fill="#818CF8" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700">2. DETECTOR-FIRST ARCHITECTURE</text>
+  <rect x="590" y="228" width="420" height="68" rx="10" fill="#0B1120" stroke="#38BDF8" stroke-width="2"/>
+  <text x="800" y="268" text-anchor="middle" fill="#38BDF8" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">15-Frame Input + MegaDetectorV6</text>
+
+  <rect x="590" y="318" width="420" height="74" rx="10" fill="#0B1120" stroke="#818CF8" stroke-width="2"/>
+  <text x="800" y="350" text-anchor="middle" fill="#818CF8" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Temporal Gate + Adaptive SAHI (512px)</text>
+  <text x="800" y="374" text-anchor="middle" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="12.5">Static-box FP suppression + empty fast-exit</text>
+
+  <rect x="590" y="414" width="420" height="74" rx="10" fill="#0B1120" stroke="#FBBF24" stroke-width="2"/>
+  <text x="800" y="446" text-anchor="middle" fill="#FBBF24" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">ByteTrack + Track Merger + IR CLAHE</text>
+  <text x="800" y="470" text-anchor="middle" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="12.5">Laplacian top-K sharpest crops per track</text>
+
+  <rect x="590" y="510" width="420" height="90" rx="10" fill="#0B1120" stroke="#C084FC" stroke-width="2"/>
+  <text x="800" y="544" text-anchor="middle" fill="#C084FC" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Label-Free ViewpointRouter</text>
+  <text x="800" y="568" text-anchor="middle" fill="#34D399" font-family="Segoe UI, Arial, sans-serif" font-size="13">Ground: SpeciesNet (tight) | Aerial: BioCLIP</text>
+  <text x="800" y="588" text-anchor="middle" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="12">Zero ground-truth metadata leakage</text>
+
+  <rect x="590" y="624" width="420" height="212" rx="10" fill="#0F172A" stroke="#34D399" stroke-width="2"/>
+  <text x="615" y="658" fill="#34D399" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">HEADLINE IMPROVEMENTS (EXPLORATORY TEST)</text>
+  <text x="615" y="694" fill="#F8FAFC" font-family="Segoe UI, Arial, sans-serif" font-size="15">• Exact Accuracy: 18.6% → 37.2% (+18.6 pp)</text>
+  <text x="615" y="726" fill="#F8FAFC" font-family="Segoe UI, Arial, sans-serif" font-size="15">• Strict Species: 19.4% → 43.3% (+23.9 pp)</text>
+  <text x="615" y="758" fill="#F8FAFC" font-family="Segoe UI, Arial, sans-serif" font-size="15">• Stress Variants: 13.9% → 40.3% (+26.4 pp)</text>
+  <text x="615" y="790" fill="#F8FAFC" font-family="Segoe UI, Arial, sans-serif" font-size="15">• Runtime Speed: 24.74s → 2.32s (10.7x faster)</text>
+  <text x="615" y="822" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="13">Paired 95% CI (strict combined): +9.7 to +38.2 pp</text>
+
+  <!-- Col 3: Trade-Offs & Readiness -->
+  <rect x="1080" y="156" width="490" height="710" rx="14" fill="#131C31" stroke="#1E293B" stroke-width="2"/>
+  <text x="1108" y="198" fill="#34D399" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700">3. FINDINGS &amp; LIMITATIONS</text>
+  <rect x="1108" y="226" width="434" height="120" rx="10" fill="#0B1120" stroke="#34D399" stroke-width="1.5"/>
+  <text x="1128" y="258" fill="#34D399" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Specialist Beats Generalist on Crops</text>
+  <text x="1128" y="286" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="13.5">BioCLIP (17.5%) &amp; Context Qwen (14.2%) trailed;</text>
+  <text x="1128" y="308" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="13.5">SpeciesNet excels on tight camera-trap crops.</text>
+
+  <rect x="1108" y="366" width="434" height="140" rx="10" fill="#0B1120" stroke="#FBBF24" stroke-width="1.5"/>
+  <text x="1128" y="398" fill="#FBBF24" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Domain Boundaries &amp; Open Gaps</text>
+  <text x="1128" y="426" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="13.5">• Aerial: SpeciesNet 33.3% vs BioCLIP 73.3%</text>
+  <text x="1128" y="450" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="13.5">• Small/Camouflaged strict: 0/5 for both</text>
+  <text x="1128" y="474" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="13.5">• Empty F1 capped at 36.4% at 0.40 gate</text>
+
+  <rect x="1108" y="526" width="434" height="145" rx="10" fill="#0B1120" stroke="#C084FC" stroke-width="1.5"/>
+  <text x="1128" y="558" fill="#C084FC" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Verification &amp; MoLab GPU Queue</text>
+  <text x="1128" y="586" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="13.5">• 32 pytest tests passing locally; Gradio demo ready</text>
+  <text x="1128" y="610" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="13.5">• MoLab RTX Pro 6000 notebook ready for:</text>
+  <text x="1128" y="634" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="13.5">  test p1/p2, A0–A7 ablations, fresh confirmation</text>
+
+  <rect x="1108" y="692" width="434" height="144" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+  <text x="1128" y="726" fill="#38BDF8" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Artifacts &amp; Reproducibility</text>
+  <text x="1128" y="756" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="13">github.com/Saif1Shahzad/wildlife-recognition-stress-test</text>
+  <text x="1128" y="782" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="12.5">Report PDF • Demo App • Marimo GPU Notebook • Tests</text>
+  <text x="1128" y="808" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="12">All metrics traced to docs/submission_audit.md</text>
+</svg>

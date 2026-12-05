@@ -195,3 +195,11 @@ Example IDs are drawn without replacement from each sorted bucket with the confi
 - Undercount (small_camouflaged) (1): sa_fari_000611.mp4
 - Undercount (standard_day) (2): sa_fari_000620.mp4, sa_fari_000160.mp4
 - Undercount (stress) (6): sa_fari_000160_low_light.mp4, sa_fari_000160_downscale.mp4
+
+## Root-cause investigation (dev)
+
+1. **Non-empty bias vs. over-rejection trade-off:** The plain `baseline` prompt is forbidden from emitting `EMPTY`, yielding `0.000` empty-rejection F1 and `100%` false-positive rate on all `15` Caltech empty events. Enabling `EMPTY|High` in `p1` recovers `0.966` empty-subset F1 (`14/15` true empties caught) but rejects `59/79` (`74.7%`) actual animal clips as empty, collapsing species accuracy from `30.4%` to `17.7%`. Adding dev morphology cues in `p2` cuts false rejections from `59` to `46` (`58.2%`) and lifts accuracy to `21.5%`, yet still discards more than half of non-empty clips whenever animals are partially obscured or monochrome.
+2. **Fine-grained Neotropical morphology confusion:** Under `baseline`, Qwen repeatedly defaults to frequent medium/small arboreal mammals (`white-nosed coati -> squirrel` 9 times, `coati -> squirrel monkey` 5 times, `pacarana -> squirrel` 5 times, `ninebanded armadillo -> squirrel` 3 times) and confuses forest ground birds (`trumpeter -> spix's guan` 5 times). Full-frame `768 px` thumbnails leave small mammals occupying only a few dozen pixels against cluttered jungle leaf litter.
+3. **Detector false positives on empty scenes & aerial undercounting:** At the `0.25` MegaDetector threshold, `10/15` empty Caltech clips produce false tracks from persistent rocks, tree trunks, or blowing foliage (`count MAE = 1.067` on empty). Conversely, `5/7` aerial clips are undercounted (`MAE = 1.571`) because `15` uniform frames and standard ByteTrack miss dense zebra/giraffe herds (`2–21` animals) and small distant individuals.
+4. **Curation finding (`sa_fari_000542`):** Inspection of `docs/report_assets/failure_analysis/015.png` shows `sa_fari_000542_low_light.mp4` is monochrome night IR footage despite its `standard_day` parent label.
+

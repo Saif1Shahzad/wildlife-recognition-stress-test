@@ -136,7 +136,32 @@ We tested three intermediate interventions before adopting SpeciesNet, all logge
 2. **Cropped Qwen top-3 tie-breaker (`improved/vlm_fallback.py`):** Supplying BioCLIP's top-3 candidates and two 384 px crops to Qwen failed on `dev` because BioCLIP's top-3 shortlist contained the true label on only `22/79` (`27.8%`) animal clips, capping oracle upside; dev tuning set the fallback cutoff to `0.0` (disabled).
 3. **Detector-gated scene plus enlarged crops to full-vocabulary Qwen (`improved/context_qwen.py`):** Removing the shortlist bottleneck cut runtime to `5.06 s/clip` (`34.2%` dev accuracy vs. `30.4%` baseline), yet dropped test accuracy to `14.2%` (`183` clips).
 
-Controlled component-by-component ablations isolating `temporal_gate`, `viewpoint_router` (`hybrid`), `adaptive_sahi`, `ir_enhance`, and `track_merger` (`A0–A7` via `eval/run_ablations.py`) as well as test-split `p1` and `p2` runs are implemented and unit-tested, and queued in `notebooks/molab_gpu_experiments.py` for GPU execution because raw video clips (`data/clips/`) and model weights (`models_cache/`) are not bundled in the GitHub repository.
+### Confirmatory Public Benchmark and A0–A7 Ablations (RTX PRO 6000, n=130)
+
+To verify our full `A0–A7` ablation ladder and evaluate `p1`/`p2` without reusing the 218-clip holdout or relying on locally supplied SA-FARI files, we assembled a separate 130-clip public confirmatory benchmark (`data/public_confirmatory_manifest.json`) disjoint from the original manifest: `39` multi-frame Caltech animal bursts across 20 species, `30` Caltech empty bursts from separate cameras, `1` unseen KABR aerial clip, and `60` seeded synthetic stress variants. Every configuration executed end-to-end on an NVIDIA RTX PRO 6000 Blackwell GPU (`bfloat16` Qwen2.5-VL-7B and CUDA detectors/classifiers), with raw summaries committed to `results/summary/public_confirmatory_summary.csv`.
+
+| ID | Configuration | Species Acc | Macro Acc | Empty F1 | Count MAE | Latency (s) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| `A0_qwen_baseline` | Qwen 7B plain prompt (full frames) | 47.0% | 40.9% | 0.0% | 1.18 | 1.04 |
+| `A0_qwen_p1` | Qwen 7B p1 rejection prompt (full frames) | 26.0% | 19.2% | 47.2% | 1.18 | 1.01 |
+| `A0_qwen_p2` | Qwen 7B p2 morphology prompt (full frames) | 31.0% | 29.1% | 50.0% | 1.18 | 1.02 |
+| `A2_bioclip` | MegaDetector + sharp crops + BioCLIP | 20.0% | 22.7% | 32.1% | 0.71 | 0.24 |
+| `A3_speciesnet` | MegaDetector + tight crops + SpeciesNet | 52.0% | 46.9% | 32.1% | 0.71 | 0.26 |
+| `A3b_speciesnet_temporal` | A3 + temporal & static-box empty gate | **52.0%** | **46.9%** | 43.1% | **0.59** | 0.28 |
+| `A4_hybrid_router` | A3 + label-free ViewpointRouter (SpeciesNet/BioCLIP) | 44.0% | 39.1% | 32.1% | 0.71 | 0.26 |
+| `A5_temporal_gate` | A4 + temporal & static-box empty gate | 44.0% | 39.1% | 43.1% | 0.59 | 0.25 |
+| `A6_sahi_ir` | A5 + adaptive SAHI + IR CLAHE | 42.0% | 38.3% | **45.6%** | 0.66 | 0.68 |
+| `A7_full_system` | A6 + track merging (full system) | 40.0% | 37.3% | **45.6%** | 0.66 | 0.66 |
+
+![Public confirmatory A0-A7 ablation results on RTX PRO 6000](docs/report_assets/figures/fig6_public_confirmatory_ablation.png)
+
+Three empirical conclusions emerge cleanly from this confirmatory ablation:
+
+1. **Temporal and static-box gating (`A3b_speciesnet_temporal`) improves both empty rejection and counting without accuracy loss:** On clean `public_trap` clips (`n=39`), SpeciesNet climbs from `53.8%` (plain Qwen) to `71.8%` (`+18.0` pp) while cutting count MAE from `1.08` to `0.26`. Adding `temporal_gate` (`A3b`) preserves full `52.0%` overall accuracy (`71.8%` clean, `40.0%` stress) while raising overall empty F1 from `32.1%` to `43.1%` (`63.6%` on the 30 empty bursts vs. `46.2%` without the gate) and lowering overall count MAE from `0.71` to `0.59` at `0.28 s/clip` (`3.7x` faster than Qwen BF16 on the same server GPU).
+2. **Symmetric `p1`/`p2` test evaluation confirms the VLM over-rejection penalty:** Even on North American Caltech species where plain Qwen starts higher (`47.0%`), `p1` (`26.0%`, `47.2%` empty F1) and `p2` (`31.0%`, `50.0%` empty F1) trade `16–21` percentage points of animal recognition accuracy for empty rejection.
+3. **Honest negative ablation outcomes guide module pruning:** Zero-shot BioCLIP viewpoint routing (`A4_hybrid_router`) at its untuned `0.55` threshold misrouted several ground camera-trap shots to BioCLIP, lowering accuracy from `52.0%` to `44.0%` (`public_trap` `59.0%` vs. `71.8%`). Enabling `512x512` SAHI tiling and LAB CLAHE (`A6`) raised empty F1 slightly to `45.6%` (`+2.5` pp) at `2.4x` higher latency (`0.68 s/clip`) while dropping accuracy to `42.0%` (`40.0%` with track merging `A7`) due to background patch detections and tone distortion on SpeciesNet crops. Controlled ablations therefore select `A3b_speciesnet_temporal` as the default camera-trap configuration while isolating `ViewpointRouter`, SAHI, and CLAHE as experimental flags pending per-domain calibration.
+
+![Seeded before-and-after comparison on public confirmatory clips](docs/report_assets/public_comparisons/improvements.png)
 
 ---
 

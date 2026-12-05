@@ -1,0 +1,132 @@
+{
+  "badger": {
+    "common": "badger",
+    "scientific": "Taxidea taxus",
+    "synonyms": [
+      "Taxidea taxus"
+    ]
+  },
+  "bat": {
+    "common": "bat",
+    "scientific": null,
+    "synonyms": []
+  },
+  "bird": {
+    "common": "bird",
+    "scientific": null,
+    "synonyms": []
+  },
+  "bobcat": {
+    "common": "bobcat",
+    "scientific": "Lynx rufus",
+    "synonyms": [
+      "Lynx rufus"
+    ]
+  },
+  "cat": {
+    "common": "cat",
+    "scientific": "Felis catus",
+    "synonyms": [
+      "Felis catus"
+    ]
+  },
+  "cow": {
+    "common": "cow",
+    "scientific": "Bos taurus",
+    "synonyms": [
+      "Bos taurus"
+    ]
+  },
+  "coyote": {
+    "common": "coyote",
+    "scientific": "Canis latrans",
+    "synonyms": [
+      "Canis latrans"
+    ]
+  },
+  "deer": {
+    "common": "deer",
+    "scientific": "Odocoileus hemionus",
+    "synonyms": [
+      "Odocoileus hemionus"
+    ]
+  },
+  "dog": {
+    "common": "dog",
+    "scientific": "Canis lupus familiaris",
+    "synonyms": [
+      "Canis lupus familiaris"
+    ]
+  },
+  "fox": {
+    "common": "fox",
+    "scientific": "Urocyon cinereoargenteus",
+    "synonyms": [
+      "Urocyon cinereoargenteus"
+    ]
+  },
+  "grevy's zebra": {
+    "common": "grevy's zebra",
+    "scientific": "Equus grevyi",
+    "synonyms": [
+      "Equus grevyi"
+    ]
+  },
+  "insect": {
+    "common": "insect",
+    "scientific": null,
+    "synonyms": []
+  },
+  "lizard": {
+    "common": "lizard",
+    "scientific": null,
+    "synonyms": []
+  },
+  "mountain lion": {
+    "common": "mountain lion",
+    "scientific": "Puma concolor",
+    "synonyms": [
+      "Puma concolor"
+    ]
+  },
+  "opossum": {
+    "common": "opossum",
+    "scientific": "Didelphis virginiana",
+    "synonyms": [
+      "Didelphis virginiana"
+    ]
+  },
+  "rabbit": {
+    "common": "rabbit",
+    "scientific": "Sylvilagus",
+    "synonyms": [
+      "Sylvilagus"
+    ]
+  },
+  "raccoon": {
+    "common": "raccoon",
+    "scientific": "Procyon lotor",
+    "synonyms": [
+      "Procyon lotor"
+    ]
+  },
+  "rodent": {
+    "common": "rodent",
+    "scientific": null,
+    "synonyms": []
+  },
+  "skunk": {
+    "common": "skunk",
+    "scientific": "Mephitis mephitis",
+    "synonyms": [
+      "Mephitis mephitis"
+    ]
+  },
+  "squirrel": {
+    "common": "squirrel",
+    "scientific": "Sciurus",
+    "synonyms": [
+      "Sciurus"
+    ]
+  }
+}

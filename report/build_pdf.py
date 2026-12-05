@@ -111,6 +111,10 @@ def build_pdf():
                     w_px, h_px = im.size
                 target_w = min(max_width, 6.4 * inch)
                 target_h = target_w * (h_px / w_px)
+                max_height = 7.4 * inch
+                if target_h > max_height:
+                    target_h = max_height
+                    target_w = target_h * (w_px / h_px)
                 story.append(Spacer(1, 4))
                 story.append(RLImage(str(img_path), width=target_w, height=target_h))
                 story.append(Paragraph(format_inline(caption_txt), styles['caption']))

@@ -276,6 +276,45 @@ def render_poster_png():
     plt.close(fig)
 
 
+def chart_confirmatory_dark():
+    summary_path = Path(__file__).resolve().parent.parent / 'results' / 'summary' / 'public_confirmatory_summary.json'
+    if not summary_path.is_file():
+        return
+    data = read_json(summary_path)['summary']
+    keep_ids = [
+        ('A0_qwen_baseline', 'A0 Plain'),
+        ('A0_qwen_p2', 'A0 p2'),
+        ('A2_bioclip', 'A2 BioCLIP'),
+        ('A3_speciesnet', 'A3 SNet'),
+        ('A3b_speciesnet_temporal', 'A3b SNet+TG'),
+        ('A4_hybrid_router', 'A4 Hybrid'),
+        ('A6_sahi_ir', 'A6 +SAHI/IR'),
+        ('A7_full_system', 'A7 Full'),
+    ]
+    by_id = {r['id']: r for r in data}
+    labels = [lbl for rid, lbl in keep_ids if rid in by_id]
+    acc = [by_id[rid]['accuracy'] * 100 for rid, _ in keep_ids if rid in by_id]
+    ef1 = [(by_id[rid]['empty_f1'] or 0) * 100 for rid, _ in keep_ids if rid in by_id]
+
+    x = np.arange(len(labels))
+    w = 0.36
+    fig, ax = plt.subplots(figsize=(8.6, 4.4))
+    b1 = ax.bar(x - w / 2, acc, w, label='Species Acc (%)', color=CYAN)
+    b2 = ax.bar(x + w / 2, ef1, w, label='Empty F1 (%)', color=EMERALD)
+    ax.set_xticks(x)
+    ax.set_xticklabels(labels, color=TEXT, fontsize=8.5)
+    ax.set_ylim(0, 64)
+    ax.set_ylabel('Score (%)')
+    ax.set_title('Confirmatory A0–A7 Ablations (RTX PRO 6000, n=130)', fontsize=12, fontweight='bold')
+    ax.legend(loc='upper right', facecolor=BG, edgecolor=GRID)
+    for b in list(b1) + list(b2):
+        ax.text(b.get_x() + b.get_width() / 2, b.get_height() + 1.0, f'{b.get_height():.0f}%',
+                ha='center', fontsize=7.5, color=TEXT)
+    fig.tight_layout()
+    fig.savefig(OUT / 'dark_confirmatory.png')
+    plt.close(fig)
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     setup_dark()
@@ -283,6 +322,7 @@ def main():
     chart_failure_dark()
     chart_comparative_dark()
     chart_pareto_dark()
+    chart_confirmatory_dark()
     render_poster_png()
     print(f'Generated slide charts and project_poster.png in {OUT.parent}')
 

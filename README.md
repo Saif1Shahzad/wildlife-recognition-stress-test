@@ -121,3 +121,20 @@ Launch on [molab.marimo.io](https://molab.marimo.io/) (or locally with `marimo e
 | Detector + SpeciesNet | **37.2%** | **43.3%** | 36.4% | **0.99** | 2.32 s/clip |
 
 See [docs/submission_audit.md](docs/submission_audit.md) and [report/final_report.md](report/final_report.md) for strict species-level vs. coarse-label breakdowns, paired 95% confidence intervals, exploratory holdout caveats, and failure root-cause analyses.
+
+## Public Confirmatory & A0–A7 Ablation Results (MoLab RTX PRO 6000, n=130 Disjoint Clips)
+
+Executed end-to-end on an NVIDIA RTX PRO 6000 Blackwell GPU over `data/public_confirmatory_manifest.json` (`39` Caltech animal bursts, `30` empty bursts, `1` KABR aerial clip, `60` synthetic stress variants) with verified summaries tracked in [results/summary/public_confirmatory_summary.csv](results/summary/public_confirmatory_summary.csv) and [docs/report_assets/public_confirmatory_ablation.md](docs/report_assets/public_confirmatory_ablation.md):
+
+| ID | Configuration | Species Acc | Macro Acc | Empty F1 | Count MAE | Latency |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| `A0_qwen_baseline` | Qwen 7B plain prompt (full frames) | 47.0% | 40.9% | 0.0% | 1.18 | 1.04 s |
+| `A0_qwen_p1` | Qwen 7B p1 rejection prompt | 26.0% | 19.2% | 47.2% | 1.18 | 1.01 s |
+| `A0_qwen_p2` | Qwen 7B p2 morphology prompt | 31.0% | 29.1% | 50.0% | 1.18 | 1.02 s |
+| `A2_bioclip` | MegaDetector + sharp crops + BioCLIP | 20.0% | 22.7% | 32.1% | 0.71 | 0.24 s |
+| `A3_speciesnet` | MegaDetector + tight crops + SpeciesNet | 52.0% | 46.9% | 32.1% | 0.71 | 0.26 s |
+| `A3b_speciesnet_temporal` | **A3 + temporal & static-box empty gate** | **52.0%** | **46.9%** | **43.1%** | **0.59** | **0.28 s** |
+| `A4_hybrid_router` | A3 + label-free ViewpointRouter | 44.0% | 39.1% | 32.1% | 0.71 | 0.26 s |
+| `A5_temporal_gate` | A4 + temporal & static-box empty gate | 44.0% | 39.1% | 43.1% | 0.59 | 0.25 s |
+| `A6_sahi_ir` | A5 + adaptive SAHI + IR CLAHE | 42.0% | 38.3% | 45.6% | 0.66 | 0.68 s |
+| `A7_full_system` | A6 + track merging | 40.0% | 37.3% | 45.6% | 0.66 | 0.66 s |

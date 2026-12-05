@@ -389,22 +389,22 @@ def build():
     add_fade_transition_and_entrance(s10, ids10)
     set_notes(s10, 'On 134 strict species-level clips, SpeciesNet gains +23.9 percentage points (95% CI +9.7 to +38.2 pp), with +26.4 pp on synthetic stress variants. We disclose clearly that the 218-clip split was reused.')
 
-    # --- SLIDE 11: Trade-Offs & Domain Analysis ---
+    # --- SLIDE 11: Trade-Offs & Confirmatory Ablation Ladder ---
     s11 = prs.slides.add_slide(blank)
-    add_header(s11, '10 / Trade-Offs & Ablation Insights', 'Pareto Speedup vs. Aerial & Camouflaged Boundaries', 11)
-    s11.shapes.add_picture(str(CHARTS / 'dark_pareto.png'), Inches(0.55), Inches(1.38), width=Inches(7.7))
+    add_header(s11, '10 / Confirmatory Ablations & Trade-Offs', 'RTX PRO 6000 Public Confirmatory Ladder (n=130 Disjoint Clips)', 11)
+    s11.shapes.add_picture(str(CHARTS / 'dark_confirmatory.png'), Inches(0.55), Inches(1.38), width=Inches(8.55))
     tcards = [
-        ('WHY VLM FALLBACKS FAILED', 'BioCLIP top-3 held the true class on only 22/79 dev clips; Context Qwen dropped test accuracy to 14.2%.', C_CORAL),
-        ('AERIAL vs. CAMERA TRAP', 'SpeciesNet drops to 33.3% on aerial views (5/15) where BioCLIP hits 73.3% (11/15) — motivating hybrid routing.', C_AMBER),
-        ('UNSOLVED HARD CASES', 'Strict small_camouflaged remains 0/5 for both Qwen and SpeciesNet; test p1/p2 & A0–A7 ablations queued.', C_VIOLET),
+        ('A3b BEST CONFIG (0.28s)', 'SpeciesNet + TemporalGate keeps 52.0% acc (71.8% clean) & lifts Empty F1 32.1% → 43.1%, MAE 0.59.', C_EMERALD),
+        ('HONEST NEGATIVE ABLATIONS', 'Untuned Hybrid router (44%) & SAHI+CLAHE (42%) hurt SpeciesNet crops; pruned from default.', C_AMBER),
+        ('SYMMETRIC p1/p2 CHECK', 'Public p1 (26%) & p2 (31%) confirm VLM rejection still loses 16–21 pp accuracy vs plain Qwen (47%).', C_CYAN),
     ]
     ids11 = []
     for idx, (t, b, col) in enumerate(tcards):
-        c = add_rect(s11, 8.5, 1.38 + idx * 1.78, 4.25, 1.58, fill_color=C_CARD, border_color=col, border_pt=1.8)
-        add_card_text(c, t, [b], title_color=col, title_size=12, body_size=10.8)
+        c = add_rect(s11, 9.25, 1.38 + idx * 1.78, 3.5, 1.58, fill_color=C_CARD, border_color=col, border_pt=1.8)
+        add_card_text(c, t, [b], title_color=col, title_size=11.8, body_size=10.5)
         ids11.append(c.shape_id)
     add_fade_transition_and_entrance(s11, ids11)
-    set_notes(s11, 'BioCLIP runs in 1.84s and SpeciesNet in 2.32s vs 24.74s for Qwen. Reporting negative results honestly—cropped VLM fallback, Context Qwen, and SpeciesNet aerial regression—guided our hybrid router design.')
+    set_notes(s11, 'Running the full A0-A7 ablation ladder on 130 unseen public Caltech+KABR clips on MoLab RTX PRO 6000 proved A3b_speciesnet_temporal achieves the best accuracy (52%, 71.8% clean), cuts MAE to 0.59, and lifts Empty F1 +11 pp, while honestly identifying negative ablations on untuned SAHI/CLAHE and ViewpointRouter.')
 
     # --- SLIDE 12: Live Demonstration Walkthrough ---
     s12 = prs.slides.add_slide(blank)
@@ -447,11 +447,11 @@ def build():
           '• 5 new CV modules + label-free ViewpointRouter',
           '• 32 pytest tests passing locally',
           '• Gradio demo, Report PDF, Poster & Slides'], C_CYAN),
-        ('PHASE 3: QUEUED ON MOLAB GPU',
-         ['• Run Qwen p1 & p2 on test split (218/218)',
-          '• Expanded empty_threshold (0.10–0.80) tuning',
-          '• Full A0–A7 ablations via eval/run_ablations.py',
-          '• Fresh confirmatory holdout split validation'], C_AMBER),
+        ('PHASE 3: CONFIRMED ON MOLAB GPU',
+         ['• 130-clip public A0–A7 ablations complete (RTX PRO 6000)',
+          '• A3b_speciesnet_temporal: 52.0% acc (71.8% clean), 0.59 MAE',
+          '• Tracked results/summary/ & before/after PNGs committed',
+          '• Optional: re-run SA-FARI p1/p2 when 120 clips mounted'], C_VIOLET),
     ]
     ids13 = []
     for idx, (t, lines, col) in enumerate(cols):

@@ -212,6 +212,56 @@ def fig5_baseline_failure_taxonomy():
     plt.close(fig)
 
 
+def fig6_public_confirmatory_ablation():
+    """Plot the 130-clip RTX PRO 6000 public confirmatory A0-A7 ablation ladder directly from summary JSON."""
+    summary_path = Path(__file__).resolve().parent.parent / 'results' / 'summary' / 'public_confirmatory_summary.json'
+    data = read_json(summary_path)['summary']
+    short_names = {
+        'A0_qwen_baseline': 'A0 Qwen\nPlain',
+        'A0_qwen_p1': 'A0 Qwen\np1',
+        'A0_qwen_p2': 'A0 Qwen\np2',
+        'A2_bioclip': 'A2\nBioCLIP',
+        'A3_speciesnet': 'A3\nSpeciesNet',
+        'A3b_speciesnet_temporal': 'A3b SNet+\nTempGate',
+        'A4_hybrid_router': 'A4 Hybrid\nRouter',
+        'A5_temporal_gate': 'A5 +Temp\nGate',
+        'A6_sahi_ir': 'A6 +SAHI\n+IR CLAHE',
+        'A7_full_system': 'A7 Full\nSystem',
+    }
+    labels = [short_names.get(r['id'], r['id']) for r in data]
+    acc = [r['accuracy'] * 100 for r in data]
+    ef1 = [(r['empty_f1'] or 0) * 100 for r in data]
+    mae = [r['counting_mae'] for r in data]
+
+    x = np.arange(len(labels))
+    w = 0.36
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.2, 4.4), gridspec_kw={'width_ratios': [2.2, 1]})
+    b1 = ax1.bar(x - w / 2, acc, w, label='Species Accuracy (%)', color='#2563EB')
+    b2 = ax1.bar(x + w / 2, ef1, w, label='Empty-Rejection F1 (%)', color='#059669')
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(labels, fontsize=8)
+    ax1.set_ylim(0, 64)
+    ax1.set_ylabel('Score (%)')
+    ax1.set_title('Public Confirmatory Ablation Ladder (RTX PRO 6000, n=130)')
+    ax1.legend(loc='upper right', frameon=True)
+    for b in list(b1) + list(b2):
+        h = b.get_height()
+        ax1.text(b.get_x() + b.get_width() / 2, h + 1.0, f'{h:.0f}%', ha='center', fontsize=7)
+
+    colors_mae = ['#DC2626' if 'qwen' in r['id'] else ('#059669' if r['id'] == 'A3b_speciesnet_temporal' else '#475569') for r in data]
+    b3 = ax2.barh(labels[::-1], mae[::-1], color=colors_mae[::-1])
+    ax2.set_xlim(0, 1.45)
+    ax2.set_xlabel('Counting MAE (Lower is Better)')
+    ax2.set_title('Counting Error Across Ablations')
+    ax2.tick_params(axis='y', labelsize=7.5)
+    for b in b3:
+        ax2.text(b.get_width() + 0.03, b.get_y() + b.get_height() / 2, f'{b.get_width():.2f}', va='center', fontsize=7.5)
+
+    fig.tight_layout()
+    fig.savefig(OUT_DIR / 'fig6_public_confirmatory_ablation.png')
+    plt.close(fig)
+
+
 def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     setup_style()
@@ -220,7 +270,9 @@ def main():
     fig3_latency_accuracy_pareto()
     fig4_dataset_distribution()
     fig5_baseline_failure_taxonomy()
-    print(f'Generated 5 figures in {OUT_DIR}')
+    if (Path(__file__).resolve().parent.parent / 'results' / 'summary' / 'public_confirmatory_summary.json').is_file():
+        fig6_public_confirmatory_ablation()
+    print(f'Generated figures in {OUT_DIR}')
 
 
 if __name__ == '__main__':

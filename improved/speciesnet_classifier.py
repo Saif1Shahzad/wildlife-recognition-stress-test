@@ -27,11 +27,11 @@ def normalize(name):
     return re.sub(r'[^a-z0-9]', '', clean)
 
 
-def label_mapping(labels, model_labels):
+def label_mapping(labels, model_labels, names_path=None):
     records = {text: text.split(';') for text in model_labels}
     if any(len(parts) != 7 for parts in records.values()):
         raise ValueError('Unexpected SpeciesNet taxonomy format')
-    names = read_json(CONFIGS / 'species_names.json')
+    names = read_json(names_path or (CONFIGS / 'species_names.json'))
     mapping = {}
     for label in labels:
         config = names[label]
@@ -52,14 +52,14 @@ def label_mapping(labels, model_labels):
 
 
 class SpeciesNet:
-    def __init__(self, labels):
+    def __init__(self, labels, names_path=None):
         from speciesnet.classifier import SpeciesNetClassifier
         from speciesnet.utils import BBox
 
         self.labels = labels
         self.model = SpeciesNetClassifier(str(MODEL_DIR))
         self.full_crop = BBox(xmin=0.0, ymin=0.0, width=1.0, height=1.0)
-        self.mapping = label_mapping(labels, self.model.labels.values())
+        self.mapping = label_mapping(labels, self.model.labels.values(), names_path=names_path)
         if not any(self.mapping.values()):
             raise ValueError('SpeciesNet taxonomy did not match any project label')
 

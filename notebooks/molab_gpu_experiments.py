@@ -64,18 +64,21 @@ def _(mo):
         full_width=True,
     )
     run_setup = mo.ui.run_button(label="1. Install CUDA Deps & Verify Models (+ SpeciesNet)")
+    run_public_confirmatory = mo.ui.run_button(label="1B. Run Public Confirmatory + A0–A7 Ablations (No SA-FARI Needed)")
     run_dataset = mo.ui.run_button(label="2. Load SA-FARI + Fetch Public Data + Build Stress/Splits")
     run_gpu_queue = mo.ui.run_button(label="3. Run Prioritized GPU Experiments (Baseline + Ablations)")
     export_summaries = mo.ui.run_button(label="4. Export Tracked Summaries to results/summary/")
     mo.vstack([
         safari_zip_upload,
         safari_source_input,
-        mo.hstack([run_setup, run_dataset, run_gpu_queue, export_summaries]),
+        mo.hstack([run_setup, run_public_confirmatory]),
+        mo.hstack([run_dataset, run_gpu_queue, export_summaries]),
     ])
     return (
         export_summaries,
         run_dataset,
         run_gpu_queue,
+        run_public_confirmatory,
         run_setup,
         safari_source_input,
         safari_zip_upload,
@@ -127,6 +130,29 @@ def _(Path, json, mo, run_setup, shutil, subprocess):
 
 
 @app.cell
+def _(Path, mo, run_public_confirmatory, subprocess):
+    public_log = "Click Button 1B (after Button 1) to run the 100% public Caltech + KABR + Stress confirmatory A0–A7 benchmark."
+    _summary_md = ""
+    if run_public_confirmatory.value:
+        _cmds = [
+            ["python", "-m", "scripts.fetch_public_confirmatory"],
+            ["python", "-m", "eval.run_public_confirmatory"],
+        ]
+        _logs = []
+        for _cmd in _cmds:
+            _proc = subprocess.run(_cmd, capture_output=True, text=True)
+            _logs.append(f"$ {' '.join(_cmd)} -> rc={_proc.returncode}\n{_proc.stdout[-800:]}\n{_proc.stderr[-400:]}")
+            if _proc.returncode != 0:
+                break
+        public_log = "\n\n".join(_logs)
+        _md_file = Path("docs/report_assets/public_confirmatory_ablation.md")
+        if _md_file.is_file():
+            _summary_md = "\n\n" + _md_file.read_text(encoding="utf-8")
+    mo.vstack([mo.code(public_log), mo.md(_summary_md)])
+    return (public_log,)
+
+
+@app.cell
 def _(
     Path,
     mo,
@@ -137,7 +163,7 @@ def _(
     subprocess,
     zipfile,
 ):
-    dataset_status = "Upload/link SA-FARI clips (optional for public-only test) and click Button 2."
+    dataset_status = "Upload/link SA-FARI clips (if available) and click Button 2."
     if run_dataset.value:
         _clips_dir = Path("data/clips")
         _clips_dir.mkdir(parents=True, exist_ok=True)
@@ -202,7 +228,7 @@ def _(
 
 @app.cell
 def _(mo, run_gpu_queue, subprocess):
-    queue_log = "Click Button 3 to execute prioritized resumable GPU experiments."
+    queue_log = "Click Button 3 to execute prioritized resumable GPU experiments on the 312-clip SA-FARI manifest."
     if run_gpu_queue.value:
         _queue = [
             ["python", "-m", "baseline.run_baseline", "--model", "qwen", "--prompt", "p1", "--split", "test", "--limit", "5"],
@@ -241,6 +267,8 @@ def _(Path, export_summaries, mo, shutil):
             "speciesnet_taxonomy_mapping.csv",
             "submission_baseline_audit.json",
             "tuning_dev.json",
+            "public_confirmatory_summary.csv",
+            "public_confirmatory_summary.json",
         ]:
             if (_src / _name).is_file():
                 shutil.copy2(_src / _name, _dst / _name)

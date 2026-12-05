@@ -9,8 +9,8 @@ def normalize(text):
     return ' '.join(unicodedata.normalize('NFKC', text).casefold().split())
 
 
-def alias_map(labels):
-    names = CONFIGS / 'species_names.json'
+def alias_map(labels, names_path=None):
+    names = names_path or (CONFIGS / 'species_names.json')
     known = read_json(names) if names.is_file() else {}
     aliases = {normalize(label): label for label in labels}
     for label in labels:

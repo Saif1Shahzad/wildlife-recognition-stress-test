@@ -11,6 +11,7 @@ results/*
 data/.manifest.lock
 data/acquisition/
 data/clips/
+data/public_clips/
 .app-deps/
 logs/
 report/*.aux

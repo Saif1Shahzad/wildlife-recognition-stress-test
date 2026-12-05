@@ -10,6 +10,7 @@ def _():
     import os
     import shutil
     import subprocess
+    import sys
     import zipfile
     from pathlib import Path
     import marimo as mo
@@ -47,7 +48,7 @@ def _():
         - **Device:** `{_gpu_name}` ({_vram_gb:.1f} GB VRAM) | **Free Disk:** `{_disk_free_gb:.1f} GB`
         """
     )
-    return Path, json, mo, os, shutil, subprocess, zipfile
+    return Path, json, mo, os, shutil, subprocess, sys, zipfile
 
 
 @app.cell
@@ -86,14 +87,16 @@ def _(mo):
 
 
 @app.cell
-def _(Path, json, mo, run_setup, shutil, subprocess):
+def _(Path, json, mo, run_setup, shutil, subprocess, sys):
     setup_log = "Click Button 1 to install CUDA dependencies, cache Qwen/MegaDetector/BioCLIP, and fetch SpeciesNet v4.0.3a."
     if run_setup.value:
+        _py = sys.executable
+        _installer = ["uv", "pip", "install", "--python", _py, "-q"] if shutil.which("uv") else [_py, "-m", "pip", "install", "-q"]
         _cmds = [
-            ["pip", "install", "-q", "-r", "requirements-cuda.txt"],
-            ["pip", "install", "-q", "--no-deps", "PytorchWildlife==1.3.1"],
-            ["pip", "install", "-q", "kagglehub"],
-            ["python", "-m", "scripts.download_models", "detector", "qwen", "bioclip"],
+            [*_installer, "-r", "requirements-cuda.txt"],
+            [*_installer, "--no-deps", "PytorchWildlife==1.3.1"],
+            [*_installer, "kagglehub"],
+            [_py, "-m", "scripts.download_models", "detector", "qwen", "bioclip"],
         ]
         _outputs = []
         _ok = True
@@ -121,22 +124,23 @@ def _(Path, json, mo, run_setup, shutil, subprocess):
                 _info = json.loads(_info_file.read_text(encoding="utf-8"))
                 _info["detector"] = str(Path("models_cache/torch/hub/checkpoints/MDV6-yolov10-c.pt").resolve())
                 _info_file.write_text(json.dumps(_info, indent=2) + "\n", encoding="utf-8")
-                _v = subprocess.run(["python", "-m", "scripts.download_models", "detector", "qwen", "bioclip", "speciesnet"],
+                _v = subprocess.run([_py, "-m", "scripts.download_models", "detector", "qwen", "bioclip", "speciesnet"],
                                     capture_output=True, text=True)
                 _outputs.append(f"$ verify speciesnet -> rc={_v.returncode}\n{_v.stdout[-500:]}\n{_v.stderr[-300:]}")
         setup_log = "\n\n".join(_outputs)
-    mo.code(setup_log)
+    mo.md(f"```\n{setup_log}\n```")
     return (setup_log,)
 
 
 @app.cell
-def _(Path, mo, run_public_confirmatory, subprocess):
-    public_log = "Click Button 1B (after Button 1) to run the 100% public Caltech + KABR + Stress confirmatory A0–A7 benchmark."
+def _(Path, mo, run_public_confirmatory, subprocess, sys):
+    public_log = "Click Button 1B (after Button 1) to run the 100% public Caltech + KABR + Stress confirmatory A0-A7 benchmark."
     _summary_md = ""
     if run_public_confirmatory.value:
+        _py = sys.executable
         _cmds = [
-            ["python", "-m", "scripts.fetch_public_confirmatory"],
-            ["python", "-m", "eval.run_public_confirmatory"],
+            [_py, "-m", "scripts.fetch_public_confirmatory"],
+            [_py, "-m", "eval.run_public_confirmatory"],
         ]
         _logs = []
         for _cmd in _cmds:
@@ -148,7 +152,7 @@ def _(Path, mo, run_public_confirmatory, subprocess):
         _md_file = Path("docs/report_assets/public_confirmatory_ablation.md")
         if _md_file.is_file():
             _summary_md = "\n\n" + _md_file.read_text(encoding="utf-8")
-    mo.vstack([mo.code(public_log), mo.md(_summary_md)])
+    mo.vstack([mo.md(f"```\n{public_log}\n```"), mo.md(_summary_md)])
     return (public_log,)
 
 
@@ -161,10 +165,12 @@ def _(
     safari_zip_upload,
     shutil,
     subprocess,
+    sys,
     zipfile,
 ):
     dataset_status = "Upload/link SA-FARI clips (if available) and click Button 2."
     if run_dataset.value:
+        _py = sys.executable
         _clips_dir = Path("data/clips")
         _clips_dir.mkdir(parents=True, exist_ok=True)
         _logs = []
@@ -209,12 +215,12 @@ def _(
         _logs.append(f"Base SA-FARI clips present: {_safari_count}/120")
 
         for _mod in ["scripts.fetch_aerial_dataset", "scripts.fetch_empty_clips"]:
-            _proc = subprocess.run(["python", "-m", _mod], capture_output=True, text=True)
+            _proc = subprocess.run([_py, "-m", _mod], capture_output=True, text=True)
             _logs.append(f"$ python -m {_mod} -> rc={_proc.returncode}\n{_proc.stdout[-500:]}")
 
         if _safari_count >= 120:
             for _mod in ["scripts.make_stress_variants", "scripts.make_splits", "scripts.make_species_names"]:
-                _proc = subprocess.run(["python", "-m", _mod], capture_output=True, text=True)
+                _proc = subprocess.run([_py, "-m", _mod], capture_output=True, text=True)
                 _logs.append(f"$ python -m {_mod} -> rc={_proc.returncode}\n{_proc.stdout[-400:]}")
         else:
             _logs.append(
@@ -222,22 +228,23 @@ def _(
                 "generation and full-manifest evaluation."
             )
         dataset_status = "\n\n".join(_logs)
-    mo.code(dataset_status)
+    mo.md(f"```\n{dataset_status}\n```")
     return (dataset_status,)
 
 
 @app.cell
-def _(mo, run_gpu_queue, subprocess):
+def _(mo, run_gpu_queue, subprocess, sys):
     queue_log = "Click Button 3 to execute prioritized resumable GPU experiments on the 312-clip SA-FARI manifest."
     if run_gpu_queue.value:
+        _py = sys.executable
         _queue = [
-            ["python", "-m", "baseline.run_baseline", "--model", "qwen", "--prompt", "p1", "--split", "test", "--limit", "5"],
-            ["python", "-m", "baseline.run_baseline", "--model", "qwen", "--prompt", "p1", "--split", "test"],
-            ["python", "-m", "baseline.run_baseline", "--model", "qwen", "--prompt", "p2", "--split", "test"],
-            ["python", "-m", "eval.failure_analysis", "--model", "qwen", "--split", "test", "--prompts", "baseline", "p1", "p2", "--visuals", "--output", "docs/failure_analysis_test.md"],
-            ["python", "-m", "eval.tune_thresholds"],
-            ["python", "-m", "eval.run_ablations", "--split", "test", "--execute"],
-            ["python", "-m", "eval.make_visuals", "--split", "test"],
+            [_py, "-m", "baseline.run_baseline", "--model", "qwen", "--prompt", "p1", "--split", "test", "--limit", "5"],
+            [_py, "-m", "baseline.run_baseline", "--model", "qwen", "--prompt", "p1", "--split", "test"],
+            [_py, "-m", "baseline.run_baseline", "--model", "qwen", "--prompt", "p2", "--split", "test"],
+            [_py, "-m", "eval.failure_analysis", "--model", "qwen", "--split", "test", "--prompts", "baseline", "p1", "p2", "--visuals", "--output", "docs/failure_analysis_test.md"],
+            [_py, "-m", "eval.tune_thresholds"],
+            [_py, "-m", "eval.run_ablations", "--split", "test", "--execute"],
+            [_py, "-m", "eval.make_visuals", "--split", "test"],
         ]
         _logs = []
         for _cmd in _queue:
@@ -246,7 +253,7 @@ def _(mo, run_gpu_queue, subprocess):
             if _proc.returncode != 0:
                 break
         queue_log = "\n\n".join(_logs)
-    mo.code(queue_log)
+    mo.md(f"```\n{queue_log}\n```")
     return (queue_log,)
 
 

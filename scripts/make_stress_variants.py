@@ -7,8 +7,11 @@ from dataset import CLIPS, MANIFEST, add_rows
 
 
 def main():
+    import argparse
     import cv2
     import numpy as np
+
+    argparse.ArgumentParser(description=__doc__).parse_args()
 
     seed = settings()['seed']
     rows = sorted((r for r in read_json(MANIFEST) if r['category'] == 'standard_day'),

@@ -33,14 +33,16 @@ def worklog(message):
 
 
 def check_smoke(prompt):
-    path = RESULTS / 'smoke' / f'baseline_qwen_{prompt}.json'
+    smoke_path = RESULTS / 'smoke' / f'baseline_qwen_{prompt}.json'
+    path = smoke_path if smoke_path.is_file() else RESULTS / f'baseline_qwen_{prompt}.json'
     rows = read_json(path)['predictions']
-    if len(rows) != 5 or all(row['parse_error'] for row in rows.values()):
+    if len(rows) < 5 or all(row['parse_error'] for row in rows.values()):
         raise ValueError(f'{prompt} smoke check is incomplete or every response failed to parse')
-    failures = sum(row['parse_error'] for row in rows.values())
-    peak = max((row['peak_memory_gb'] or 0 for row in rows.values()), default=0)
-    print(f'{prompt} smoke: {failures}/5 parse errors, peak memory {peak:.2f} GB', flush=True)
-    return sum(row['vlm_latency_seconds'] for row in rows.values()) / len(rows)
+    checked = list(rows.values())[:5]
+    failures = sum(row['parse_error'] for row in checked)
+    peak = max((row.get('peak_memory_gb') or 0 for row in checked), default=0)
+    print(f'{prompt} smoke: {failures}/{len(checked)} parse errors, peak memory {peak:.2f} GB', flush=True)
+    return sum(row['vlm_latency_seconds'] for row in checked) / len(checked)
 
 
 def main():

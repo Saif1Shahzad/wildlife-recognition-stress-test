@@ -2,7 +2,7 @@
 from collections import Counter
 
 
-def ranked_crops(tracks, frames, padding, maximum):
+def ranked_crops(tracks, frames, padding, maximum, enhance_ir=False, ir_cfg=None):
     import cv2
     from PIL import Image
 
@@ -18,6 +18,17 @@ def ranked_crops(tracks, frames, padding, maximum):
                            max(0, int(x1 - dx)):min(w, round(x2 + dx))]
             if min(region.shape[:2]) < 2:
                 continue
+            if enhance_ir:
+                from improved.ir_enhance import maybe_enhance_crop
+
+                cfg = ir_cfg or {}
+                region, _ = maybe_enhance_crop(
+                    region,
+                    sat_threshold=cfg.get('sat_threshold', 15.0),
+                    val_threshold=cfg.get('val_threshold', 55.0),
+                    clip_limit=cfg.get('clip_limit', 2.5),
+                    tile_grid=tuple(cfg.get('tile_grid', (8, 8))),
+                )
             gray = cv2.cvtColor(region, cv2.COLOR_BGR2GRAY)
             sharpness = cv2.Laplacian(gray, cv2.CV_64F).var()
             ranked.append((sharpness, region))

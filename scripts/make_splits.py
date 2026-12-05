@@ -7,6 +7,9 @@ from dataset import CLIPS, MANIFEST, SPLITS, dataset_ready
 
 
 def main():
+    import argparse
+
+    argparse.ArgumentParser(description=__doc__).parse_args()
     params = settings()
     rng = Random(params['seed'])
     rows = read_json(MANIFEST)

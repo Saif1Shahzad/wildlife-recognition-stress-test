@@ -1,6 +1,6 @@
 """Load cached models (download on cache miss) and exercise real inference."""
 import argparse
-from importlib.metadata import version
+from importlib.metadata import PackageNotFoundError, version
 
 from config import DOCS
 from models import BioCLIP, Detector, VLM
@@ -19,12 +19,23 @@ def verify(name):
         classifier = BioCLIP()
         classifier.probabilities([image], classifier.text_features(['a tiger', 'a leopard']))
         return classifier.device
+    if name == 'speciesnet':
+        from improved.speciesnet_classifier import MODEL_DIR, SpeciesNet
+
+        if not MODEL_DIR.is_dir():
+            raise FileNotFoundError(
+                f'Cache google/speciesnet/pyTorch/v4.0.3a/1 into {MODEL_DIR} first'
+            )
+        clf = SpeciesNet(['ocelot', 'puma'])
+        clf.probabilities([image], 'common')
+        return f'{clf.model.device} ({len(clf.model.labels)} taxa)'
     model = VLM(name)
     try:
         text, _ = model.predict('Describe the color in one word.', [image])
         if not text:
             raise RuntimeError('The model returned no text for the smoke check')
-        return f'{model.mx.default_device()}; returned {text[:50]!r}'
+        device_desc = str(model.mx.default_device()) if model.backend == 'mlx' else f'transformers:{model.model.device}'
+        return f'{device_desc}; returned {text[:50]!r}'
     finally:
         model.close()
 
@@ -47,9 +58,12 @@ def main():
         row = f'| {name} | {status} | {detail.replace(chr(10), " ").replace("|", "/")} |'
         rows.append(row)
         print(row, flush=True)
-        report.write_text('# Model availability\n\n' + '\n'.join(rows) + '\n')
-    for package in ('torch', 'mlx-vlm', 'PytorchWildlife'):
-        print(f'{package}=={version(package)}')
+        report.write_text('# Model availability\n\n' + '\n'.join(rows) + '\n', encoding='utf-8')
+    for package in ('torch', 'mlx-vlm', 'transformers', 'PytorchWildlife', 'speciesnet'):
+        try:
+            print(f'{package}=={version(package)}')
+        except PackageNotFoundError:
+            print(f'{package}: not installed')
     return int(failed)
 
 

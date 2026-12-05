@@ -7,7 +7,10 @@ from tempfile import gettempdir, mkdtemp
 from threading import Lock, Thread
 from time import sleep, time
 
-ROOT = Path(gettempdir()) / f'wildlife-analyzer-{os.getuid()}'
+import getpass
+
+_USER_ID = str(os.getuid()) if hasattr(os, 'getuid') else getpass.getuser()
+ROOT = Path(gettempdir()) / f'wildlife-analyzer-{_USER_ID}'
 UPLOADS = ROOT / 'uploads'
 SESSIONS = ROOT / 'sessions'
 os.environ['GRADIO_TEMP_DIR'] = str(UPLOADS)

@@ -45,21 +45,30 @@ def summary_row(label, metrics):
     return '| ' + ' | '.join([label, f"{metrics['coverage']}/{metrics['n']}", *rendered]) + ' |'
 
 
-def save_examples(examples, target):
+def save_examples(examples, target, truth_map=None, preds_by_prompt=None):
     from PIL import Image, ImageDraw
 
     directory = target.parent / 'report_assets' / target.stem
     directory.mkdir(parents=True, exist_ok=True)
     for index, (reason, ids) in enumerate(examples, 1):
-        sheet = Image.new('RGB', (936, 32 + 208 * len(ids)), '#161922')
+        prompt_name = reason.split(' / ', 1)[0] if ' / ' in reason else None
+        sheet = Image.new('RGB', (936, 36 + 220 * len(ids)), '#161922')
         draw = ImageDraw.Draw(sheet)
         draw.text((12, 10), reason, fill='white')
         for row, clip in enumerate(ids):
-            top = 32 + 208 * row
-            draw.text((12, top + 4), clip, fill='white')
+            top = 36 + 220 * row
+            label_line = clip
+            if truth_map and clip in truth_map:
+                t = truth_map[clip]
+                gt_lbl = 'EMPTY' if t['is_empty'] else t['species']
+                label_line += f" | GT: {gt_lbl} (n={t['animal_count']})"
+            if preds_by_prompt and prompt_name in preds_by_prompt and clip in preds_by_prompt[prompt_name]:
+                p = preds_by_prompt[prompt_name][clip]
+                label_line += f" | Pred: {p.get('species')} (n={p.get('animal_count')})"
+            draw.text((12, top + 4), label_line, fill='#E2E8F0')
             for column, image in enumerate(paper_images(CLIPS / clip, 3, 300)):
                 image.thumbnail((300, 180))
-                sheet.paste(image, (12 + 308 * column, top + 22))
+                sheet.paste(image, (12 + 308 * column, top + 24))
         sheet.save(directory / f'{index:03d}.png')
 
 
@@ -77,6 +86,7 @@ def main():
     categories = {r['category'] for r in truth}
     rng = Random(settings()['seed'])
     evidence = {}
+    preds_by_prompt = {}
     examples = []
     sections = [f'# Baseline failure analysis — {args.split}',
                 'Example IDs are drawn without replacement from each sorted bucket with the configured seed. '
@@ -86,6 +96,7 @@ def main():
         if not path.exists():
             continue
         preds = load_predictions(path)
+        preds_by_prompt[prompt] = preds
         missing = sum(row['clip_id'] not in preds for row in truth)
         if missing and not args.allow_partial:
             raise ValueError(f'{prompt} is missing {missing} predictions for {args.split}')
@@ -124,16 +135,17 @@ def main():
         examples.extend((f'{prompt} / {reason}', ids) for reason, ids in samples)
     if not evidence:
         raise ValueError(f'No {args.model} predictions found for {args.split}')
-    args.output.write_text('\n\n'.join(sections) + '\n')
+    args.output.write_text('\n\n'.join(sections) + '\n', encoding='utf-8')
     write_json(RESULTS / f'failure_evidence_{args.model}_{args.split}.json', evidence)
     confusion_path = RESULTS / f'confusions_{args.model}_{args.split}.csv'
-    with confusion_path.open('w', newline='') as handle:
+    with confusion_path.open('w', newline='', encoding='utf-8') as handle:
         writer = csv.writer(handle)
         writer.writerow(['prompt', 'actual', 'predicted', 'count'])
         for name, report in evidence.items():
             writer.writerows([name, *pair] for pair in report['confusions'])
     if args.visuals:
-        save_examples(examples, args.output)
+        truth_map = {row['clip_id']: row for row in truth}
+        save_examples(examples, args.output, truth_map=truth_map, preds_by_prompt=preds_by_prompt)
     print(args.output)
 
 

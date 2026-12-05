@@ -10,6 +10,9 @@ from scripts.run_dev import run, worklog
 
 
 def main():
+    import argparse
+
+    argparse.ArgumentParser(description=__doc__).parse_args()
     if not (CONFIGS / 'p2_cues.json').is_file():
         raise FileNotFoundError('Freeze p2 cues from the completed development error analysis first')
     dev = select_rows('dev')
@@ -20,25 +23,23 @@ def main():
         if any(row['clip_id'] not in predictions for row in dev):
             raise ValueError(f'Incomplete development predictions for {name}')
     worklog('Started submission MVP. Select one held-out Qwen comparator by dev species accuracy, breaking ties by empty F1.')
-    with (RESULTS / 'submission_tuning.log').open('a') as tuning_log:
-        tuning = None
-        if 'tuned' not in settings():
-            tuning = subprocess.Popen([sys.executable, '-m', 'eval.tune_thresholds'], stdout=tuning_log,
-                                      stderr=subprocess.STDOUT)
-        try:
-            run('baseline.run_baseline', '--model', 'qwen', '--prompt', 'p2', '--split', 'dev', '--limit', '5')
-            smoke = load_predictions(RESULTS / 'baseline_qwen_p2.json')
-            checked = [smoke[row['clip_id']] for row in dev[:5]]
-            failures = sum(bool(row['parse_error']) for row in checked)
-            print(f'Frozen p2 smoke: {failures}/{len(checked)} parse errors; '
-                  f'peak {max((row["peak_memory_gb"] or 0) for row in checked):.2f} GB', flush=True)
-            if failures == len(checked):
-                raise ValueError('Every p2 smoke output failed to parse')
-            run('baseline.run_baseline', '--model', 'qwen', '--prompt', 'p2', '--split', 'dev')
-            run('eval.failure_analysis', '--model', 'qwen', '--split', 'dev', '--visuals')
-        finally:
-            if tuning is not None and tuning.wait():
+    RESULTS.mkdir(parents=True, exist_ok=True)
+    if 'tuned' not in settings():
+        with (RESULTS / 'submission_tuning.log').open('w', encoding='utf-8') as tuning_log:
+            proc = subprocess.run([sys.executable, '-m', 'eval.tune_thresholds'], stdout=tuning_log,
+                                  stderr=subprocess.STDOUT)
+            if proc.returncode:
                 raise RuntimeError('Development tuning failed. See results/submission_tuning.log')
+    run('baseline.run_baseline', '--model', 'qwen', '--prompt', 'p2', '--split', 'dev', '--limit', '5')
+    smoke = load_predictions(RESULTS / 'baseline_qwen_p2.json')
+    checked = [smoke[row['clip_id']] for row in dev[:5]]
+    failures = sum(bool(row['parse_error']) for row in checked)
+    print(f'Frozen p2 smoke: {failures}/{len(checked)} parse errors; '
+          f'peak {max((row.get("peak_memory_gb") or 0) for row in checked):.2f} GB', flush=True)
+    if failures == len(checked):
+        raise ValueError('Every p2 smoke output failed to parse')
+    run('baseline.run_baseline', '--model', 'qwen', '--prompt', 'p2', '--split', 'dev')
+    run('eval.failure_analysis', '--model', 'qwen', '--split', 'dev', '--visuals')
     scores = {}
     for name in ('baseline', 'p1', 'p2'):
         predictions = load_predictions(RESULTS / f'baseline_qwen_{name}.json')

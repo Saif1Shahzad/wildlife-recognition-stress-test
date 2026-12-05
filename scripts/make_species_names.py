@@ -24,6 +24,9 @@ DISPLAY = {'red-billed currasow': 'red-billed curassow', 'ninebanded armadillo':
 
 
 def main():
+    import argparse
+
+    argparse.ArgumentParser(description=__doc__).parse_args()
     entries = {}
     for label in vocabulary():
         name = DISPLAY.get(label, label.strip())

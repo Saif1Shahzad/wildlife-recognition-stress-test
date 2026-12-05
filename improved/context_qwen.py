@@ -22,9 +22,10 @@ def view_prompt(labels, cues, aerial):
                       'Return one line. Write the chosen species name, then a pipe character, then High or Low.'])
 
 
-def predict(row, detector, params, model, prompts, aliases):
+def predict(row, detector, params, model, prompts, aliases, router=None):
     import cv2
     from PIL import Image
+    from improved.viewpoint_router import ViewpointRouter
 
     started = perf_counter()
     common = params['tuned']
@@ -37,14 +38,16 @@ def predict(row, detector, params, model, prompts, aliases):
         context_index = observations[len(observations) // 2][0]
         wide = Image.fromarray(cv2.cvtColor(frames[context_index], cv2.COLOR_BGR2RGB))
         wide.thumbnail((512, 512))
+        active_router = router or ViewpointRouter()
+        aerial = active_router.is_aerial([wide], params.get('viewpoint_router', {}).get('aerial_threshold', 0.55))
         crops = ranked_crops({dominant: observations}, frames, common['padding'], 2).get(dominant, [])
         for crop in crops:
             crop.thumbnail((384, 384))
         model_started = perf_counter()
-        text, _ = model.predict(prompts[row['category'] == 'aerial'], [wide, *crops])
+        text, _ = model.predict(prompts[aerial], [wide, *crops])
         inference = perf_counter() - model_started
         prediction = parse_output(text, aliases, allow_empty=False)
-        prediction.update(raw_output=text, is_empty=False)
+        prediction.update(raw_output=text, is_empty=False, aerial_routed=aerial)
     else:
         prediction = {'species': 'none', 'is_empty': True, 'confidence': 'high', 'parse_error': False}
     prediction.update(animal_count=count if common['count_method'] == 'max' else len(tracks),

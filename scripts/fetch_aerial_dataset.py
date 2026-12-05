@@ -56,6 +56,34 @@ def materialize_video(source, target):
     temporary.replace(target)
 
 
+def trim_frame_limit(source):
+    import cv2
+
+    capture = cv2.VideoCapture(str(source))
+    try:
+        fps = capture.get(cv2.CAP_PROP_FPS)
+        return round(15 * fps) if fps else None
+    finally:
+        capture.release()
+
+
+def filter_trimmed_annotations(annotations, max_frame):
+    """Retain annotations visible inside the 15-second trimmed clip window."""
+    if max_frame is None:
+        return annotations
+    kept = []
+    for ann in annotations:
+        frame_val = ann.get('frame') or ann.get('frame_id') or ann.get('frame_idx')
+        if frame_val is not None and str(frame_val).strip() != '':
+            try:
+                if int(float(frame_val)) >= max_frame:
+                    continue
+            except ValueError:
+                pass
+        kept.append(ann)
+    return kept
+
+
 def index_clip(row):
     clip = row['clip_id']
     name = f'kabr_{clip}.mp4'
@@ -63,8 +91,20 @@ def index_clip(row):
         label_path = ACQUISITION / f'{clip}.csv'
         if not label_path.exists():
             label_path.write_bytes(fetch(f'clips/{clip}/labels.csv'))
+        max_frame = None
+        if not (CLIPS / name).is_file():
+            original = ACQUISITION / name
+            if not original.is_file():
+                temporary = original.with_suffix('.part')
+                with urlopen(REPO + f'clips/{clip}/clip.mp4', timeout=60) as source, temporary.open('wb') as target:
+                    copyfileobj(source, target, length=1024 * 1024)
+                temporary.replace(original)
+            max_frame = trim_frame_limit(original)
+            materialize_video(original, CLIPS / name)
+        elif (ACQUISITION / name).is_file():
+            max_frame = trim_frame_limit(ACQUISITION / name)
         tracks = {}
-        for ann in read_csv(label_path.read_bytes()):
+        for ann in filter_trimmed_annotations(read_csv(label_path.read_bytes()), max_frame):
             if ann['outside'].strip().lower() in {'1', 'true', 'yes'} or not ann['track_id']:
                 continue
             if ann['species'] not in SPECIES:
@@ -75,14 +115,6 @@ def index_clip(row):
         counts = Counter(tracks.values()).most_common()
         if not counts or (len(counts) > 1 and counts[0][1] == counts[1][1]):
             raise ValueError('No unique dominant species from annotated tracks')
-        if not (CLIPS / name).is_file():
-            original = ACQUISITION / name
-            if not original.is_file():
-                temporary = original.with_suffix('.part')
-                with urlopen(REPO + f'clips/{clip}/clip.mp4', timeout=60) as source, temporary.open('wb') as target:
-                    copyfileobj(source, target, length=1024 * 1024)
-                temporary.replace(original)
-            materialize_video(original, CLIPS / name)
         return dict(clip_id=name, source='kabr', category='aerial', is_empty=False,
                     species=counts[0][0], animal_count=len(tracks),
                     split_group=row['fair2_video_eventID'] or row['video_id'])

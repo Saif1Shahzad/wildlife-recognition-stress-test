@@ -13,6 +13,10 @@ empty_threshold_candidates:
 - 0.3
 - 0.35
 - 0.4
+- 0.5
+- 0.6
+- 0.7
+- 0.8
 crop_padding_candidates:
 - 0.15
 - 0.4
@@ -28,6 +32,27 @@ bioclip_confidence_candidates:
 - 0.65
 - 0.8
 bioclip_confidence_target: 0.8
+temporal_gate:
+  gate_conf: 0.4
+  high_conf: 0.65
+  min_hits: 2
+  suppress_static: true
+  iou_threshold: 0.92
+sahi:
+  trigger_conf: 0.35
+  tile_size: 512
+  overlap: 0.2
+ir_enhance:
+  sat_threshold: 15.0
+  val_threshold: 55.0
+  clip_limit: 2.5
+  tile_grid: [8, 8]
+track_merge:
+  min_frames: 2
+  max_frame_gap: 15
+  max_norm_dist: 0.15
+viewpoint_router:
+  aerial_threshold: 0.55
 tuned:
   empty_threshold: 0.4
   padding: 0.4

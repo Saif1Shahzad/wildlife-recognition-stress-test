@@ -24,7 +24,11 @@ def prompt_for(candidates, cues, aerial, require_confidence=False):
                       output])
 
 
-def inspect_clip(row, detector, classifier, vlm, params, cues, ceiling):
+def inspect_clip(row, detector, classifier, vlm, params, cues, ceiling, router=None):
+    import cv2
+    from PIL import Image
+    from improved.viewpoint_router import ViewpointRouter
+
     started = perf_counter()
     frames = detector['frames']
     tracks, maximum = candidate_tracks(frames, params['tuned']['empty_threshold'])
@@ -34,6 +38,10 @@ def inspect_clip(row, detector, classifier, vlm, params, cues, ceiling):
     sampled = dict(sample_frames(CLIPS / row['clip_id'], params['detector_frames']))
     common = params['tuned']
     crops = ranked_crops(tracks, sampled, common['padding'], common['crops_per_track'])
+    mid_idx = sorted(sampled)[len(sampled) // 2]
+    mid_rgb = Image.fromarray(cv2.cvtColor(sampled[mid_idx], cv2.COLOR_BGR2RGB))
+    active_router = router or ViewpointRouter(classifier.model)
+    aerial = active_router.is_aerial([mid_rgb], params.get('viewpoint_router', {}).get('aerial_threshold', 0.55))
     shortlist = []
     for images in crops.values():
         probs = classifier.probabilities(images, common['template']).mean(axis=0)
@@ -49,14 +57,15 @@ def inspect_clip(row, detector, classifier, vlm, params, cues, ceiling):
             for image in cropped:
                 image.thumbnail((384, 384))
             start = perf_counter()
-            text, _ = vlm.predict(prompt_for(labels, cues, row['category'] == 'aerial'), cropped)
+            text, _ = vlm.predict(prompt_for(labels, cues, aerial), cropped)
             answers = dict(zip('ABC', labels))
             label = answers.get(text.strip().upper().removesuffix('.'))
             decision = {'species': label, 'parse_error': label is None}
             outcome.update(qwen=decision, raw=text, seconds=perf_counter() - start)
         outcomes.append(outcome)
     count = maximum if common['count_method'] == 'max' else len(tracks)
-    return {'tracks': outcomes, 'animal_count': count, 'is_empty': False, 'specialist_seconds': elapsed}
+    return {'tracks': outcomes, 'animal_count': count, 'is_empty': False, 'aerial_routed': aerial,
+            'specialist_seconds': elapsed}
 
 
 def predict_from_evidence(record, cutoff, confidence_threshold):

@@ -15,7 +15,7 @@ def box_iou(a, b):
     return inter / union if union > 0.0 else 0.0
 
 
-def suppress_static_boxes(frames, iou_threshold=0.92, min_static_frames=3, high_conf_exempt=0.75):
+def suppress_static_boxes(frames, iou_threshold=0.92, min_static_frames=3, high_conf_exempt=0.50):
     """Filter persistent zero-motion detections (rocks, logs, shadows) while preserving high-confidence animals."""
     all_boxes = [(idx, box) for idx, boxes in frames for box in boxes]
     if len(all_boxes) < min_static_frames:
@@ -39,9 +39,11 @@ def suppress_static_boxes(frames, iou_threshold=0.92, min_static_frames=3, high_
 
 
 def has_temporal_support(frames, gate_conf=0.40, high_conf=0.65, min_hits=2,
-                         suppress_static=True, iou_threshold=0.92):
+                         suppress_static=True, iou_threshold=0.92, high_conf_exempt=0.50):
     """Decide whether a clip contains genuine animal motion/presence rather than sporadic background noise."""
-    filtered = suppress_static_boxes(frames, iou_threshold=iou_threshold) if suppress_static else frames
+    filtered = suppress_static_boxes(
+        frames, iou_threshold=iou_threshold, high_conf_exempt=high_conf_exempt
+    ) if suppress_static else frames
     per_frame_max = [max((box[4] for box in boxes), default=0.0) for _, boxes in filtered]
     peak = max(per_frame_max, default=0.0)
     hits = sum(score >= gate_conf for score in per_frame_max)

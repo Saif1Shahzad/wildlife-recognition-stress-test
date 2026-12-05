@@ -146,7 +146,7 @@ def main():
             ('p1', 'Qwen 7B p1 rejection prompt (full frames)'),
             ('p2', 'Qwen 7B p2 morphology prompt (full frames)'),
         ]:
-            preds = _run_qwen_prompt(rows, labels, aliases, p_name, det_cache, params)
+            preds = _run_qwen_prompt(rows, labels, aliases, p_name, det_cache, cfg)
             runs.append((f'A0_qwen_{p_name}', desc, preds))
 
     bioclip = Classifier(labels, [params['template']], names=names)

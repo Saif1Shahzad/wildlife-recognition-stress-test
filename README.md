@@ -4,7 +4,8 @@ This project evaluates a local Real-Wild-VLM-style Qwen2.5-VL-7B baseline paired
 
 ## Key Deliverables in This Repository
 
-- **Final Research Report:** [report/final_report.md](report/final_report.md) and compiled PDF [report/final_report.pdf](report/final_report.pdf)
+- **Final Research Report (LaTeX, 32 pp.):** [report/latex/main.pdf](report/latex/main.pdf) — full source in [report/latex/](report/latex/), rebuilt with `py -3.12 report/latex/make_figures.py && latexmk -pdf main.tex` (see [report/latex/README.md](report/latex/README.md))
+- **Earlier Markdown Report:** [report/final_report.md](report/final_report.md) and compiled PDF [report/final_report.pdf](report/final_report.pdf)
 - **Production-Grade Presentation:** [presentation/wildlife_stress_test_presentation.pptx](presentation/wildlife_stress_test_presentation.pptx), vector SVG assets in `presentation/assets/`, and [presentation/DESIGN_SYSTEM_AND_STORYBOARD.md](presentation/DESIGN_SYSTEM_AND_STORYBOARD.md)
 - **Interactive Gradio Demo (Offline + Live):** [demo/app.py](demo/app.py)
 - **MoLab GPU Experiment Notebook (Marimo):** [notebooks/molab_gpu_experiments.py](notebooks/molab_gpu_experiments.py)

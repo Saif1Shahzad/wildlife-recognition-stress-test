@@ -1,0 +1,122 @@
+\section{Discussion, Trade-offs, and Remaining Limitations}
+\label{sec:discussion}
+
+\subsection{What the results support}
+
+The clearest finding is about where a vision-language model's cost goes.
+Decoding ten 768-pixel frames through a 7B VLM buys nothing on this data that a
+detector plus a crop classifier does not deliver more cheaply. On the
+confirmatory benchmark the same GPU runs the plain prompt at $1.04\sclip$ and
+\code{A3b} at $0.28\sclip$ while \code{A3b} makes the correct whole-clip
+decision half the time against the baseline's $36\%$. On the larger strict
+species audit the recognition gain is substantial and its interval excludes
+zero. The architectural argument from the cropping
+literature~\citep{gadot2024crop} holds here, with one qualification our
+experiment can make that a single-classifier study cannot: swapping in BioCLIP
+on the same crops does \emph{not} reproduce the gain ($17.5\%$ against the
+baseline's $18.6\%$ on the 218-clip split). Cropping creates the opportunity;
+a classifier trained on the right distribution is what converts it.
+
+The second finding concerns abstention. Both of our mechanisms for deciding
+that a clip is empty --- a prompt instruction and a detector threshold --- are
+imperfect, but they fail in ways that are not interchangeable. The prompt rule
+reaches near-perfect empty recall ($1.000$ for \code{p1}) by rejecting most
+animal footage; the detector gate reaches $0.467$ empty recall while rejecting
+one animal clip in five. For an archive where animal sequences are the rare
+and valuable ones, those two operating points are not close to equivalent, and
+an F1 column alone does not reveal the difference. Reporting decision
+accuracy alongside it is the change we would most strongly recommend to anyone
+evaluating this class of system.
+
+The third finding is the one we expected least. Adding the temporal gate
+improves rejection and counting without costing any recognition accuracy at
+all, which is unusual --- most of the trade-offs in this project are genuine
+trade-offs. The reason is that the gate acts only on the empty decision and
+leaves accepted clips untouched, so it has no mechanism by which to damage
+recognition. Interventions that touch the crops themselves, which is what
+SAHI, CLAHE and track merging all do, were the ones that cost accuracy.
+
+\subsection{Trade-offs we could not avoid}
+
+\paragraph{Specialist accuracy against viewpoint coverage.}
+SpeciesNet and BioCLIP sit at opposite ends of a real trade-off. On
+ground-level traps SpeciesNet leads by a wide margin ($71.8\%$ against
+$30.8\%$ on clean confirmatory clips). On overhead drone footage the ordering
+reverses ($33.3\%$ against $73.3\%$ on the 15 aerial test clips). Routing
+between them is the obvious response and is what \code{A4} attempts, but a
+router that is wrong on the common case is worse than no router: it cost
+$12.8\pp$ on clean trap clips to serve a domain representing under $8\%$ of the
+main benchmark. A deployment that genuinely mixes drone and trap footage
+should probably route on acquisition metadata, which is reliably available in
+practice and which we deliberately refused to use here because in our manifest
+that metadata is the ground-truth category label.
+
+\paragraph{Effective resolution against background false positives.}
+SAHI increases the detector's reach on small targets and simultaneously
+multiplies the opportunities for background patches to be detected. On our
+data the second effect dominated at the configured trigger threshold. This is
+not an argument against tiling in general; it is an argument that the trigger
+condition and the post-tiling NMS threshold need calibration on the deployment
+distribution, which we did not have the data to do.
+
+\paragraph{Recall against precision in static-box suppression.}
+The static-box rule deletes a box that barely moves across frames, which
+describes a rock and also describes a sleeping animal. The $0.50$
+high-confidence exemption is a blunt guard and was added only after the
+unguarded rule proved too aggressive. On footage with genuinely stationary
+animals we would expect this rule to lose recall, and our benchmark has too few
+such clips to measure how much.
+
+\subsection{Limitations}
+
+\paragraph{The 218-clip comparisons are exploratory.}
+That split had been inspected before the SpeciesNet evaluation, and the strict
+and clean/stress breakdowns were defined after seeing results. The intervals
+reported for them are honest bootstrap intervals, but they do not carry the
+protection against selection that a pre-registered analysis would. We built
+the confirmatory benchmark for this reason, and where the two disagree the
+confirmatory numbers should be preferred.
+
+\paragraph{The confirmatory benchmark is small, and one domain is absent.}
+At $n{=}130$ with 100 animal clips, paired intervals on accuracy are roughly
+$\pm15\pp$ wide, which is why the $47\% \to 52\%$ species-accuracy change is
+not separable from noise. The benchmark contains exactly one aerial clip, so
+it cannot evaluate the viewpoint router at all --- the router's $8\pp$ cost is
+measured, its hypothetical benefit is not. Any claim about aerial performance
+in this report rests on 15 clips from the main split and should be read as
+indicative.
+
+\paragraph{Split design limits what tuning could achieve.}
+Stratifying on category rather than species left 30 of 51 species exclusively
+in test. Thresholds tuned on development were therefore tuned against a
+different taxonomic distribution, and at least one configuration
+(\code{context\_qwen}: $34.2\%$ development, $14.2\%$ test) was selected by that
+mismatch (Section~\ref{sec:rejected}). A species-aware grouped split would have been the better design, and
+the singleton-heavy label distribution is what made it awkward.
+
+\paragraph{Ground-truth quality bounds the measurements.}
+One parent clip is mislabelled \code{standard\_day} while being infrared
+(Figure~\ref{fig:curation}), and it propagates to four stress variants. Four
+label strings carry formatting artifacts and 19 name groups rather than
+species. The strict audit controls for the last of these; the first is simply
+noise we chose to document rather than edit.
+
+\paragraph{One reproducibility gap.}
+The \code{A3b} row requires one manual call beyond the committed
+\code{main()} of the confirmatory runner (Section~\ref{sec:impl}). Everything
+else in this report recomputes from tracked artifacts: the raw per-clip
+predictions for the 218-clip split are now committed under \code{results/},
+and every row of Table~\ref{tab:test218} reproduces exactly when rescored with
+\code{eval/metrics.py}, as do the strict species-level figures in
+Section~\ref{sec:strict}. The confirmatory benchmark is committed as
+\code{results/summary/public\_confirmatory\_summary.json}, including every
+per-subset metric and interval quoted here. What remains outside the archive
+is the video itself and the pretrained weights, for the licensing reasons in
+Section~\ref{sec:dataset}.
+
+\paragraph{Unresolved failure modes.}
+Strictly scored small and camouflaged clips remain at $0/5$ for every
+configuration tested. Dense aerial counting remains unsolved: baseline MAE of
+$4.533$ on the 15-clip aerial subset, and on the single confirmatory aerial
+clip the full system counts 6 animals against a true 18 while the baseline
+counts 10. Neither tiling nor track merging moved these numbers.

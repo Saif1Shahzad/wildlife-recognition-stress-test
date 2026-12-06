@@ -1,0 +1,297 @@
+{
+  "baseline": {
+    "confusions": [
+      [
+        "white-nosed coati",
+        "squirrel",
+        9
+      ],
+      [
+        "white-nosed coati",
+        "squirrel monkey",
+        5
+      ],
+      [
+        "trumpeter",
+        "spix's guan",
+        5
+      ],
+      [
+        "pacarana",
+        "squirrel",
+        5
+      ],
+      [
+        "ninebanded armadillo",
+        "squirrel",
+        3
+      ],
+      [
+        "puma",
+        "ocelot",
+        3
+      ],
+      [
+        "woolly opossum",
+        "squirrel",
+        2
+      ],
+      [
+        "iberian lynx",
+        "peccary",
+        2
+      ],
+      [
+        "grevy's zebra",
+        "african elephant",
+        2
+      ],
+      [
+        "jaguarundi",
+        "squirrel monkey",
+        1
+      ],
+      [
+        "red-billed currasow",
+        "crested guan",
+        1
+      ],
+      [
+        "woolly opossum",
+        "squirrel monkey",
+        1
+      ],
+      [
+        "crab-eating raccoon",
+        "ocelot",
+        1
+      ],
+      [
+        "collared peccary",
+        "paca",
+        1
+      ],
+      [
+        "trumpeter",
+        "great curassow",
+        1
+      ],
+      [
+        "white-nosed coati",
+        "jaguar",
+        1
+      ],
+      [
+        "squirrel monkey",
+        "squirrel",
+        1
+      ],
+      [
+        "white-nosed coati",
+        "peccary",
+        1
+      ],
+      [
+        "iberian lynx",
+        "porcupine",
+        1
+      ],
+      [
+        "iberian lynx",
+        "jaguar",
+        1
+      ],
+      [
+        "ninebanded armadillo",
+        "ocelot",
+        1
+      ],
+      [
+        "ninebanded armadillo",
+        "porcupine",
+        1
+      ],
+      [
+        "puma",
+        "blue duiker",
+        1
+      ],
+      [
+        "puma",
+        "peccary",
+        1
+      ],
+      [
+        "white-nosed coati",
+        "bird",
+        1
+      ],
+      [
+        "grevy's zebra",
+        "blue duiker",
+        1
+      ]
+    ],
+    "failure_counts": {
+      "Species mismatch (night)": 4,
+      "Undercount (night)": 1,
+      "Overcount (night)": 3,
+      "Overcount (small_camouflaged)": 5,
+      "Species mismatch (small_camouflaged)": 6,
+      "Undercount (small_camouflaged)": 1,
+      "Species mismatch (occlusion_multi)": 7,
+      "Overcount (occlusion_multi)": 3,
+      "Undercount (occlusion_multi)": 1,
+      "Species mismatch (standard_day)": 7,
+      "Overcount (standard_day)": 3,
+      "Undercount (standard_day)": 2,
+      "Species predicted on a confirmed empty event": 15,
+      "Overcount (empty)": 10,
+      "Species mismatch (stress)": 26,
+      "Parse error": 2,
+      "Overcount (stress)": 17,
+      "Undercount (stress)": 6,
+      "Detector miss (stress)": 1,
+      "Species mismatch (aerial)": 3,
+      "Undercount (aerial)": 5,
+      "Overcount (aerial)": 1
+    },
+    "detector_miss_rate": {
+      "aerial": 0.0,
+      "empty": null,
+      "night": 0.0,
+      "occlusion_multi": 0.0,
+      "small_camouflaged": 0.0,
+      "standard_day": 0.0,
+      "stress": 0.027777777777777776
+    }
+  },
+  "p1": {
+    "confusions": [
+      [
+        "trumpeter",
+        "spix's guan",
+        2
+      ],
+      [
+        "red-billed currasow",
+        "spix's guan",
+        1
+      ],
+      [
+        "white-nosed coati",
+        "squirrel monkey",
+        1
+      ],
+      [
+        "white-nosed coati",
+        "squirrel",
+        1
+      ],
+      [
+        "grevy's zebra",
+        "african elephant",
+        1
+      ]
+    ],
+    "failure_counts": {
+      "Animal clip rejected as empty": 59,
+      "Undercount (night)": 1,
+      "Species mismatch (night)": 2,
+      "Overcount (night)": 3,
+      "Overcount (small_camouflaged)": 5,
+      "Undercount (small_camouflaged)": 1,
+      "Species mismatch (small_camouflaged)": 1,
+      "Species mismatch (occlusion_multi)": 1,
+      "Overcount (occlusion_multi)": 3,
+      "Undercount (occlusion_multi)": 1,
+      "Overcount (standard_day)": 3,
+      "Undercount (standard_day)": 2,
+      "Overcount (empty)": 10,
+      "Species predicted on a confirmed empty event": 1,
+      "Overcount (stress)": 17,
+      "Undercount (stress)": 6,
+      "Species mismatch (stress)": 1,
+      "Detector miss (stress)": 1,
+      "Species mismatch (aerial)": 1,
+      "Undercount (aerial)": 5,
+      "Overcount (aerial)": 1
+    },
+    "detector_miss_rate": {
+      "aerial": 0.0,
+      "empty": null,
+      "night": 0.0,
+      "occlusion_multi": 0.0,
+      "small_camouflaged": 0.0,
+      "standard_day": 0.0,
+      "stress": 0.027777777777777776
+    }
+  },
+  "p2": {
+    "confusions": [
+      [
+        "trumpeter",
+        "spix's guan",
+        7
+      ],
+      [
+        "white-nosed coati",
+        "squirrel",
+        3
+      ],
+      [
+        "white-nosed coati",
+        "paca",
+        3
+      ],
+      [
+        "red-billed currasow",
+        "spix's guan",
+        1
+      ],
+      [
+        "blue duiker",
+        "paca",
+        1
+      ],
+      [
+        "grevy's zebra",
+        "african elephant",
+        1
+      ]
+    ],
+    "failure_counts": {
+      "Animal clip rejected as empty": 46,
+      "Undercount (night)": 1,
+      "Species mismatch (night)": 2,
+      "Overcount (night)": 3,
+      "Overcount (small_camouflaged)": 5,
+      "Undercount (small_camouflaged)": 1,
+      "Species mismatch (small_camouflaged)": 1,
+      "Species mismatch (occlusion_multi)": 2,
+      "Overcount (occlusion_multi)": 3,
+      "Undercount (occlusion_multi)": 1,
+      "Overcount (standard_day)": 3,
+      "Undercount (standard_day)": 2,
+      "Species mismatch (standard_day)": 2,
+      "Overcount (empty)": 10,
+      "Species predicted on a confirmed empty event": 1,
+      "Species mismatch (stress)": 8,
+      "Overcount (stress)": 17,
+      "Undercount (stress)": 6,
+      "Detector miss (stress)": 1,
+      "Species mismatch (aerial)": 1,
+      "Undercount (aerial)": 5,
+      "Overcount (aerial)": 1
+    },
+    "detector_miss_rate": {
+      "aerial": 0.0,
+      "empty": null,
+      "night": 0.0,
+      "occlusion_multi": 0.0,
+      "small_camouflaged": 0.0,
+      "standard_day": 0.0,
+      "stress": 0.027777777777777776
+    }
+  }
+}

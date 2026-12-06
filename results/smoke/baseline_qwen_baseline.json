@@ -1,0 +1,73 @@
+{
+  "signature": "1255bd9225212e821ee25917abb8d92ea80cc4a3814fd8e71b7832a1816858ee",
+  "model": "qwen",
+  "prompt": "baseline",
+  "prompt_text": "Classify the animal in the images. The images are sampled frames from the same video.\nChoose ONLY ONE label from this list:\nafrican elephant, baird's tapir, bird, blue duiker, capuchin monkey, chimpanzee, collared peccary, common opossum, cow, crab-eating raccoon, crested guan, dog, dove, four-eyed opossum, fox, giant armadillo, great curassow, great tinamou, squirrel, iberian lynx, jaguar, jaguarundi, kinkajou, night monkey, ninebanded armadillo, northern tamandua, ocelot, olingo, paca, pacarana, peccary, peters's duiker, porcupine, puma, rabbit, red brocket deer, red howler, red river hog, red-billed currasow, saddleback tamarin , spider monkey, spix's guan, squirrel, squirrel monkey, tayra, trumpeter, white-lipped peccary, white-nosed coati, wild boar, woolly opossum\nOutput format: Label|High or Label|Low\nNo other text.",
+  "predictions": {
+    "sa_fari_000269.mp4": {
+      "species": "great curassow",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "great curassow|High",
+      "animal_count": 3,
+      "det_is_empty": false,
+      "det_max_per_frame": 2,
+      "peak_memory_gb": 6.875891426,
+      "vlm_latency_seconds": 25.96174291600255,
+      "latency_seconds": 28.93891178999911
+    },
+    "sa_fari_000332.mp4": {
+      "species": "squirrel monkey",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "squirrel monkey|High",
+      "animal_count": 1,
+      "det_is_empty": false,
+      "det_max_per_frame": 2,
+      "peak_memory_gb": 6.914792562,
+      "vlm_latency_seconds": 25.29809616700004,
+      "latency_seconds": 27.83149462500296
+    },
+    "sa_fari_000636.mp4": {
+      "species": "giant armadillo",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "giant armadillo|High",
+      "animal_count": 2,
+      "det_is_empty": false,
+      "det_max_per_frame": 2,
+      "peak_memory_gb": 6.917397746,
+      "vlm_latency_seconds": 25.4293506660033,
+      "latency_seconds": 27.854052499002137
+    },
+    "sa_fari_000640.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "confidence": "low",
+      "parse_error": false,
+      "raw_output": "squirrel|Low",
+      "animal_count": 0,
+      "det_is_empty": false,
+      "det_max_per_frame": 2,
+      "peak_memory_gb": 6.917397746,
+      "vlm_latency_seconds": 26.189575499996863,
+      "latency_seconds": 30.87128929299797
+    },
+    "sa_fari_000262.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "confidence": "low",
+      "parse_error": false,
+      "raw_output": "squirrel|Low",
+      "animal_count": 1,
+      "det_is_empty": false,
+      "det_max_per_frame": 1,
+      "peak_memory_gb": 6.917397746,
+      "vlm_latency_seconds": 25.364805749999505,
+      "latency_seconds": 27.82937608300199
+    }
+  }
+}

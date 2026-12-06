@@ -1,0 +1,200 @@
+\section{Proposed Solution and System Improvements}
+\label{sec:proposed}
+
+The redesign follows directly from Section~\ref{sec:failure}. Rather than ask
+one 7B model to localise, decide emptiness and identify a species from a
+768-pixel scene, the improved pipeline (\code{improved/}) assigns each of those
+jobs to a component that can be measured and replaced on its own.
+Figure~\ref{fig:arch-improved} shows the result, with the five optional repair
+modules marked.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[x=1cm, y=1cm]
+  % ---- row 1 (left to right) ----
+  \node[io, text width=20mm]      at (0,0)    (vid)  {clip\\\code{.mp4}};
+  \node[model, text width=24mm]   at (3.6,0)  (det)
+    {MegaDetectorV6\\cached boxes, 15 frames};
+  \node[added, text width=24mm]   at (7.2,0)  (sahi)
+    {\textbf{adaptive SAHI}\\$512{\times}512$ tiles, 20\% overlap\\
+     \emph{only if} $\max c<0.35$};
+  \node[added, text width=24mm]   at (10.8,0) (gate)
+    {\textbf{temporal gate}\\peak $\geq 0.65$ \emph{or} $\geq 2$ frames
+     $\geq 0.40$;\\ static box IoU $\geq 0.92$};
+  \node[io, text width=20mm]      at (14.9,0) (empty) {report \code{EMPTY}\\count 0};
+
+  % ---- row 2 (right to left) ----
+  \node[stage, text width=24mm]   at (10.8,-2.7) (track)
+    {ByteTrack\\candidate tracks};
+  \node[added, text width=24mm]   at (7.2,-2.7)  (merge)
+    {\textbf{track merging}\\prune 1-frame noise\\stitch gaps $\leq 15$};
+  \node[stage, text width=24mm]   at (3.6,-2.7)  (crop)
+    {crop + rank\\Laplacian sharpness\\keep top $K{=}5$};
+  \node[added, text width=24mm]   at (0,-2.7)    (ir)
+    {\textbf{IR CLAHE}\\if mean $S<15$\\or mean $V<55$};
+
+  % ---- row 3 (left to right) ----
+  \node[added, text width=24mm]   at (0,-5.4)    (router)
+    {\textbf{viewpoint router}\\BioCLIP text probe\\aerial $\geq 0.55$};
+  \node[model, text width=26mm]   at (3.7,-5.4)  (clf)
+    {SpeciesNet (trap, pad 0.0)\\or BioCLIP (aerial, pad 0.4)};
+  \node[stage, text width=24mm]   at (7.4,-5.4)  (agg)
+    {track aggregation\\mean probs,\\majority vote};
+  \node[io, text width=22mm]      at (11.0,-5.4) (out)
+    {species + count\\+ confidence};
+
+  \draw[flow] (vid) -- (det);
+  \draw[flow] (det) -- (sahi);
+  \draw[flow] (sahi) -- (gate);
+  \draw[gateflow] (gate) -- node[tag, above, align=center] {no\\support} (empty);
+  \draw[flow] (gate) -- node[tag, right] {supported} (track);
+  \draw[flow] (track) -- (merge);
+  \draw[flow] (merge) -- (crop);
+  \draw[flow] (crop) -- (ir);
+  \draw[flow] (ir) -- (router);
+  \draw[flow] (router) -- (clf);
+  \draw[flow] (clf) -- (agg);
+  \draw[flow] (agg) -- (out);
+
+  \node[grouplab, text=specgreen, anchor=west] at (3.6,-6.9)
+    {green outline: optional module, off by default};
+\end{tikzpicture}}
+\caption{Improved architecture. Solid boxes form the core detector-first
+pipeline; the five green modules are independently toggleable by CLI flag and
+configuration, which is what makes the ablation ladder in
+Section~\ref{sec:ablation} a controlled experiment rather than a comparison of
+two monolithic systems.}
+\label{fig:arch-improved}
+\end{figure}
+
+\subsection{Core: detector-first gating and sharp-crop classification}
+
+Three changes define the core pipeline, and together they address the clutter
+problem (Section~\ref{sec:fail-clutter}) and the structural empty problem
+(Section~\ref{sec:fail-empty}).
+
+\emph{The detector decides emptiness.} If no box survives the empty threshold
+in any sampled frame, the clip is reported empty and no classifier runs. The
+decision moves from a prompt instruction, which Section~\ref{sec:fail-empty}
+showed is unreliable in both directions, to an explicit threshold on measurable
+evidence.
+
+\emph{The classifier sees crops, not scenes.} Each track is cropped with
+padding, every crop is scored by the variance of its Laplacian as a sharpness
+proxy, and only the sharpest $K{=}5$ views per track are kept. Ranking matters
+because a track spans fifteen frames of which several are typically blurred
+mid-stride. This is the cropping argument of~\citet{gadot2024crop} applied at
+the track level.
+
+\emph{A specialist replaces the VLM for recognition.} We evaluated two.
+BioCLIP~\citep{stevens2024bioclip} runs zero-shot over text prompts built from
+\code{configs/species\_names.json}, with the prompt template selected on
+development data. SpeciesNet v4.0.3a~\citep{speciesnet2025} requires mapping
+its seven-level taxonomy onto our 51 labels, which is where most of the
+engineering went. Each project label resolves either by exact scientific-name
+match or, for the 11 labels that genuinely denote a group, by matching at the
+appropriate rank --- \code{squirrel} to family \emph{Sciuridae},
+\code{peccary} to \emph{Tayassuidae}, \code{capuchin monkey} to genera
+\emph{Cebus} and \emph{Sapajus}, and so on. Exact species matches claim their
+taxonomy entries first, so a genus-level group label cannot absorb probability
+mass that belongs to a species label the manifest also contains. Without that
+precedence rule, broad labels would double-count and inflate accuracy.
+
+Class probabilities are averaged over the crops of a track, each track votes
+with its top label, and the clip prediction is the majority label weighted by
+summed confidence. Following the SpeciesNet training recipe, SpeciesNet runs
+with tight crops (padding $0.0$) while BioCLIP uses the development-tuned
+padding of $0.4$.
+
+\subsection{Five modules, one per residual failure}
+
+The core pipeline leaves four of the five mechanisms only partly addressed, so
+each remaining one received a targeted module. All five are off by default and
+enabled individually, which is what permits the ablation in
+Section~\ref{sec:ablation} to attribute effects.
+
+\paragraph{Temporal gate (\code{improved/temporal\_gate.py}) --- for
+Section~\ref{sec:fail-fp}.}
+The insight from the false-positive analysis is that static clutter is
+distinguished from animals by persistence, not by confidence. A clip is
+accepted as non-empty only if the per-frame maximum confidence satisfies
+\begin{equation}
+  \max_{f} c_f \;\geq\; 0.65
+  \qquad\text{or}\qquad
+  \bigl|\{\, f : c_f \geq 0.40 \,\}\bigr| \;\geq\; 2 ,
+  \label{eq:gate}
+\end{equation}
+so a single marginal detection in one frame is not enough. Before that test,
+boxes are screened for immobility: a box whose IoU with boxes in other frames
+exceeds $0.92$ in at least three frames is treated as background and removed.
+Detections above $0.50$ are exempt from this suppression, because a genuinely
+stationary animal --- a resting deer, a bird on a perch --- would otherwise be
+deleted. That exemption was added after the rule was first written, when the
+unguarded version proved too aggressive.
+
+\paragraph{Adaptive SAHI (\code{improved/adaptive\_sahi.py}) --- for
+Section~\ref{sec:fail-detector}.}
+Tiled detection over $512\times512$ windows with $20\%$ overlap, merged by
+class-agnostic NMS, following~\citet{akyon2022sahi}. Tiling is skipped
+whenever full-frame detection already produces a box above $0.35$, so the cost
+is paid only on the clips that need it. Running it unconditionally would
+multiply latency across the whole benchmark for no benefit on the $89\%$ of
+clips where the detector already succeeds.
+
+\paragraph{Infrared enhancement (\code{improved/ir\_enhance.py}) --- for
+Section~\ref{sec:fail-detector}.}
+Crops are tested for monochrome or underexposed content in HSV
+(mean saturation $<15$ or mean value $<55$) and, when flagged, enhanced with
+CLAHE~\citep{zuiderveld1994clahe} on the LAB luminance channel
+(clip limit $2.5$, $8\times8$ tiles). Enhancing only the luminance channel
+preserves whatever colour information exists; the condition prevents the
+transform from touching well-exposed daylight crops.
+
+\paragraph{Track merging (\code{improved/track\_merger.py}) --- for
+Section~\ref{sec:fail-aerial}.}
+Tracklets shorter than two frames are pruned as detector noise, and fragments
+are stitched when a track ends and another begins within 15 frames and
+$0.15$ of the frame diagonal. A guard preserves the longest observation if
+pruning would empty the track set, so a genuine but brief appearance is not
+erased.
+
+\paragraph{Viewpoint router (\code{improved/viewpoint\_router.py}) --- for the
+domain gap in Section~\ref{sec:experiments}.}
+Our measurements show SpeciesNet collapsing on overhead footage where BioCLIP
+holds up, which suggests routing. The constraint is that the router must not
+read the manifest. An earlier version tested \code{row['category'] ==
+'aerial'}, which is ground-truth metadata and would have made the result
+meaningless; it was removed. The shipped router probes a mid-clip frame with
+BioCLIP against two text prompts, \emph{an aerial drone photograph of wildlife
+from above} versus \emph{a ground-level wildlife camera-trap photograph}, and
+routes to BioCLIP when the aerial probability exceeds $0.55$. A deterministic
+texture-variance heuristic serves as a fallback when no BioCLIP model is
+loaded. The threshold was set by inspection rather than tuned, and
+Section~\ref{sec:ablation} shows that this was a mistake.
+
+\subsection{Interventions considered and rejected}
+\label{sec:rejected}
+
+Three intermediate designs were built and measured before SpeciesNet was
+adopted. All three are in the repository and all three underperformed; they
+are reported because each rules out a plausible alternative.
+
+Routing low-confidence BioCLIP clips to cached full-frame Qwen predictions,
+in \pcode{eval/recognition_replay.py}, matched plain Qwen accuracy on
+development while retaining detector-based empty rejection, but it reuses cached
+full-frame inference and so offers no genuine end-to-end latency benefit.
+Supplying BioCLIP's top-3 shortlist plus two 384-pixel crops to Qwen as a
+tie-breaker (\code{improved/vlm\_fallback.py}) failed for a measurable reason:
+BioCLIP's top-3 contained the true label on only $22/79$ ($27.8\%$) of
+development animal clips, which caps the achievable gain below the baseline
+even with a perfect tie-breaker. Development tuning accordingly set the
+fallback cutoff to $0.0$, disabling it. Removing the shortlist and giving a
+detector-gated scene plus enlarged crops to full-vocabulary Qwen
+(\code{improved/context\_qwen.py}) raised development accuracy to $34.2\%$
+against the $30.4\%$ baseline --- though with a paired interval spanning zero,
+so that apparent gain was never established --- and cut test-split runtime to
+$5.06\sclip$. On test it dropped to $14.2\%$, below the baseline. This is the
+clearest instance in the project of the development-test species shift from
+Section~\ref{sec:audit} rewarding a choice that did not generalise, and the
+reason we stopped selecting configurations on development accuracy alone.

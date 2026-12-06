@@ -1,0 +1,56 @@
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{2.2cm}
+
+{\sffamily\LARGE\bfseries
+Wildlife Recognition Under Stress:\\[0.35em]
+Diagnosing and Repairing a Vision-Language\\[0.2em]
+Camera-Trap and Aerial Video Pipeline\par}
+
+\vspace{1.0cm}
+{\color{rulegray}\rule{0.62\textwidth}{0.8pt}}
+\vspace{1.0cm}
+
+{\sffamily\large Saif Shahzad \quad\textbullet\quad Shahoud Shahid\par}
+
+\vspace{0.5cm}
+{\sffamily\small Final Project Report \quad\textbullet\quad Computer Vision\par}
+\vspace{0.25em}
+{\sffamily\small December 2026\par}
+
+\vspace{1.6cm}
+
+\begin{minipage}{0.80\textwidth}
+\small
+\setstretch{1.12}
+\noindent\textbf{\sffamily Summary of contributions.}
+We reproduce the Real-Wild-VLM prompting protocol~\citep{deng2026realwildvlm} on a
+local Qwen2.5-VL-7B model, pair it with a MegaDetector\,+\,ByteTrack counting
+baseline, and stress-test the combination on a 312-clip benchmark that spans
+camera-trap, infrared, occluded, camouflaged, empty-trigger and drone footage.
+A systematic failure analysis isolates five distinct breakdown mechanisms. We
+then build a detector-first alternative that separates empty rejection,
+localisation and species classification, implement five targeted repair modules,
+and evaluate the complete A0--A7 ablation ladder on a disjoint 130-clip public
+benchmark executed end-to-end on an NVIDIA RTX PRO 6000. The strongest
+configuration raises whole-clip decision accuracy from
+$36.2\%$ to $50.8\%$ (paired 95\% CI $+1.3$ to $+28.5\pp$) while running
+$3.7\times$ faster than the baseline on the same GPU. Several of our own
+modules did not help; we report those outcomes too.
+\end{minipage}
+
+\vfill
+
+\begin{minipage}{0.80\textwidth}
+\footnotesize\color{inkgray!75}
+\noindent\textbf{\sffamily Reproducibility.} Code, manifests, split
+definitions, configuration files and recorded metrics are in the project
+repository. Video files and pretrained weights are separate inputs obtained
+from the upstream sources listed in Section~\ref{sec:dataset}. Figures in this
+report are regenerated from committed artifacts by
+\code{report/latex/make\_figures.py}.
+\end{minipage}
+
+\vspace{0.6cm}
+\end{titlepage}

@@ -1,0 +1,128 @@
+\section{Literature Review}
+\label{sec:lit}
+
+The work this project builds on falls into four groups: prompting VLMs for
+camera-trap recognition, detection-first pipelines, specialist wildlife
+foundation models, and the small-object and temporal-context techniques we
+borrowed when the first three left gaps. We read each with a specific question
+in mind --- what does this method assume about its input, and what happens when
+the assumption fails?
+
+\subsection{Prompting vision-language models for camera-trap video}
+
+Real-Wild-VLM~\citep{deng2026realwildvlm} is the baseline this project
+reproduces. It samples $N{=}10$ frames at segment centres, resizes them so the
+longer edge is 768 pixels, and presents them to a VLM with a closed label list
+and three prompt variants: a forced-choice \emph{baseline} prompt that emits
+\code{Label|High} or \code{Label|Low}, a rejection-enabled \code{p1} prompt that
+adds \code{EMPTY|High}, and a morphology-guided \code{p2} prompt that layers
+cross-frame consistency checks and species-pair disambiguation cues on top of
+\code{p1}. The design reflects a real observation: forced-choice prompting
+produces a species name on blank footage, and instructing the model to abstain
+pushes it the other way. What the published treatment leaves open, and what our
+reproduction set out to quantify, is the size of that second effect under a
+realistic empty rate. The paper also elides some prompt wording, which we had
+to reconstruct; Section~\ref{sec:baseline} records exactly what we filled in.
+
+The broader difficulty is structural rather than a matter of prompt
+engineering. A 768-pixel frame of rainforest floor is mostly leaf litter, and
+the animal may occupy a few dozen pixels inside it. A model asked to classify
+the whole frame is being asked to localise and recognise simultaneously, with
+no mechanism to tell it where to look. This is the same observation that
+motivated detection-first camera-trap pipelines years
+earlier~\citep{beery2019megadetector}, and it is the hypothesis our improved
+system tests directly.
+
+\subsection{Detection-first pipelines and counting}
+
+MegaDetector~\citep{beery2019megadetector,megadetector2024} is a
+species-agnostic animal/person/vehicle detector trained across many camera-trap
+projects, now built on a YOLOv10 backbone~\citep{wang2024yolov10} in the v6
+family. Its value in practice is not detection quality alone but the
+separation it enforces: empty sequences can be discarded before any classifier
+runs, and the classifier that does run sees a crop rather than a scene. Its
+weakness is equally well known --- a fixed confidence threshold has to trade
+missed small animals against false triggers on rocks, trunks and moving
+vegetation, and no single threshold does both jobs well. Both halves of that
+trade-off appear in our measurements (Sections~\ref{sec:failure}
+and~\ref{sec:experiments}).
+
+For counting, SA-FARI-style baselines pair the detector with
+ByteTrack~\citep{zhang2022bytetrack} through the Supervision
+library~\citep{supervision2024}. ByteTrack's contribution is associating
+low-confidence boxes as well as high-confidence ones, which keeps identities
+alive through brief blur or partial occlusion. The method was designed for
+pedestrians and vehicles in dense but reasonably resolved scenes; herds of
+twenty zebras seen from a drone, where individuals are a few pixels across and
+periodically merge, sit outside that design envelope. Our aerial counting
+results are consistent with that reading.
+
+\subsection{Specialist wildlife foundation models}
+
+Two models represent genuinely different bets about how to recognise species.
+
+BioCLIP~\citep{stevens2024bioclip} fine-tunes a CLIP-style
+architecture~\citep{radford2021clip} on TreeOfLife-10M, pairing biological
+imagery with common and scientific names. Because classification happens
+through text-image alignment, the label set is open: any vocabulary can be
+supplied at inference, and the model has seen a wide range of photographic
+viewpoints because its training data is drawn from general biodiversity
+imagery rather than camera traps specifically. That breadth is exactly why it
+retains competence on overhead drone footage, a point our results support.
+
+SpeciesNet~\citep{speciesnet2025} takes the opposite position. It is a crop
+classifier trained on tens of millions of camera-trap images with a structured
+seven-level taxonomy
+(\code{id;class;order;}\discretionary{}{}{}\code{family;genus;species;common}). The
+accompanying study~\citep{gadot2024crop} is the clearest statement of the
+cropping argument in this literature: adding a detection stage ahead of
+classification improves macro-averaged F1 by roughly 25\% on a large
+long-tailed camera-trap dataset. The same study is careful about the limits,
+noting that accuracy drops outside the ecosystems represented in training. A
+model trained almost entirely on ground-level trap imagery has no reason to
+generalise to nadir drone views, and ours does not.
+
+The tension between these two models is the central design question in our
+improved pipeline. Neither dominates: SpeciesNet is far stronger on
+ground-level traps, BioCLIP is far stronger overhead. Routing between them
+without leaking ground-truth category metadata is harder than it looks, and
+Section~\ref{sec:experiments} reports an honest failure of our first attempt.
+
+\subsection{Small objects and temporal context}
+
+Two further threads supplied techniques for failures the above methods do not
+address.
+
+Slicing Aided Hyper Inference~\citep{akyon2022sahi} runs a detector over
+overlapping tiles and merges the results with non-maximum suppression, trading
+compute for effective resolution on small targets. It is the standard answer to
+a detector that misses distant animals, and we adopted it for exactly the clips
+where MegaDetector returned nothing. The cost, which our ablation makes
+visible, is that tiling a mostly-empty frame also multiplies opportunities for
+background false positives.
+
+Context R-CNN~\citep{beery2020context} makes the complementary argument: a
+camera trap is a fixed viewpoint observing the same scene for months, so
+long-horizon temporal context is available and informative. Static background
+clutter looks identical frame after frame; an animal does not. We do not have
+month-long histories, but the same reasoning applies within a single burst and
+motivates the static-box suppression rule in our temporal gate. For infrared
+and underexposed crops we use contrast-limited adaptive histogram
+equalisation~\citep{zuiderveld1994clahe}, a long-established local contrast
+method whose main risk in this setting --- tone distortion on inputs a
+classifier expects to be natural --- also shows up in our results.
+
+\subsection{What the literature leaves unresolved}
+
+Taken together, these threads establish that cropping helps, that specialist
+classifiers beat general ones in-domain, and that abstention is hard. What they
+do not establish is how the pieces interact under the distribution a deployed
+system actually sees, where roughly a quarter of clips are empty, a fifth are
+degraded, and some are from a viewpoint no camera-trap model was trained on.
+Published comparisons tend to evaluate recognition accuracy on animal clips and
+rejection separately, which conceals systems that buy one with the other --- the
+precise failure mode of \code{p1}. We therefore report a combined
+whole-clip decision accuracy alongside the conventional metrics
+(Section~\ref{sec:expsetup}), because it is the only one of our measures that
+penalises both directions of error, and it changes which configuration looks
+best.

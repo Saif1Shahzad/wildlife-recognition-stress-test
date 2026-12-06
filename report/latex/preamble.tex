@@ -1,0 +1,137 @@
+% ---------------------------------------------------------------- encoding
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+
+% ------------------------------------------------------------------- fonts
+\usepackage{mathptmx}                 % Times text + matching math
+\usepackage[scaled=0.88]{helvet}      % Helvetica for headings / captions
+\usepackage{courier}
+\usepackage{microtype}
+
+% ------------------------------------------------------------------ layout
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.6cm,right=2.6cm,
+            headheight=14pt,footskip=1.1cm]{geometry}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\setstretch{1.06}
+\setlength{\parskip}{0.30em}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\predisplaypenalty=1000
+
+% ------------------------------------------------------------------ tables
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{threeparttable}
+\usepackage{tabularx}
+\usepackage{siunitx}
+\sisetup{detect-weight=true,detect-family=true}
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+% ----------------------------------------------------------------- figures
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{float}
+\usepackage[labelfont={bf,sf,small},textfont={small},
+            labelsep=period,width=0.95\textwidth]{caption}
+\usepackage{subcaption}
+\usepackage[table,dvipsnames]{xcolor}
+
+% ------------------------------------------------------------------ TikZ
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,fit,backgrounds,
+                patterns,decorations.pathreplacing}
+
+% ------------------------------------------------------------------- maths
+\usepackage{amsmath,amssymb}
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+
+% -------------------------------------------------------------------- misc
+\usepackage{enumitem}
+\setlist[itemize]{topsep=0.25em,itemsep=0.18em,parsep=0pt,leftmargin=1.3em}
+\setlist[enumerate]{topsep=0.25em,itemsep=0.18em,parsep=0pt,leftmargin=1.6em}
+\usepackage[numbers,sort&compress]{natbib}
+\setcitestyle{square}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=NavyBlue,
+            urlcolor=NavyBlue,breaklinks=true]{hyperref}
+
+% ------------------------------------------------------------- section look
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\sffamily\large\bfseries}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalfont\sffamily\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalfont\sffamily\small\bfseries}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.5ex plus .6ex minus .2ex}{0.9ex plus .2ex}
+\titlespacing*{\subsection}{0pt}{1.2ex plus .5ex minus .2ex}{0.6ex plus .2ex}
+\titlespacing*{\subsubsection}{0pt}{1.0ex plus .4ex minus .2ex}{0.5ex plus .2ex}
+
+% ------------------------------------------- compact table of contents
+% 50 entries at default article spacing spill onto a second, mostly empty
+% page; tightening the inter-section skips keeps the contents on one page.
+\usepackage[titles]{tocloft}
+\setlength{\cftbeforesecskip}{1.2pt}
+\setlength{\cftbeforesubsecskip}{0pt}
+\setlength{\cftsecindent}{0pt}
+\setlength{\cftsubsecindent}{1.4em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily Wildlife Recognition Stress Test}
+\fancyhead[R]{\footnotesize\sffamily\nouppercase{\leftmark}}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\ #1}{}}
+
+% --------------------------------------------------------- project palette
+\definecolor{inkgray}{HTML}{1A1A1A}
+\definecolor{boxgray}{HTML}{F4F4F4}
+\definecolor{rulegray}{HTML}{BFBFBF}
+\definecolor{specgreen}{HTML}{2F6F4F}
+\definecolor{basered}{HTML}{B03A3A}
+\definecolor{stepblue}{HTML}{3A5F9F}
+
+% --------------------------------------------------------------- shorthands
+\newcommand{\code}[1]{\texttt{\small #1}}
+% \pcode{...}: like \code but breakable at any character -- for long file
+% paths and identifiers. Underscores and other specials are safe inside it.
+\DeclareUrlCommand\pcode{\urlstyle{tt}\renewcommand{\UrlFont}{\ttfamily\small}}
+\newcommand{\pp}{\,\mathrm{pp}}   % percentage points; used inside math mode
+% Indicator function. \mathbb{1} has no glyph in the mathptmx/amssymb blackboard
+% font and renders as garbage, so use a bold upright 1.
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\sclip}{\,\mathrm{s/clip}}  % seconds per clip; used inside math mode
+
+% TikZ block styles used by the architecture diagrams
+\tikzset{
+  stage/.style   = {draw=inkgray, line width=0.5pt, rounded corners=1.5pt,
+                    fill=white, align=center, font=\sffamily\scriptsize,
+                    inner sep=3.6pt, minimum height=7.5mm, text width=23mm},
+  wide/.style    = {stage, text width=31mm},
+  added/.style   = {stage, draw=specgreen, line width=0.8pt,
+                    fill=specgreen!7},
+  model/.style   = {stage, fill=boxgray},
+  io/.style      = {draw=inkgray, line width=0.5pt, fill=inkgray!6,
+                    align=center, font=\sffamily\scriptsize, inner sep=3.6pt,
+                    minimum height=7.5mm, text width=19mm},
+  flow/.style    = {-{Stealth[length=4pt,width=3pt]}, line width=0.5pt,
+                    draw=inkgray},
+  gateflow/.style= {-{Stealth[length=4pt,width=3pt]}, line width=0.5pt,
+                    draw=basered, dashed},
+  tag/.style     = {font=\sffamily\tiny, text=inkgray!80, inner sep=1.4pt},
+  grouplab/.style= {font=\sffamily\scriptsize\bfseries, text=inkgray},
+}
+
+% tighter float placement
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}
+\setlength{\textfloatsep}{14pt plus 3pt minus 3pt}
+\setlength{\intextsep}{13pt plus 3pt minus 3pt}

@@ -1,0 +1,171 @@
+\section{Implementation Details}
+\label{sec:impl}
+
+\subsection{Code organisation}
+
+The repository separates the frozen baseline (\code{baseline/}) from the
+improved pipeline (\code{improved/}), the evaluation harness (\code{eval/}),
+data preparation (\code{scripts/}), the interactive applications
+(\code{app/}, \code{demo/}), the GPU notebook (\code{notebooks/}) and the test
+suite (\code{tests/}, 32 unit and CLI smoke tests). A static AST check
+confirms that \code{baseline/} imports nothing from \code{improved/}, so no
+later improvement can silently alter the reference numbers. Shared utilities
+live in \code{common/} --- detection scanning, video loading, label handling,
+result schemas and a model manager that keeps weights resident across clips.
+
+\subsection{Configuration and tuned values}
+
+All experimental parameters live in \code{configs/pipeline.yaml} rather than in
+code, which is what allows a configuration to be recorded alongside its
+results. Table~\ref{tab:config} lists the values that matter for reproducing
+the numbers in this report.
+
+\begin{table}[htbp]
+\centering
+\caption{Operative configuration from \code{configs/pipeline.yaml}. Values in
+the \emph{tuned} block were selected on the development split by
+\code{eval/tune\_thresholds.py} and frozen before any test-split run; module
+parameters were set from the failure analysis and, apart from the noted
+exception, not tuned.}
+\label{tab:config}
+\footnotesize
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{4.0cm}p{7.3cm}@{}}
+\toprule
+\textbf{Group} & \textbf{Parameter} & \textbf{Value and role} \\
+\midrule
+global & \code{seed} & $42$ for sampling, bootstrap and visual selection \\
+       & \code{bootstrap\_samples} & $1000$ paired resamples \\
+\addlinespace[2pt]
+baseline & \code{vlm\_frames} / \code{vlm\_long\_side} & $10$ frames, $768$\,px long side \\
+       & \code{vlm\_max\_tokens} & $48$, greedy decoding \\
+       & \code{detector\_frames} & $15$ uniformly sampled frames \\
+       & \pcode{baseline_detector_confidence} & $\tau = 0.25$ for counting \\
+\addlinespace[2pt]
+tuned (dev) & \code{empty\_threshold} & $0.40$, selected from an $0.10$--$0.80$ grid \\
+       & \code{padding} & $0.40$ for BioCLIP; $0.0$ forced for SpeciesNet \\
+       & \code{crops\_per\_track} & $5$ sharpest crops \\
+       & \code{template} & \code{common} name prompt template \\
+       & \code{count\_method} & \code{max} (\code{det\_max\_per\_frame}) \\
+       & \pcode{confidence_threshold} & $0.80$ for the High/Low tag \\
+\addlinespace[2pt]
+temporal gate & \code{high\_conf} / \code{gate\_conf} / \code{min\_hits} & $0.65$ / $0.40$ / $2$, Eq.~\eqref{eq:gate} \\
+       & \code{iou\_threshold} & $0.92$ over $\geq 3$ frames for static suppression \\
+       & \code{high\_conf\_exempt} & $0.50$; added after the unguarded rule proved too aggressive \\
+\addlinespace[2pt]
+SAHI & \code{trigger\_conf} / \code{tile\_size} / \code{overlap} & $0.35$ / $512$ / $0.2$ \\
+IR CLAHE & \code{sat\_threshold} / \code{val\_threshold} & $15.0$ / $55.0$ in HSV \\
+       & \code{clip\_limit} / \code{tile\_grid} & $2.5$ / $8\times8$ \\
+track merge & \code{min\_frames} / \code{max\_frame\_gap} / \code{max\_norm\_dist} & $2$ / $15$ / $0.15$ \\
+router & \code{aerial\_threshold} & $0.55$, set by inspection, \emph{not} tuned \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Counting uses \code{det\_max\_per\_frame} rather than the number of confirmed
+ByteTrack identities. Development comparison favoured it, and
+Section~\ref{sec:fail-aerial} explains why: track identities fragment under
+occlusion and undercount herds, while the per-frame maximum degrades more
+gracefully.
+
+\subsection{Model execution and hardware}
+
+Development ran on Apple Silicon with 4-bit MLX weights for Qwen2.5-VL-7B and
+MPS for PyTorch components. Confirmatory evaluation ran on an NVIDIA RTX PRO
+6000 Blackwell GPU with \code{bfloat16} Hugging Face weights and CUDA
+throughout. \code{models.py} selects backend and precision at load time, so
+the same code path serves both. The latency figures in
+Section~\ref{sec:experiments} are therefore \emph{not} comparable across the
+two benchmarks --- $24.74\sclip$ for the 4-bit MLX baseline on a laptop and
+$1.04\sclip$ for the same model in \code{bfloat16} on a server GPU measure
+hardware as much as architecture. Within each benchmark all configurations ran
+on the same machine, so comparisons inside a table are valid.
+
+Three implementation details materially affect the measurements.
+
+\emph{Shared detector cache.} Raw detections are computed once per clip at
+$\tau_{\min}$ and reused by every configuration, keyed by a signature over file
+size, modification time, frame count and thresholds. Configurations that
+differ only in post-detector logic therefore see byte-identical detector
+evidence, which removes detector nondeterminism as a confound. Only SAHI runs
+the detector again, since it needs tiles the cache does not hold --- visible in
+the latency column of Table~\ref{tab:ablation}.
+
+\emph{Signature-checked resumable runs.} Each run file stores a SHA-256
+signature over its parameters, flags and vocabulary. A resumed run with
+changed parameters discards stale predictions instead of mixing them, which
+matters because the confirmatory experiments were executed in a notebook
+session that could be interrupted.
+
+\emph{Grouped evaluation.} \code{eval/evaluate.py} resolves each clip to a
+\code{split\_group} (camera, drone event, or stress parent) and passes those
+groups to the bootstrap, so resampling respects the dependence between a clean
+clip and its four degraded children.
+
+\subsection{Defects found and fixed during the project}
+
+Several were cross-platform or concurrency problems rather than algorithmic
+ones, and are listed because they affected results that had already been
+recorded. \code{dataset.py} used POSIX-only \code{fcntl} advisory locking and
+was replaced with a cross-platform lock (\code{msvcrt} on Windows).
+\code{models.py} gained CUDA and Hugging Face \code{transformers} support
+alongside MLX. \code{scripts/run\_submission.py} contained a race in which
+concurrent writers could corrupt \code{baseline\_det\_cache.json}.
+\code{scripts/fetch\_aerial\_dataset.py} did not filter KABR \code{labels.csv}
+rows to the 15-second trim boundary, so counts could include animals outside
+the retained footage. The \code{empty\_threshold} search grid stopped at
+$0.40$ and was extended to $0.80$. The static-box suppression rule originally
+had no high-confidence exemption and removed stationary animals.
+
+\subsection{Reproducing the experiments}
+
+Table~\ref{tab:repro} lists the command that produces each result in this
+report, in the order the experiments were run; Appendix~\ref{app:build} covers
+rebuilding the report itself.
+
+\begin{table}[htbp]
+\centering
+\caption{Entry points for the experiments reported in
+Section~\ref{sec:experiments}.}
+\label{tab:repro}
+\small
+\begin{tabular}{@{}lp{9.4cm}@{}}
+\toprule
+\textbf{Experiment} & \textbf{Command} \\
+\midrule
+Baseline prompts & \code{python -m baseline.run\_baseline --model qwen --prompt \{baseline,p1,p2\} --split \{dev,test\}} \\
+Failure analysis & \code{python -m eval.failure\_analysis --split test --prompts baseline p1 p2 --visuals} \\
+Threshold tuning & \code{python -m eval.tune\_thresholds} \\
+Improved pipeline & \code{python -m improved.run\_improved --split test --classifier speciesnet} \\
+Full system & \code{\ldots{} --classifier hybrid --use-temporal-gate --use-sahi --use-ir-enhance --use-track-merge} \\
+Paired scoring & \code{python -m eval.evaluate <preds> --reference <ref> --split test --output <out>} \\
+Confirmatory A0--A7 & \code{python -m eval.run\_public\_confirmatory} \\
+Report figures & \code{py -3.12 report/latex/make\_figures.py} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+One gap in automation should be recorded. The \code{A3b} configuration
+reported in Section~\ref{sec:ablation} --- SpeciesNet with the temporal gate but
+without the viewpoint router --- was executed during the GPU session as an
+additional variant of \code{\_run\_improved\_variant} with
+\code{use\_temporal\_gate=True}, and its metrics were merged into
+\code{results/summary/public\_confirmatory\_summary.json}. The committed
+\code{main()} of \code{eval/run\_public\_confirmatory.py} does not yet emit
+that row, so a clean re-run reproduces nine of the ten rows automatically and
+requires one extra call for the tenth. Since \code{A3b} turns out to be the
+best configuration, this is the first thing to fix for anyone rerunning the
+study.
+
+\subsection{Delivered applications}
+
+Two interfaces exist beyond the batch runners. \code{app/main.py} is a
+five-tab Gradio application (Analyze, Compare, Batch, Results Explorer, About)
+that runs any configuration on an uploaded clip and renders detections, track
+crops, per-stage timings and warnings; it enforces duration, resolution and
+frame caps from the \code{app} block of the configuration, and screens for
+human presence before displaying crop galleries. \code{demo/app.py} is a
+lighter offline explorer backed by the recorded failure galleries plus a live
+inference tab. \code{notebooks/molab\_gpu\_experiments.py} is the Marimo
+notebook used to run the confirmatory experiments on rented GPU hardware; it
+bootstraps the repository, fetches public data and resumes interrupted runs
+from the signature-checked prediction files.

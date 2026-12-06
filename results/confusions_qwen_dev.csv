@@ -1,0 +1,38 @@
+prompt,actual,predicted,count
+baseline,white-nosed coati,squirrel,9
+baseline,white-nosed coati,squirrel monkey,5
+baseline,trumpeter,spix's guan,5
+baseline,pacarana,squirrel,5
+baseline,ninebanded armadillo,squirrel,3
+baseline,puma,ocelot,3
+baseline,woolly opossum,squirrel,2
+baseline,iberian lynx,peccary,2
+baseline,grevy's zebra,african elephant,2
+baseline,jaguarundi,squirrel monkey,1
+baseline,red-billed currasow,crested guan,1
+baseline,woolly opossum,squirrel monkey,1
+baseline,crab-eating raccoon,ocelot,1
+baseline,collared peccary,paca,1
+baseline,trumpeter,great curassow,1
+baseline,white-nosed coati,jaguar,1
+baseline,squirrel monkey,squirrel,1
+baseline,white-nosed coati,peccary,1
+baseline,iberian lynx,porcupine,1
+baseline,iberian lynx,jaguar,1
+baseline,ninebanded armadillo,ocelot,1
+baseline,ninebanded armadillo,porcupine,1
+baseline,puma,blue duiker,1
+baseline,puma,peccary,1
+baseline,white-nosed coati,bird,1
+baseline,grevy's zebra,blue duiker,1
+p1,trumpeter,spix's guan,2
+p1,red-billed currasow,spix's guan,1
+p1,white-nosed coati,squirrel monkey,1
+p1,white-nosed coati,squirrel,1
+p1,grevy's zebra,african elephant,1
+p2,trumpeter,spix's guan,7
+p2,white-nosed coati,squirrel,3
+p2,white-nosed coati,paca,3
+p2,red-billed currasow,spix's guan,1
+p2,blue duiker,paca,1
+p2,grevy's zebra,african elephant,1

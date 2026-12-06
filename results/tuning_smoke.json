@@ -1,0 +1,162 @@
+{
+  "dev_clips": 5,
+  "threshold_curve": [
+    {
+      "threshold": 0.1,
+      "empty_f1": null,
+      "animal_rejection": 0.0
+    },
+    {
+      "threshold": 0.15,
+      "empty_f1": null,
+      "animal_rejection": 0.0
+    },
+    {
+      "threshold": 0.2,
+      "empty_f1": null,
+      "animal_rejection": 0.0
+    },
+    {
+      "threshold": 0.25,
+      "empty_f1": null,
+      "animal_rejection": 0.0
+    },
+    {
+      "threshold": 0.3,
+      "empty_f1": null,
+      "animal_rejection": 0.0
+    },
+    {
+      "threshold": 0.35,
+      "empty_f1": null,
+      "animal_rejection": 0.0
+    },
+    {
+      "threshold": 0.4,
+      "empty_f1": null,
+      "animal_rejection": 0.0
+    }
+  ],
+  "classifier_grid": [
+    {
+      "padding": 0.15,
+      "crops_per_track": 1,
+      "template": "common",
+      "accuracy": 0
+    },
+    {
+      "padding": 0.15,
+      "crops_per_track": 1,
+      "template": "scientific",
+      "accuracy": 0
+    },
+    {
+      "padding": 0.15,
+      "crops_per_track": 1,
+      "template": "photo",
+      "accuracy": 0
+    },
+    {
+      "padding": 0.15,
+      "crops_per_track": 3,
+      "template": "common",
+      "accuracy": 0
+    },
+    {
+      "padding": 0.15,
+      "crops_per_track": 3,
+      "template": "scientific",
+      "accuracy": 0.6
+    },
+    {
+      "padding": 0.15,
+      "crops_per_track": 3,
+      "template": "photo",
+      "accuracy": 0.4
+    },
+    {
+      "padding": 0.15,
+      "crops_per_track": 5,
+      "template": "common",
+      "accuracy": 0
+    },
+    {
+      "padding": 0.15,
+      "crops_per_track": 5,
+      "template": "scientific",
+      "accuracy": 0.4
+    },
+    {
+      "padding": 0.15,
+      "crops_per_track": 5,
+      "template": "photo",
+      "accuracy": 0.4
+    },
+    {
+      "padding": 0.4,
+      "crops_per_track": 1,
+      "template": "common",
+      "accuracy": 0
+    },
+    {
+      "padding": 0.4,
+      "crops_per_track": 1,
+      "template": "scientific",
+      "accuracy": 0
+    },
+    {
+      "padding": 0.4,
+      "crops_per_track": 1,
+      "template": "photo",
+      "accuracy": 0.2
+    },
+    {
+      "padding": 0.4,
+      "crops_per_track": 3,
+      "template": "common",
+      "accuracy": 0
+    },
+    {
+      "padding": 0.4,
+      "crops_per_track": 3,
+      "template": "scientific",
+      "accuracy": 0.4
+    },
+    {
+      "padding": 0.4,
+      "crops_per_track": 3,
+      "template": "photo",
+      "accuracy": 0.2
+    },
+    {
+      "padding": 0.4,
+      "crops_per_track": 5,
+      "template": "common",
+      "accuracy": 0
+    },
+    {
+      "padding": 0.4,
+      "crops_per_track": 5,
+      "template": "scientific",
+      "accuracy": 0.4
+    },
+    {
+      "padding": 0.4,
+      "crops_per_track": 5,
+      "template": "photo",
+      "accuracy": 0.4
+    }
+  ],
+  "count_mae": {
+    "tracks": 0.6,
+    "max": 1.8
+  },
+  "selected": {
+    "empty_threshold": 0.1,
+    "padding": 0.15,
+    "crops_per_track": 3,
+    "template": "scientific",
+    "count_method": "tracks",
+    "confidence_threshold": 0.5
+  }
+}

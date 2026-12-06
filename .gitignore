@@ -5,8 +5,7 @@ __pycache__/
 .deps/
 .uv-cache/
 models_cache/
-results/*
-!results/summary/
+results/*.zip
 .DS_Store
 data/.manifest.lock
 data/acquisition/

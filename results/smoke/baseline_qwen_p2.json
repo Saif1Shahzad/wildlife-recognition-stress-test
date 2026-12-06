@@ -1,0 +1,73 @@
+{
+  "signature": "1e4b9d52d84eef8b188b4b01812a8b4a893feb056971f1df8cbf53b4616cda3d",
+  "model": "qwen",
+  "prompt": "p2",
+  "prompt_text": "You are a wildlife identification expert reviewing this camera-trap video.\nA false positive on an empty clip is a critical error.\nEMPTY RULE (strict): If you are NOT certain an animal body part appears in at least ONE frame, output EMPTY|High.\nCLASSIFICATION RULE: Only if an animal is clearly present, choose EXACTLY ONE label from the valid list.\nDISAMBIGUATION: Check that the identification is consistent across frames. Look for body proportions and silhouette. Ignore color under infrared.\nValid labels: african elephant, baird's tapir, bird, blue duiker, capuchin monkey, chimpanzee, collared peccary, common opossum, cow, crab-eating raccoon, crested guan, dog, dove, four-eyed opossum, fox, giant armadillo, great curassow, great tinamou, squirrel, iberian lynx, jaguar, jaguarundi, kinkajou, night monkey, ninebanded armadillo, northern tamandua, ocelot, olingo, paca, pacarana, peccary, peters's duiker, porcupine, puma, rabbit, red brocket deer, red howler, red river hog, red-billed currasow, saddleback tamarin , spider monkey, spix's guan, squirrel, squirrel monkey, tayra, trumpeter, white-lipped peccary, white-nosed coati, wild boar, woolly opossum\nOutput: Label|High, Label|Low, or EMPTY|High\nNo other text.",
+  "predictions": {
+    "sa_fari_000269.mp4": {
+      "species": "great curassow",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "great curassow|High",
+      "animal_count": 3,
+      "det_is_empty": false,
+      "det_max_per_frame": 2,
+      "peak_memory_gb": 6.917375876,
+      "vlm_latency_seconds": 29.427506500000163,
+      "latency_seconds": 32.404675373996724
+    },
+    "sa_fari_000332.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "EMPTY|High",
+      "animal_count": 1,
+      "det_is_empty": false,
+      "det_max_per_frame": 2,
+      "peak_memory_gb": 6.917375876,
+      "vlm_latency_seconds": 23.140799875000084,
+      "latency_seconds": 25.674198333003005
+    },
+    "sa_fari_000636.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "EMPTY|High",
+      "animal_count": 2,
+      "det_is_empty": false,
+      "det_max_per_frame": 2,
+      "peak_memory_gb": 6.917375876,
+      "vlm_latency_seconds": 22.716642957999284,
+      "latency_seconds": 25.14134479099812
+    },
+    "sa_fari_000640.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "EMPTY|High",
+      "animal_count": 0,
+      "det_is_empty": false,
+      "det_max_per_frame": 2,
+      "peak_memory_gb": 6.917397746,
+      "vlm_latency_seconds": 23.843610500000068,
+      "latency_seconds": 28.525324293001177
+    },
+    "sa_fari_000262.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "EMPTY|High",
+      "animal_count": 1,
+      "det_is_empty": false,
+      "det_max_per_frame": 1,
+      "peak_memory_gb": 6.917397746,
+      "vlm_latency_seconds": 25.048626458999934,
+      "latency_seconds": 27.513196792002418
+    }
+  }
+}

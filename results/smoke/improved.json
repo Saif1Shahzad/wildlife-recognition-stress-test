@@ -1,0 +1,87 @@
+{
+  "parameters": {
+    "empty_threshold": 0.25,
+    "padding": 0.15,
+    "crops_per_track": 3,
+    "template": "common",
+    "count_method": "tracks",
+    "confidence_threshold": 0.5
+  },
+  "predictions": {
+    "sa_fari_000269.mp4": {
+      "species": "crested guan",
+      "is_empty": false,
+      "species_probability": 0.41028037667274475,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 3,
+      "det_max_per_frame": 2,
+      "track_count": 3,
+      "latency_seconds": 5.382778874998621,
+      "stages": {
+        "detection": 2.9687383329983277,
+        "tracking_and_classification": 2.4140405420002935
+      }
+    },
+    "sa_fari_000332.mp4": {
+      "species": "chimpanzee",
+      "is_empty": false,
+      "species_probability": 0.22006447613239288,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 4.16243441700135,
+      "stages": {
+        "detection": 2.529416917001072,
+        "tracking_and_classification": 1.6330175000002782
+      }
+    },
+    "sa_fari_000636.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.9021651744842529,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 4.0852073740024935,
+      "stages": {
+        "detection": 2.421510957999999,
+        "tracking_and_classification": 1.6636964160024945
+      }
+    },
+    "sa_fari_000640.mp4": {
+      "species": "wild boar",
+      "is_empty": false,
+      "species_probability": 0.5767433643341064,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 6.139735333999852,
+      "stages": {
+        "detection": 4.680819708999479,
+        "tracking_and_classification": 1.4589156250003725
+      }
+    },
+    "sa_fari_000262.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.2784656584262848,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 4.008951875002822,
+      "stages": {
+        "detection": 2.4616248330021335,
+        "tracking_and_classification": 1.5473270420006884
+      }
+    }
+  }
+}

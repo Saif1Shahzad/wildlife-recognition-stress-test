@@ -1,0 +1,74 @@
+\section{Conclusion and Future Work}
+\label{sec:conclusion}
+
+We set out to find where a prompted vision-language baseline breaks on
+realistic wildlife video and whether a decomposed pipeline repairs it. The
+baseline breaks in five distinguishable places, and only some of them are the
+model's fault. Its empty-clip behaviour is decided by the output grammar
+rather than by judgement: the plain prompt cannot abstain and so names a
+species on all 35 confirmed empty test clips, while permitting abstention
+makes \code{p1} discard $74.7\%$ of genuine animal footage on development and
+$67\%$ on a disjoint benchmark with different species. Its recognition
+failures concentrate on small animals in cluttered full frames and take the
+form of a prior over a few familiar mammals rather than random error.
+Independently of the model, the detector misses animals on $10.7\%$ of
+motion-degraded clips while firing on 26 of 35 empty ones, and the tracker
+undercounts dense aerial herds at $4.533$ MAE. No single threshold addresses
+the detector's two opposite failures, because what separates a rock from an
+animal is motion rather than confidence.
+
+Decomposition helps, with a narrower warrant than we initially claimed for it.
+On the strict 134-clip species audit, MegaDetector crops plus SpeciesNet raise
+accuracy from $19.4\%$ to $43.3\%$ (paired 95\% CI $+9.7$ to $+38.2\pp$) and
+cut latency $10.7\times$. On the disjoint 130-clip confirmatory benchmark the
+species-accuracy change is $47.0\% \to 52.0\%$ with an interval of
+$[-10.3, +20.2]\pp$, which does not establish a recognition effect at that
+sample size. What the confirmatory benchmark does establish is that
+detector-first SpeciesNet with the temporal and static-box gate raises
+whole-clip decision accuracy from $36.2\%$ to $50.8\%$ (95\% CI $+1.3$ to
+$+28.5\pp$), the only configuration in the ladder to clear that bar, while
+cutting counting error from $1.18$ to $0.59$ and running $3.7\times$ faster
+than the baseline on the same GPU. Replacing BioCLIP for SpeciesNet on the
+same crops does not reproduce the gain, so the useful ingredient is the
+specialist classifier operating on crops, not cropping on its own.
+
+Four of our five repair modules did not survive controlled ablation. The
+viewpoint router cost $8\pp$ of overall accuracy at its untuned threshold by
+misrouting ground-level clips; SAHI tiling and CLAHE enhancement bought
+$2.5\pp$ of empty F1 for $2\pp$ of accuracy and $2.7\times$ the latency; track
+merging cost a further $2\pp$ and improved no counting metric. We regard
+these as the more useful half of the ablation. Each module was motivated by a
+measured failure and each looked defensible before it was tested, which is
+exactly the situation in which an ablation ladder earns its cost.
+
+\paragraph{Future work.}
+The most valuable next step is also the cheapest: the confirmatory benchmark
+needs roughly three to four times more clips before differences of $5$ to
+$10\pp$ become measurable, and it needs enough aerial footage --- tens of
+clips, not one --- to evaluate the viewpoint router at all. With that in place,
+three specific questions become answerable. First, whether the router's
+threshold can be calibrated to a point where it gains more overhead than it
+loses on the ground, or whether acquisition metadata is simply the better
+signal. Second, whether SAHI's accuracy cost is caused by background patch
+detections or by tone and scale statistics in the resulting crops, which a
+per-crop ablation of the two effects would separate. Third, whether CLAHE
+helps the detector while harming the classifier, in which case it should be
+applied to the detection input and not to the classification crop --- our
+current implementation applies it to both.
+
+Two further directions follow from failures we did not solve. Dense aerial
+counting needs a density-estimation or point-supervision approach rather than
+detect-and-track, which is the wrong tool for twenty merged animals at forty
+pixels each. Strictly scored camouflaged clips, at $0/5$ for every
+configuration, may need a detector fine-tuned on camouflaged wildlife before
+any classifier can contribute. A smaller but worthwhile change is to replace
+the category-stratified split with a species-aware grouped split, which would
+make development tuning predictive of test behaviour and remove the largest
+confound in this study.
+
+Finally, the temporal gate is the component we would develop further. It was
+the only intervention that improved one capability without degrading another,
+and its current form uses the weakest possible temporal signal --- box overlap
+across fifteen sampled frames. Camera traps supply far richer long-horizon
+context, which Context R-CNN~\citep{beery2020context} exploits for detection
+and which nothing in our pipeline uses for the empty decision.

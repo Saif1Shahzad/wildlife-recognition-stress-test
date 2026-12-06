@@ -1,0 +1,378 @@
+\section{Experiments, Comparative Evaluation, and Results}
+\label{sec:experiments}
+
+\subsection{Evaluation protocol and metrics}
+\label{sec:expsetup}
+
+Let $\mathcal{C}$ be a set of clips, $\mathcal{A} \subset \mathcal{C}$ the
+animal clips and $\mathcal{E} = \mathcal{C} \setminus \mathcal{A}$ the
+confirmed empty ones. Writing $y_c$ for the ground-truth label and $\hat{y}_c$
+for the prediction, we report five quantities.
+
+\emph{Species accuracy} is the exact-match rate over animal clips only,
+\begin{equation}
+  \mathrm{Acc} = \frac{1}{|\mathcal{A}|}
+  \sum_{c \in \mathcal{A}} \ind\!\left[\hat{y}_c = y_c\right].
+\end{equation}
+
+\emph{Macro accuracy} averages the per-species accuracy over the species
+present, so a model that gets the two commonest animals right is not rewarded
+for ignoring the long tail.
+
+\emph{Empty-rejection F1} is the F1 of the \code{EMPTY} class,
+\begin{equation}
+  \mathrm{F1}_{\text{empty}} =
+  \frac{2\,|\{c \in \mathcal{E} : \hat{y}_c = \textsc{empty}\}|}
+       {|\mathcal{E}| + |\{c \in \mathcal{C} : \hat{y}_c = \textsc{empty}\}|}.
+\end{equation}
+
+\emph{Counting MAE} follows Eq.~\eqref{eq:mae}, over all clips including empty
+ones.
+
+\emph{Decision accuracy} is the fraction of \emph{all} clips handled correctly
+end to end --- correct species on an animal clip, correct \code{EMPTY} on an
+empty clip:
+\begin{equation}
+  \mathrm{DAcc} = \frac{1}{|\mathcal{C}|}\sum_{c \in \mathcal{C}}
+  \ind\!\left[\hat{y}_c = y_c\right],
+  \qquad y_c = \textsc{empty} \;\;\text{for}\;\; c \in \mathcal{E}.
+  \label{eq:dacc}
+\end{equation}
+
+The last of these deserves a word, because it is the metric on which our
+conclusions turn. Species accuracy and empty F1 can be traded against each
+other --- that is precisely what \code{p1} does --- so a system can improve one
+while getting worse overall. Decision accuracy is the only measure here that
+charges for both kinds of error on a common denominator, and it is the one
+that reflects what a review tool actually has to do with an unsorted archive.
+
+\paragraph{Uncertainty.}
+All intervals are 95\% percentile bootstrap intervals from 1,000 resamples
+of \emph{source groups} rather than clips~\citep{efron1993bootstrap}, because
+a clean clip and its four stress children are not independent observations.
+Where a reference system is supplied, each resample scores both systems on the
+same draw and the interval is computed on the paired difference, which is
+substantially tighter than comparing two marginal intervals. An interval on a
+difference that excludes zero is the standard we use for claiming an effect.
+
+\paragraph{Status of the two benchmarks.}
+Results on the 218-clip test split (Section~\ref{sec:test218}) are
+\textbf{exploratory}. That split had already been examined when the SpeciesNet
+configuration was evaluated, earlier results on it were known, and the strict
+and clean/stress breakdowns were defined afterwards. Results on the 130-clip
+public benchmark (Section~\ref{sec:ablation}) are \textbf{confirmatory}: the
+clips are disjoint, every hyperparameter was frozen beforehand, and the full
+ladder ran in one session. Where the two disagree, the second should be
+believed.
+
+\subsection{Exploratory comparison on the 218-clip test split}
+\label{sec:test218}
+
+Table~\ref{tab:test218} and Figure~\ref{fig:test218} give the recorded
+comparison across four configurations.
+
+\begin{table}[htbp]
+\centering
+\caption{Exploratory comparison on the 218-clip test split (183 animal, 35
+empty). Every row was recomputed from the committed per-clip predictions in
+\code{results/} with \code{eval/metrics.py} and matches
+\code{docs/submission\_audit.md}. Latency was measured on Apple Silicon with
+4-bit MLX weights for Qwen.}
+\label{tab:test218}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Configuration} & \textbf{Acc} & \textbf{Strict} & \textbf{Empty F1} &
+\textbf{MAE} & \textbf{Latency} \\
+ & \footnotesize (183) & \footnotesize (134) & \footnotesize (35) & & \footnotesize s/clip \\
+\midrule
+Qwen 7B plain, full frames        & 18.6\% & 19.4\% & \phantom{0}0.0\% & 1.22 & 24.74 \\
+Detector + context Qwen           & 14.2\% & ---    & 36.4\% & 0.99 & \phantom{0}5.06 \\
+Detector + BioCLIP                & 17.5\% & 22.4\% & 36.4\% & 0.99 & \phantom{0}1.84 \\
+Detector + SpeciesNet             & \textbf{37.2\%} & \textbf{43.3\%} & 36.4\% & \textbf{0.99} & \phantom{0}2.32 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_test_pipelines.pdf}
+\caption{Exploratory 218-clip results. Empty F1 is identical across the three
+detector-first rows because all three share the same detector gate at
+$\tau{=}0.40$ --- the classifier choice cannot affect it. The gap between
+$18.6\%$ and $37.2\%$ is attributable to the classifier alone, since the
+detector and counting stages are held fixed.}
+\label{fig:test218}
+\end{figure}
+
+Three readings follow. Replacing full-frame VLM classification with
+MegaDetector crops and SpeciesNet doubles exact-label accuracy. Replacing it
+with BioCLIP does not ($17.5\%$ against $18.6\%$), so the gain comes from the
+specialist classifier and not from cropping alone --- an important distinction,
+because it means the architecture change is necessary but not sufficient.
+Giving crops plus scene context back to Qwen is actively worse than the plain
+baseline on test ($14.2\%$), despite being better on development, which is the
+split-shift effect of Section~\ref{sec:audit} in action.
+
+\subsubsection{Strict species-level audit}
+\label{sec:strict}
+
+Because 12 manifest categories name taxonomic groups rather than species, and
+15 non-empty clips carry labels absent from SpeciesNet's taxonomy entirely,
+\code{eval/audit\_speciesnet.py} isolates the 134 test clips whose target is a
+genuine species. Generic group outputs earn no species-level credit there.
+Figure~\ref{fig:strict} shows the result.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.78\textwidth]{fig_strict_ci.pdf}
+\caption{Strict species-level accuracy with paired 95\% bootstrap intervals on
+the gain. The stress-variant and combined gains exclude zero; the clean-source
+interval touches it. The aerial subset reverses direction, which is the domain
+regression analysed in Section~\ref{sec:discussion}.}
+\label{fig:strict}
+\end{figure}
+
+On the 72 stress variants the gain is $+26.4\pp$ ($13.9\% \to 40.3\%$, 95\% CI
+$+9.7$ to $+44.4$) and on all 134 strict clips $+23.9\pp$ ($19.4\% \to 43.3\%$,
+95\% CI $+9.7$ to $+38.2$). On the 62 clean source clips the point estimate is
+$+21.0\pp$ but the interval reaches zero, so that subset on its own does not
+establish an effect. Across the full 134 clips SpeciesNet reaches $43.3\%$
+against $19.4\%$ for Qwen and $22.4\%$ for BioCLIP. Restricting all three
+further, to the 128 clips whose target species also exists inside SpeciesNet's
+own taxonomy, widens the gap rather than narrowing it ($45.3\%$ against
+$17.2\%$ and $20.3\%$), so the advantage is not an artifact of vocabulary
+coverage.
+
+Two subsets resist every configuration. Both Qwen and SpeciesNet score $0/5$
+on strict \code{small\_camouflaged} clips. On the 15 aerial clips the ordering
+inverts: Qwen $9/15$ ($60.0\%$), BioCLIP $11/15$ ($73.3\%$), SpeciesNet $5/15$
+($33.3\%$).
+
+\subsubsection{Latency}
+
+Figure~\ref{fig:pareto} places the four configurations on the speed-accuracy
+plane. Decoding ten 768-pixel frames through a 7B VLM costs $24.74\sclip$;
+running a detector over 15 frames and a crop classifier over at most 5 crops
+per track costs $1.84$ to $2.32\sclip$, a $10.7\times$ reduction for the
+SpeciesNet configuration. Counting MAE falls from $1.22$ to $0.99$ at the same
+time, through the switch from track identities to \code{det\_max\_per\_frame}.
+Only BioCLIP and SpeciesNet are non-dominated; both Qwen configurations are
+slower \emph{and} less accurate than SpeciesNet.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.58\textwidth]{fig_pareto.pdf}
+\caption{Speed against accuracy on the 218-clip split. The cost of the VLM is
+not a cost of recognition quality --- it buys nothing here. Absolute latencies
+reflect 4-bit MLX inference on Apple Silicon and are not comparable with the
+server-GPU figures in Table~\ref{tab:ablation}.}
+\label{fig:pareto}
+\end{figure}
+
+\subsection{Confirmatory benchmark and the A0--A7 ablation ladder}
+\label{sec:ablation}
+
+The ladder in Table~\ref{tab:ablation} was run end to end on the 130-clip
+public benchmark of Section~\ref{sec:confirmset}, on an RTX PRO 6000, with
+every configuration scoring the same clips through the same detector cache.
+This is the experiment the conclusions rest on. Figure~\ref{fig:ablation}
+plots the same ladder, and Appendix~\ref{app:subsets} breaks it down by
+subset.
+
+\begin{table}[htbp]
+\centering
+\begin{threeparttable}
+\caption{A0--A7 ablation on the 130-clip public confirmatory benchmark
+(100 animal clips, 30 empty), NVIDIA RTX PRO 6000. Each row adds one component
+to the row above it, except \code{A3b}, which is \code{A3} plus the temporal
+gate without the router. Intervals are paired 95\% bootstrap intervals for the
+change in decision accuracy relative to \code{A0}.}
+\label{tab:ablation}
+\small
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+\textbf{ID} & \textbf{Configuration} & \textbf{Acc} & \textbf{Macro} &
+\textbf{E-F1} & \textbf{DAcc} & \textbf{$\Delta$DAcc 95\% CI} & \textbf{s/clip} \\
+\midrule
+\code{A0} & Qwen plain, full frames        & 47.0\% & 40.9\% & \phantom{0}0.0\% & 36.2\% & --- & 1.04 \\
+\code{A0} & Qwen \code{p1} (rejection)     & 26.0\% & 19.2\% & 47.2\% & 43.1\% & $[-6.2, +23.6]$ & 1.01 \\
+\code{A0} & Qwen \code{p2} (morphology)    & 31.0\% & 29.1\% & 50.0\% & 46.2\% & $[-3.6, +26.6]$ & 1.02 \\
+\code{A2} & MD + sharp crops + BioCLIP     & 20.0\% & 22.7\% & 32.1\% & 22.3\% & $[-28.8, +2.9]$ & 0.24 \\
+\code{A3} & MD + tight crops + SpeciesNet  & 52.0\% & 46.9\% & 32.1\% & 46.9\% & $[-2.4, +23.4]$ & 0.26 \\
+\rowcolor{specgreen!8}
+\code{A3b} & \textbf{A3 + temporal gate}   & \textbf{52.0\%} & \textbf{46.9\%} & 43.1\% & \textbf{50.8\%} & $\mathbf{[+1.3, +28.5]}$ & 0.28 \\
+\code{A4} & A3 + viewpoint router          & 44.0\% & 39.1\% & 32.1\% & 40.8\% & $[-7.6, +17.9]$ & 0.26 \\
+\code{A5} & A4 + temporal gate             & 44.0\% & 39.1\% & 43.1\% & 44.6\% & $[-5.3, +23.3]$ & 0.25 \\
+\code{A6} & A5 + SAHI + IR CLAHE           & 42.0\% & 38.3\% & \textbf{45.6\%} & 42.3\% & $[-6.7, +20.6]$ & 0.68 \\
+\code{A7} & A6 + track merging             & 40.0\% & 37.3\% & \textbf{45.6\%} & 40.8\% & $[-7.6, +18.2]$ & 0.66 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item Acc = species accuracy over 100 animal clips; Macro = per-species mean;
+E-F1 = empty-rejection F1 over 30 empty clips; DAcc = decision accuracy over
+all 130 clips, Eq.~\eqref{eq:dacc}. MD = MegaDetectorV6. Source:
+\code{results/summary/public\_confirmatory\_summary.json}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_ablation.pdf}
+\caption{The ablation ladder. Reading the three bars together shows why a
+single metric misleads: \code{p1} and \code{p2} have the second- and
+third-highest empty F1 and almost the lowest species accuracy, while
+\code{A2} is poor at both despite a correct architecture.}
+\label{fig:ablation}
+\end{figure}
+
+\subsubsection{Rejection prompting fails symmetrically on a new taxonomy}
+
+The confirmatory set finally measures \code{p1} and \code{p2} on held-out
+data, which the main split never did. On North American Caltech species the
+plain prompt starts much higher than on the Neotropical manifest
+($47.0\%$ against $18.6\%$), confirming that the baseline's weakness on the
+main benchmark is partly a taxonomy-familiarity effect rather than a pure
+architecture effect. The rejection trade-off survives the change of taxonomy
+intact: \code{p1} reaches a perfect $1.000$ empty recall but rejects $67\%$ of
+animal clips and drops to $26.0\%$ accuracy; \code{p2} rejects $57\%$ and
+reaches $31.0\%$. Figure~\ref{fig:oppoints} plots every configuration on the
+two axes that the trade-off lives on.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\includegraphics[width=\textwidth]{fig_operating_points.pdf}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\includegraphics[width=\textwidth]{fig_decision_ci.pdf}
+\end{minipage}
+\caption{Left: operating points on the confirmatory benchmark. The dotted
+diagonal marks the break-even line where a configuration rejects empty and
+animal clips at equal rates; \code{p1} and \code{p2} sit barely above it, which
+is what their high empty F1 conceals. Right: paired 95\% intervals for the
+change in decision accuracy against \code{A0}. Only \code{A3b} (green diamond)
+excludes zero.}
+\label{fig:oppoints}
+\end{figure}
+
+The left panel makes the point more sharply than the F1 column does. An
+empty-rejection F1 of $0.472$ for \code{p1} looks respectable next to
+\code{A3b}'s $0.431$, but \code{p1} buys it by rejecting two thirds of the
+animal clips, while \code{A3b} rejects one fifth. The detector-based gate and
+the prompt-based rule are not two implementations of the same capability.
+
+\subsubsection{The temporal gate is the one intervention that survives}
+
+\code{A3b} --- SpeciesNet on detector crops with the temporal and static-box
+gate --- is the best configuration on this benchmark and the only one whose
+paired interval for the change in decision accuracy excludes zero
+($36.2\% \to 50.8\%$, 95\% CI $+1.3$ to $+28.5\pp$). The gate costs nothing in
+recognition: species accuracy is identical to \code{A3} at $52.0\%$ overall,
+$71.8\%$ on clean trap clips and $40.0\%$ on stress variants. What it changes
+is everything downstream of the empty decision. Empty-rejection F1 rises from
+$32.1\%$ to $43.1\%$ overall and from $0.462$ to $0.636$ on the 30 empty clips
+(paired 95\% CI on that subset $+40.0$ to $+82.4\pp$), counting MAE falls from
+$0.71$ to $0.59$ (95\% CI $-0.78$ to $-0.38$), and latency rises only from
+$0.26$ to $0.28\sclip$.
+
+Two further comparisons are worth stating because they are commonly assumed
+rather than measured. First, the overall species-accuracy gain from the
+architecture change on this benchmark, $47.0\% \to 52.0\%$, has a paired
+interval of $[-10.3, +20.2]\pp$ and is \emph{not} distinguishable from noise at
+$n{=}130$. The architecture's defensible benefits here are rejection,
+counting and speed, not raw recognition --- the recognition evidence comes from
+the larger strict audit in Section~\ref{sec:strict}. Second, the latency
+reduction is unambiguous: $1.04\sclip$ to $0.28\sclip$ on the same GPU with the
+same precision, a $3.7\times$ speedup with a 95\% interval of $-0.79$ to
+$-0.74$ seconds.
+
+\subsubsection{Three modules that did not earn their place}
+
+The ladder was built to detect our own bad ideas, and it did.
+
+\emph{The viewpoint router costs 8 points of accuracy (\code{A3}
+$\to$ \code{A4}).} At the untuned threshold of $0.55$, the BioCLIP text probe
+routes a substantial share of ground-level camera-trap clips to BioCLIP, where
+accuracy on clean trap footage falls from $71.8\%$ to $59.0\%$
+(Figure~\ref{fig:subsets}). The idea is sound --- BioCLIP genuinely is better
+overhead --- but a router that misclassifies the viewpoint loses more on the
+common case than it gains on the rare one. With one aerial clip in this
+benchmark, there is no basis for tuning the threshold here, and the module
+should be treated as unvalidated.
+
+\emph{SAHI and CLAHE buy $2.5\pp$ of empty F1 for $2\pp$ of accuracy and
+$2.7\times$ the latency (\code{A5} $\to$ \code{A6}).} Empty F1 rises to
+$45.6\%$, its highest value in the table, while species accuracy falls from
+$44.0\%$ to $42.0\%$ and stress-subset accuracy from $35.0\%$ to $33.3\%$.
+Two mechanisms are consistent with this: tiling a mostly-background frame
+creates additional small detections that survive NMS, and CLAHE changes the
+tone statistics of crops that SpeciesNet expects to look like natural
+camera-trap images. Counting MAE also worsens slightly, from $0.59$ to $0.66$.
+
+\emph{Track merging costs a further 2 points (\code{A6} $\to$ \code{A7}).}
+Merging changes no counting metric at all here ($0.66$ either way) while
+accuracy drops from $42.0\%$ to $40.0\%$, because merged fragments pool crops
+from what may be two different animals before the vote.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.52\textwidth]{fig_subset_matrix.pdf}
+\caption{Species accuracy by subset for every configuration. The clean-trap
+column is where the differences live: SpeciesNet gains $18.0\pp$ over the
+plain prompt, the router gives back $12.8\pp$ of it, and SAHI plus CLAHE a
+further $2.6\pp$. Every configuration loses ground on the stress variants, by
+between $12$ and $32$ percentage points, and the stronger a configuration is on
+clean footage the more it has to lose.}
+\label{fig:subsets}
+\end{figure}
+
+Taken together these three results select \code{A3b} as the default
+configuration and relegate the router, SAHI, CLAHE and track merging to
+experimental flags pending per-domain calibration. We consider this the most
+useful outcome of the ablation: four of our own modules looked reasonable on
+paper and only one of them helped.
+
+\subsection{Qualitative evidence}
+
+Figure~\ref{fig:qual} shows seeded, rule-selected cases from the confirmatory
+benchmark rather than hand-picked ones: the clips the full system recovers in
+Figure~\ref{fig:qual-a} and the two it loses in Figure~\ref{fig:qual-b}. The selection rules and the full
+galleries are in \code{docs/report\_assets/public\_comparisons/}.
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}{\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{fig_qual_improve.png}
+  \caption{Three of the six highest-gain clips.}
+  \label{fig:qual-a}
+\end{subfigure}
+\\[0.6em]
+\begin{subfigure}{\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{fig_qual_regress.png}
+  \caption{The two worst regressions.}
+  \label{fig:qual-b}
+\end{subfigure}
+\caption{Baseline against the full system on the confirmatory benchmark,
+selected by a seeded gain score. In (a): an infrared badger that the baseline
+called a fox with four animals; an empty burst the baseline labelled
+\code{rodent}; a distant coyote the baseline called a deer and counted five
+times. In (b): the aerial clip, where the baseline correctly names Grevy's
+zebra and the full system answers \code{squirrel} with a count of 6 against a
+true count of 18; and a lizard in a culvert also answered \code{squirrel}. The
+\code{squirrel} answers are the fallback of a classifier operating on crops it
+has no training distribution for.}
+\label{fig:qual}
+\end{figure}
+
+The regression panel is the more informative of the two. Both failures are
+the same failure: a crop classifier given input far outside its training
+distribution returns a small-mammal label with no useful confidence signal.
+The baseline, looking at the whole frame, gets the zebras right because the
+scene is unambiguous even when the individuals are not. This is the concrete
+form of the trade-off discussed in Section~\ref{sec:discussion}.

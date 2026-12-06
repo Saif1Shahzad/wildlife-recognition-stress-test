@@ -1,0 +1,356 @@
+{
+  "baseline": {
+    "confusions": [
+      [
+        "kinkajou",
+        "squirrel",
+        8
+      ],
+      [
+        "porcupine",
+        "squirrel",
+        7
+      ],
+      [
+        "baird's tapir",
+        "peccary",
+        6
+      ],
+      [
+        "white-lipped peccary",
+        "peccary",
+        5
+      ],
+      [
+        "saddleback tamarin ",
+        "squirrel monkey",
+        5
+      ],
+      [
+        "common opossum",
+        "squirrel",
+        5
+      ],
+      [
+        "woolly opossum",
+        "squirrel",
+        5
+      ],
+      [
+        "collared peccary",
+        "peccary",
+        5
+      ],
+      [
+        "ninebanded armadillo",
+        "giant armadillo",
+        4
+      ],
+      [
+        "night monkey",
+        "squirrel",
+        4
+      ],
+      [
+        "trumpeter",
+        "spix's guan",
+        4
+      ],
+      [
+        "capuchin monkey",
+        "squirrel monkey",
+        4
+      ],
+      [
+        "red river hog",
+        "peccary",
+        4
+      ],
+      [
+        "spider monkey",
+        "squirrel monkey",
+        4
+      ],
+      [
+        "jaguar",
+        "ocelot",
+        4
+      ],
+      [
+        "peters's duiker",
+        "red brocket deer",
+        4
+      ],
+      [
+        "spix's guan",
+        "squirrel monkey",
+        4
+      ],
+      [
+        "chimpanzee",
+        "squirrel",
+        4
+      ],
+      [
+        "grevy's zebra",
+        "reticulated giraffe",
+        4
+      ],
+      [
+        "white-nosed coati",
+        "squirrel",
+        3
+      ],
+      [
+        "northern tamandua",
+        "squirrel monkey",
+        3
+      ],
+      [
+        "puma",
+        "ocelot",
+        3
+      ],
+      [
+        "spix's guan",
+        "crested guan",
+        3
+      ],
+      [
+        "crested guan",
+        "squirrel",
+        3
+      ],
+      [
+        "crab-eating raccoon",
+        "ocelot",
+        2
+      ],
+      [
+        "crested guan",
+        "bird",
+        2
+      ],
+      [
+        "puma",
+        "white-nosed coati",
+        2
+      ],
+      [
+        "grevy's zebra",
+        "african elephant",
+        2
+      ],
+      [
+        "red-billed currasow",
+        "great curassow",
+        1
+      ],
+      [
+        "olingo",
+        "squirrel monkey",
+        1
+      ],
+      [
+        "great curassow",
+        "bird",
+        1
+      ],
+      [
+        "red-billed currasow",
+        "crested guan",
+        1
+      ],
+      [
+        "great tinamou, squirrel",
+        "spix's guan",
+        1
+      ],
+      [
+        "cow",
+        "peccary",
+        1
+      ],
+      [
+        "dove",
+        "bird",
+        1
+      ],
+      [
+        "ocelot",
+        "jaguarundi",
+        1
+      ],
+      [
+        "wild boar",
+        "porcupine",
+        1
+      ],
+      [
+        "baird's tapir",
+        "ocelot",
+        1
+      ],
+      [
+        "red brocket deer",
+        "squirrel",
+        1
+      ],
+      [
+        "squirrel monkey",
+        "squirrel",
+        1
+      ],
+      [
+        "paca",
+        "squirrel",
+        1
+      ],
+      [
+        "four-eyed opossum",
+        "squirrel",
+        1
+      ],
+      [
+        "capuchin monkey",
+        "squirrel",
+        1
+      ],
+      [
+        "dove",
+        "squirrel",
+        1
+      ],
+      [
+        "peccary",
+        "squirrel",
+        1
+      ],
+      [
+        "trumpeter",
+        "squirrel",
+        1
+      ],
+      [
+        "bird",
+        "squirrel",
+        1
+      ],
+      [
+        "olingo",
+        "squirrel",
+        1
+      ],
+      [
+        "white-nosed coati",
+        "peccary",
+        1
+      ],
+      [
+        "collared peccary",
+        "squirrel",
+        1
+      ],
+      [
+        "red howler",
+        "squirrel monkey",
+        1
+      ],
+      [
+        "northern tamandua",
+        "african elephant",
+        1
+      ],
+      [
+        "northern tamandua",
+        "squirrel",
+        1
+      ],
+      [
+        "spix's guan",
+        "squirrel",
+        1
+      ],
+      [
+        "baird's tapir",
+        "wild boar",
+        1
+      ],
+      [
+        "baird's tapir",
+        "squirrel",
+        1
+      ],
+      [
+        "baird's tapir",
+        "blue duiker",
+        1
+      ],
+      [
+        "baird's tapir",
+        "white-lipped peccary",
+        1
+      ],
+      [
+        "spider monkey",
+        "squirrel",
+        1
+      ],
+      [
+        "white-lipped peccary",
+        "white-nosed coati",
+        1
+      ],
+      [
+        "ninebanded armadillo",
+        "squirrel",
+        1
+      ],
+      [
+        "peters's duiker",
+        "blue duiker",
+        1
+      ],
+      [
+        "chimpanzee",
+        "squirrel monkey",
+        1
+      ]
+    ],
+    "failure_counts": {
+      "Species mismatch (night)": 19,
+      "Overcount (night)": 5,
+      "Undercount (night)": 4,
+      "Overcount (small_camouflaged)": 6,
+      "Species mismatch (small_camouflaged)": 15,
+      "Detector miss (small_camouflaged)": 2,
+      "Undercount (small_camouflaged)": 8,
+      "Overcount (occlusion_multi)": 8,
+      "Species mismatch (occlusion_multi)": 14,
+      "Undercount (occlusion_multi)": 10,
+      "Parse error": 1,
+      "Detector miss (occlusion_multi)": 1,
+      "Species mismatch (standard_day)": 20,
+      "Undercount (standard_day)": 4,
+      "Overcount (standard_day)": 9,
+      "Species predicted on a confirmed empty event": 35,
+      "Overcount (empty)": 26,
+      "Species mismatch (stress)": 74,
+      "Overcount (stress)": 24,
+      "Undercount (stress)": 26,
+      "Detector miss (stress)": 9,
+      "Species mismatch (aerial)": 6,
+      "Undercount (aerial)": 9,
+      "Overcount (aerial)": 2
+    },
+    "detector_miss_rate": {
+      "aerial": 0.0,
+      "empty": null,
+      "night": 0.0,
+      "occlusion_multi": 0.047619047619047616,
+      "small_camouflaged": 0.09523809523809523,
+      "standard_day": 0.0,
+      "stress": 0.10714285714285714
+    }
+  }
+}

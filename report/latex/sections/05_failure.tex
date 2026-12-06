@@ -1,0 +1,159 @@
+\section{Failure Analysis and Limitation Exploration}
+\label{sec:failure}
+
+The baseline was run to completion on both splits --- all three prompts on the
+94 development clips, and the plain prompt on all 218 test clips --- and every
+prediction was bucketed by outcome type with
+\code{eval/failure\_analysis.py}. Five mechanisms separate cleanly. They are
+not variations on one problem: two belong to the VLM, two to the detector and
+tracker, and one to the dataset. Treating them as a single ``accuracy is low''
+observation would have led to the wrong repairs.
+
+\subsection{The output grammar decides the empty-clip behaviour}
+\label{sec:fail-empty}
+
+The plain prompt cannot say \code{EMPTY}. It therefore names a species on
+every one of the 35 confirmed empty test clips and all 15 on development ---
+a false-positive rate of $1.000$ and an empty-rejection F1 of exactly zero, by
+construction rather than by error. This is worth stating plainly because it
+means the baseline's empty performance is a property of the prompt format, not
+a measurement of the model's judgement.
+
+Allowing abstention reverses the problem rather than solving it.
+Figure~\ref{fig:prompt}(a) shows the three operating points on the development
+split. With \code{p1}, 14 of 15 empty events are caught ($0.966$ F1 on the
+empty subset), but 59 of 79 genuine animal clips --- $74.7\%$ --- are discarded
+as empty, and species accuracy falls from $30.4\%$ to $17.7\%$. The
+morphology-guided \code{p2} recovers part of that: false rejections drop to 46
+($58.2\%$) and accuracy rises to $21.5\%$, with empty F1 of $0.373$ overall.
+More than half of all real animal footage is still thrown away.
+Appendix~\ref{app:dev} records the three operating points in full.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_prompt_tradeoff.pdf}
+\caption{(a) The rejection-prompting trade-off on the development split
+(79 animal clips, 15 empty). Permitting \code{EMPTY} buys empty-rejection F1
+by discarding most genuine animal clips. (b) Plain-prompt accuracy by test
+category. The clean \code{standard\_day} category is the \emph{worst} of the
+seven, which is the inversion analysed in Section~\ref{sec:fail-clutter}.}
+\label{fig:prompt}
+\end{figure}
+
+The pattern in the rejected clips is informative. Abstentions concentrate on
+clips where the animal is partially occluded or rendered in grayscale
+infrared --- exactly the conditions where a cautious instruction has the most
+to act on. On \code{small\_camouflaged} development clips, \code{p1} rejects
+$88.9\%$ and scores $0.0\%$. A rejection rule phrased in terms of certainty
+cannot distinguish ``nothing is there'' from ``something is there and I cannot
+see it clearly'', and those two cases call for opposite answers.
+
+\subsection{Full-frame clutter, and why clean daylight scores worst}
+\label{sec:fail-clutter}
+
+Figure~\ref{fig:prompt}(b) contains the result that took longest to explain.
+On test, plain Qwen scores $4.8\%$ ($1/21$) on clean \code{standard\_day}
+clips, below \code{low\_light} ($19.0\%$), \code{downscale} ($14.3\%$) and
+\code{blur} ($9.5\%$) variants \emph{of those same 21 videos}. Degrading an
+image appeared to help.
+
+Two effects combine to produce this, and neither is a model artifact. The
+first is the species shift documented in Section~\ref{sec:audit}: the 30
+test-only species are overwhelmingly small and medium Neotropical mammals
+photographed against dense forest litter, and the model collapses them onto a
+small set of familiar priors. The confusion counts are unambiguous ---
+\code{kinkajou}$\,\to\,$\code{squirrel} 8 times,
+\code{porcupine}$\,\to\,$\code{squirrel} 7,
+\code{common}/\code{woolly opossum}$\,\to\,$\code{squirrel} 10 combined,
+\code{night monkey}$\,\to\,$\code{squirrel} 4. A second cluster collapses
+ungulates onto group labels (\code{baird's tapir}$\,\to\,$\code{peccary} 6,
+\code{white-lipped peccary}$\,\to\,$\code{peccary} 5); Appendix~\ref{app:confusions}
+gives the full ranking. These are not random errors; they are a prior over a
+few common arboreal mammals applied to animals the model cannot resolve.
+
+The second effect is that mild degradation suppresses the high-frequency
+leaf-litter texture competing for the model's attention, which occasionally
+lets a silhouette dominate. We regard this as a weak contributing factor
+rather than a finding --- the subsets are 21 clips each, and one of those 21
+parents is the misannotated infrared clip of Figure~\ref{fig:curation}, which
+is already dark before any synthetic darkening is applied. The honest reading
+is that accuracy on all four of these subsets sits between $5\%$ and $19\%$,
+that the differences between them are within sampling noise at this size, and
+that the real signal is the absolute level: full-frame classification of small
+animals in cluttered scenes does not work.
+
+\subsection{Detector misses concentrate where resolution is lost}
+\label{sec:fail-detector}
+
+The detector fails on a different set of clips than the classifier, and its
+failures are sharply structured (Figure~\ref{fig:detmiss}). At $\tau{=}0.25$,
+MegaDetectorV6 misses nothing at all on \code{standard\_day}, \code{night} and
+\code{aerial} test clips. It returns no detection on $10.7\%$ of synthetic
+stress clips --- concentrated in \code{blur} and \code{low\_light}, for example
+\code{sa\_fari\_000340\_low\_light.mp4} and
+\code{sa\_fari\_000424\_blur.mp4} --- on $9.5\%$ of \code{small\_camouflaged}
+clips, and on $4.8\%$ of \code{occlusion\_multi} clips.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.56\textwidth]{fig_detector_miss.pdf}
+\caption{Detector miss rate by test category: the share of animal clips where
+MegaDetectorV6 produced no box above $\tau{=}0.25$ in any of 15 sampled
+frames. Misses are absent on well-resolved categories and concentrated where
+motion blur, darkening or small scale removes the evidence. The same detector
+simultaneously fires on 26 of 35 confirmed empty clips.}
+\label{fig:detmiss}
+\end{figure}
+
+That the detector is perfect on \code{night} but not on \code{low\_light} is
+instructive: genuine infrared footage is well exposed and high contrast,
+whereas synthetic gamma darkening plus noise destroys gradient information the
+detector relies on. The miss profile points directly at a resolution and
+contrast problem, which is what motivated tiled detection and local contrast
+enhancement in Section~\ref{sec:proposed}.
+
+\subsection{The same threshold fires on empty scenes}
+\label{sec:fail-fp}
+
+The opposite error appears on the empty subset. At the same $\tau{=}0.25$,
+MegaDetector produces at least one false detection on 26 of 35 confirmed empty
+test clips, giving a counting MAE of $1.343$ on footage whose true count is
+zero. Inspection of those clips shows persistent structures --- rocks, trunks,
+patches of bare ground --- and wind-moved vegetation, not transient artifacts.
+
+This is the measurement that bounds the detector-gating strategy. Raising the
+threshold to $0.40$, the top of the original development search grid, still
+leaves empty-rejection F1 at $36.4\%$. A static confidence threshold cannot
+separate these cases, because a rock that the detector scores at $0.45$ in
+frame 1 scores $0.45$ in all fifteen frames. What distinguishes it from an
+animal is not confidence but \emph{motion}, and a per-frame threshold has no
+access to that.
+
+\subsection{Aerial counting collapses on dense herds}
+\label{sec:fail-aerial}
+
+On the 15 aerial test clips, ByteTrack over full-frame detections yields a
+counting MAE of $4.533$, with 9 of 15 clips undercounted. Two causes are
+visible: individuals in a compact herd merge into single boxes or fall below
+the detector's effective resolution at $1080$p after frame resizing, and tracks
+fragment as animals pass behind vegetation, so confirmed track identities
+undercount a herd that \code{det\_max\_per\_frame} partially recovers. Species
+recognition on this subset behaves in the opposite direction --- the baseline
+scores $60.0\%$, its best category --- because zebras and giraffes are visually
+distinctive and well represented in any large pretraining corpus. Aerial
+footage breaks the counting path, not the recognition path.
+
+\subsection{What the five mechanisms imply}
+
+Summarising across the five: the VLM's empty behaviour is fixed by the prompt
+format and cannot be tuned out, its recognition fails on small animals in
+cluttered full frames rather than on degraded images as such, the detector
+misses and over-fires on disjoint clip sets so no single threshold fixes both,
+and counting breaks only on dense aerial herds. Four of the five have a
+structural remedy that does not involve a better model: give the classifier a
+crop instead of a scene, let the detector decide emptiness instead of the
+prompt, use temporal evidence to separate static clutter from animals, and
+increase effective resolution where detections are weak. The fifth --- the
+taxonomic prior --- requires a classifier with better species coverage.
+Section~\ref{sec:proposed} builds exactly that set of interventions, one per
+mechanism.

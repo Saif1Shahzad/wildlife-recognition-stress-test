@@ -1,0 +1,4747 @@
+{
+  "signature": "a3cd4a85cdc87791523732caa04e2e768b614ef7c9249470b5687e7b617d0266",
+  "parameters": {
+    "empty_threshold": 0.4,
+    "padding": 0.0,
+    "crops_per_track": 5,
+    "template": "common",
+    "count_method": "max",
+    "confidence_threshold": 0.8
+  },
+  "predictions": {
+    "sa_fari_000640.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.00021199187312044218,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 6.697407874999044,
+      "stages": {
+        "detection": 4.680819708999479,
+        "tracking_and_classification": 2.016588165999565
+      }
+    },
+    "sa_fari_000150.mp4": {
+      "species": "jaguarundi",
+      "is_empty": false,
+      "species_probability": 0.4784422367811203,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 4.086211916997854,
+      "stages": {
+        "detection": 2.427284666999185,
+        "tracking_and_classification": 1.6589272499986691
+      }
+    },
+    "sa_fari_000536.mp4": {
+      "species": "bird",
+      "is_empty": false,
+      "species_probability": 0.043611109406629114,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 3.7923711669936893,
+      "stages": {
+        "detection": 1.7158836669987068,
+        "tracking_and_classification": 2.0764874999949825
+      }
+    },
+    "sa_fari_000467.mp4": {
+      "species": "ocelot",
+      "is_empty": false,
+      "species_probability": 0.8028135299682617,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 6.807350041999598,
+      "stages": {
+        "detection": 4.731667416999699,
+        "tracking_and_classification": 2.0756826249998994
+      }
+    },
+    "sa_fari_000261.mp4": {
+      "species": "baird's tapir",
+      "is_empty": false,
+      "species_probability": 0.0022853967777336946,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.934416542004328,
+      "stages": {
+        "detection": 2.1271495830005733,
+        "tracking_and_classification": 1.807266959003755
+      }
+    },
+    "sa_fari_000005.mp4": {
+      "species": "ocelot",
+      "is_empty": false,
+      "species_probability": 0.37617427110671997,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 2,
+      "latency_seconds": 3.4772695409992593,
+      "stages": {
+        "detection": 1.4393435829988448,
+        "tracking_and_classification": 2.0379259580004145
+      }
+    },
+    "sa_fari_000487.mp4": {
+      "species": "paca",
+      "is_empty": false,
+      "species_probability": 8.358186338834155e-05,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 4.425265915997443,
+      "stages": {
+        "detection": 2.2129284999973606,
+        "tracking_and_classification": 2.212337416000082
+      }
+    },
+    "sa_fari_000171.mp4": {
+      "species": "african elephant",
+      "is_empty": false,
+      "species_probability": 0.866448450088501,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 3,
+      "det_max_per_frame": 3,
+      "track_count": 4,
+      "latency_seconds": 3.813480916000117,
+      "stages": {
+        "detection": 1.580069708001247,
+        "tracking_and_classification": 2.23341120799887
+      }
+    },
+    "sa_fari_000402.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "species_probability": 0.3593361651524901,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 2.907414750003227,
+      "stages": {
+        "detection": 1.6564466250019905,
+        "tracking_and_classification": 1.2509681250012363
+      }
+    },
+    "sa_fari_000296.mp4": {
+      "species": "spix's guan",
+      "is_empty": false,
+      "species_probability": 0.30137083530426023,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 4,
+      "latency_seconds": 5.083727666999039,
+      "stages": {
+        "detection": 2.0185938340000575,
+        "tracking_and_classification": 3.0651338329989812
+      }
+    },
+    "sa_fari_000752.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.036871702027853726,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.726465082996583,
+      "stages": {
+        "detection": 2.1093058330006897,
+        "tracking_and_classification": 1.6171592499958933
+      }
+    },
+    "sa_fari_000615.mp4": {
+      "species": "ocelot",
+      "is_empty": false,
+      "species_probability": 0.9474194645881653,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.893662709004275,
+      "stages": {
+        "detection": 2.1590606670033594,
+        "tracking_and_classification": 1.7346020420009154
+      }
+    },
+    "sa_fari_000369.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "species_probability": 0.4858296612898509,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 8.070499251000001,
+      "stages": {
+        "detection": 3.950945333999698,
+        "tracking_and_classification": 4.119553917000303
+      }
+    },
+    "sa_fari_000367.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.022656677290797234,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.740248333004274,
+      "stages": {
+        "detection": 2.1837715830006346,
+        "tracking_and_classification": 1.5564767500036396
+      }
+    },
+    "sa_fari_000233.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.0009718297160761447,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.513259790997836,
+      "stages": {
+        "detection": 1.8885931659970083,
+        "tracking_and_classification": 1.6246666250008275
+      }
+    },
+    "sa_fari_000611.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.004452818856879093,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 3.5393755419936497,
+      "stages": {
+        "detection": 1.9461899169982644,
+        "tracking_and_classification": 1.5931856249953853
+      }
+    },
+    "sa_fari_000046.mp4": {
+      "species": "blue duiker",
+      "is_empty": false,
+      "species_probability": 0.5549628502378862,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 3,
+      "det_max_per_frame": 3,
+      "track_count": 5,
+      "latency_seconds": 2.9660982509994938,
+      "stages": {
+        "detection": 1.132683084000746,
+        "tracking_and_classification": 1.8334151669987477
+      }
+    },
+    "sa_fari_000079.mp4": {
+      "species": "trumpeter",
+      "is_empty": false,
+      "species_probability": 0.8603030048380953,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 4,
+      "det_max_per_frame": 4,
+      "track_count": 4,
+      "latency_seconds": 4.214115207996656,
+      "stages": {
+        "detection": 1.8378574999987904,
+        "tracking_and_classification": 2.3762577079978655
+      }
+    },
+    "sa_fari_000258.mp4": {
+      "species": "trumpeter",
+      "is_empty": false,
+      "species_probability": 0.6820246608253517,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 5,
+      "latency_seconds": 4.670974542001204,
+      "stages": {
+        "detection": 1.9889941250003176,
+        "tracking_and_classification": 2.6819804170008865
+      }
+    },
+    "sa_fari_000603.mp4": {
+      "species": "trumpeter",
+      "is_empty": false,
+      "species_probability": 0.001656610751748,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 4.744149292004295,
+      "stages": {
+        "detection": 2.574110000001383,
+        "tracking_and_classification": 2.1700392920029117
+      }
+    },
+    "sa_fari_000790.mp4": {
+      "species": "bird",
+      "is_empty": false,
+      "species_probability": 0.06123724969802424,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 7.548701916002756,
+      "stages": {
+        "detection": 3.8501432500015653,
+        "tracking_and_classification": 3.6985586660011904
+      }
+    },
+    "sa_fari_000618.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.20937921910617785,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 2.2067050829973596,
+      "stages": {
+        "detection": 1.189997833000234,
+        "tracking_and_classification": 1.0167072499971255
+      }
+    },
+    "sa_fari_000448.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.10614178075279312,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 2.2973477090017695,
+      "stages": {
+        "detection": 1.3548902090005868,
+        "tracking_and_classification": 0.9424575000011828
+      }
+    },
+    "sa_fari_000035.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "species_probability": 0.2815848002003299,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 5,
+      "det_max_per_frame": 5,
+      "track_count": 4,
+      "latency_seconds": 4.894988292002381,
+      "stages": {
+        "detection": 2.2673831669999345,
+        "tracking_and_classification": 2.6276051250024466
+      }
+    },
+    "sa_fari_000468.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "species_probability": 0.02223164880027374,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 3,
+      "det_max_per_frame": 3,
+      "track_count": 4,
+      "latency_seconds": 8.364584750004724,
+      "stages": {
+        "detection": 3.8751824169994507,
+        "tracking_and_classification": 4.489402333005273
+      }
+    },
+    "sa_fari_000041.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.14891230665705146,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 2.469291458004591,
+      "stages": {
+        "detection": 1.2767619580008613,
+        "tracking_and_classification": 1.1925295000037295
+      }
+    },
+    "sa_fari_000024.mp4": {
+      "species": "blue duiker",
+      "is_empty": false,
+      "species_probability": 0.03029621229507029,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 2.1680069580070267,
+      "stages": {
+        "detection": 1.0945424170022306,
+        "tracking_and_classification": 1.073464541004796
+      }
+    },
+    "sa_fari_000805.mp4": {
+      "species": "ocelot",
+      "is_empty": false,
+      "species_probability": 0.5700898170471191,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 2,
+      "latency_seconds": 1.6480017079993559,
+      "stages": {
+        "detection": 0.8813203749996319,
+        "tracking_and_classification": 0.766681332999724
+      }
+    },
+    "sa_fari_000160.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "species_probability": 0.010396449960535393,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 7.3740720830028295,
+      "stages": {
+        "detection": 3.7438890830017044,
+        "tracking_and_classification": 3.630183000001125
+      }
+    },
+    "sa_fari_000542.mp4": {
+      "species": "ninebanded armadillo",
+      "is_empty": false,
+      "species_probability": 0.8339470028877258,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.6536720829972182,
+      "stages": {
+        "detection": 2.0281547920021694,
+        "tracking_and_classification": 1.6255172909950488
+      }
+    },
+    "sa_fari_000285.mp4": {
+      "species": "puma",
+      "is_empty": false,
+      "species_probability": 0.5946249738335609,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.7130055830020865,
+      "stages": {
+        "detection": 1.9798324170005799,
+        "tracking_and_classification": 1.7331731660015066
+      }
+    },
+    "sa_fari_000480.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.7666719261428405,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 3,
+      "det_max_per_frame": 3,
+      "track_count": 2,
+      "latency_seconds": 4.857592666998244,
+      "stages": {
+        "detection": 2.3997801249970507,
+        "tracking_and_classification": 2.457812542001193
+      }
+    },
+    "sa_fari_000252.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.06772400571198922,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 3.9706495419995917,
+      "stages": {
+        "detection": 2.1416502079991915,
+        "tracking_and_classification": 1.8289993340004003
+      }
+    },
+    "sa_fari_000235.mp4": {
+      "species": "wild boar",
+      "is_empty": false,
+      "species_probability": 0.035348571836948395,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.3288921659986954,
+      "stages": {
+        "detection": 1.9047917499992764,
+        "tracking_and_classification": 1.424100415999419
+      }
+    },
+    "sa_fari_000447.mp4": {
+      "species": "baird's tapir",
+      "is_empty": false,
+      "species_probability": 0.0018234539544209837,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.788655500000459,
+      "stages": {
+        "detection": 1.9960276249985327,
+        "tracking_and_classification": 1.7926278750019264
+      }
+    },
+    "sa_fari_000620.mp4": {
+      "species": "trumpeter",
+      "is_empty": false,
+      "species_probability": 0.9000597964457782,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 2.66887641699941,
+      "stages": {
+        "detection": 1.467156957998668,
+        "tracking_and_classification": 1.201719459000742
+      }
+    },
+    "caltech_6f18b44a-5567-11e8-b0ee-dca9047ef277.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 1.5719757080005365,
+      "stages": {
+        "detection": 1.571531875000801,
+        "tracking_and_classification": 0.00044383299973560497
+      }
+    },
+    "caltech_701ae4cf-5567-11e8-ba31-dca9047ef277.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.5890829160016438,
+      "stages": {
+        "detection": 0.5887124580003729,
+        "tracking_and_classification": 0.00037045800127089024
+      }
+    },
+    "caltech_6f00a275-5567-11e8-8960-dca9047ef277.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.0005508736787685211,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 1.1957128330068372,
+      "stages": {
+        "detection": 0.7376260830023966,
+        "tracking_and_classification": 0.45808675000444055
+      }
+    },
+    "caltech_7011cde3-5567-11e8-b734-dca9047ef277.mp4": {
+      "species": "cow",
+      "is_empty": false,
+      "species_probability": 0.012316841864958405,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.0485270419994777,
+      "stages": {
+        "detection": 0.6531131670017203,
+        "tracking_and_classification": 0.3954138749977574
+      }
+    },
+    "caltech_6efed34a-5567-11e8-8d30-dca9047ef277.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 7.193725699434521e-06,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.3100642080025864,
+      "stages": {
+        "detection": 0.8409587499991176,
+        "tracking_and_classification": 0.4691054580034688
+      }
+    },
+    "caltech_6f198468-5567-11e8-9bec-dca9047ef277.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.6159061660000589,
+      "stages": {
+        "detection": 0.6154175830015447,
+        "tracking_and_classification": 0.0004885829985141754
+      }
+    },
+    "caltech_6f1b9085-5567-11e8-bad6-dca9047ef277.mp4": {
+      "species": "cow",
+      "is_empty": false,
+      "species_probability": 0.0014275540597736835,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.9703649579932971,
+      "stages": {
+        "detection": 0.6763842079999449,
+        "tracking_and_classification": 0.2939807499933522
+      }
+    },
+    "caltech_701989fa-5567-11e8-8c63-dca9047ef277.mp4": {
+      "species": "cow",
+      "is_empty": false,
+      "species_probability": 0.30564217269420624,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.0380468750008731,
+      "stages": {
+        "detection": 0.6028690000021015,
+        "tracking_and_classification": 0.4351778749987716
+      }
+    },
+    "caltech_70191f42-5567-11e8-b43f-dca9047ef277.mp4": {
+      "species": "cow",
+      "is_empty": false,
+      "species_probability": 0.0002478216774761677,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.9711502079990169,
+      "stages": {
+        "detection": 0.6831508750001376,
+        "tracking_and_classification": 0.28799933299887925
+      }
+    },
+    "caltech_6f17279c-5567-11e8-ab40-dca9047ef277.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.002027566970587458,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.0889637080035754,
+      "stages": {
+        "detection": 0.6492055830021854,
+        "tracking_and_classification": 0.43975812500139
+      }
+    },
+    "caltech_701b2d59-5567-11e8-8958-dca9047ef277.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.6362674580013845,
+      "stages": {
+        "detection": 0.6358443749995786,
+        "tracking_and_classification": 0.00042308300180593506
+      }
+    },
+    "caltech_701b349e-5567-11e8-a7bf-dca9047ef277.mp4": {
+      "species": "cow",
+      "is_empty": false,
+      "species_probability": 0.0005444573020213283,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 3,
+      "latency_seconds": 1.883365749996301,
+      "stages": {
+        "detection": 0.6411784999982046,
+        "tracking_and_classification": 1.2421872499980964
+      }
+    },
+    "caltech_701993dc-5567-11e8-9df5-dca9047ef277.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.6957497080002213,
+      "stages": {
+        "detection": 0.6953062079992378,
+        "tracking_and_classification": 0.00044350000098347664
+      }
+    },
+    "caltech_6f10faf0-5567-11e8-9c96-dca9047ef277.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.6662837500043679,
+      "stages": {
+        "detection": 0.6659257499995874,
+        "tracking_and_classification": 0.0003580000047804788
+      }
+    },
+    "caltech_6f186859-5567-11e8-b2a7-dca9047ef277.mp4": {
+      "species": "bird",
+      "is_empty": false,
+      "species_probability": 0.001978340558707714,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 1.4710729159996845,
+      "stages": {
+        "detection": 0.6734278750009253,
+        "tracking_and_classification": 0.7976450409987592
+      }
+    },
+    "sa_fari_000620_low_light.mp4": {
+      "species": "trumpeter",
+      "is_empty": false,
+      "species_probability": 0.6893599513005242,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 1.5663645429995086,
+      "stages": {
+        "detection": 0.7542623340013961,
+        "tracking_and_classification": 0.8121022089981125
+      }
+    },
+    "sa_fari_000620_blur.mp4": {
+      "species": "trumpeter",
+      "is_empty": false,
+      "species_probability": 0.49422426313316975,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 3,
+      "det_max_per_frame": 3,
+      "track_count": 3,
+      "latency_seconds": 1.9599933339995914,
+      "stages": {
+        "detection": 0.6752865000016754,
+        "tracking_and_classification": 1.284706833997916
+      }
+    },
+    "sa_fari_000620_downscale.mp4": {
+      "species": "trumpeter",
+      "is_empty": false,
+      "species_probability": 0.921400727855692,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 2,
+      "latency_seconds": 1.4534859170053096,
+      "stages": {
+        "detection": 0.6752323750006326,
+        "tracking_and_classification": 0.778253542004677
+      }
+    },
+    "sa_fari_000620_occlusion.mp4": {
+      "species": "trumpeter",
+      "is_empty": false,
+      "species_probability": 0.8230167862700412,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 4,
+      "latency_seconds": 2.014118958002655,
+      "stages": {
+        "detection": 0.7013088750027237,
+        "tracking_and_classification": 1.3128100829999312
+      }
+    },
+    "sa_fari_000235_low_light.mp4": {
+      "species": "bird",
+      "is_empty": false,
+      "species_probability": 0.0606929287314415,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.5254825410011108,
+      "stages": {
+        "detection": 0.942412249998597,
+        "tracking_and_classification": 0.5830702910025138
+      }
+    },
+    "sa_fari_000235_blur.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.020843271643570915,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.2765876250014117,
+      "stages": {
+        "detection": 0.7987703750004584,
+        "tracking_and_classification": 0.4778172500009532
+      }
+    },
+    "sa_fari_000235_downscale.mp4": {
+      "species": "wild boar",
+      "is_empty": false,
+      "species_probability": 0.08381086587905884,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.2856678339958307,
+      "stages": {
+        "detection": 0.8013000840001041,
+        "tracking_and_classification": 0.4843677499957266
+      }
+    },
+    "sa_fari_000235_occlusion.mp4": {
+      "species": "wild boar",
+      "is_empty": false,
+      "species_probability": 0.09105744957923889,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.4023819180001738,
+      "stages": {
+        "detection": 0.852006834000349,
+        "tracking_and_classification": 0.5503750839998247
+      }
+    },
+    "sa_fari_000805_low_light.mp4": {
+      "species": "cow",
+      "is_empty": false,
+      "species_probability": 0.005223475443199277,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 1.1610241669986863,
+      "stages": {
+        "detection": 0.7203809589991579,
+        "tracking_and_classification": 0.4406432079995284
+      }
+    },
+    "sa_fari_000805_blur.mp4": {
+      "species": "cow",
+      "is_empty": false,
+      "species_probability": 0.005826089694164694,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 1.4283158340040245,
+      "stages": {
+        "detection": 0.6186983750012587,
+        "tracking_and_classification": 0.8096174590027658
+      }
+    },
+    "sa_fari_000805_downscale.mp4": {
+      "species": "cow",
+      "is_empty": false,
+      "species_probability": 0.010785141913220286,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 1.4017037089943187,
+      "stages": {
+        "detection": 0.6102202920010313,
+        "tracking_and_classification": 0.7914834169932874
+      }
+    },
+    "sa_fari_000805_occlusion.mp4": {
+      "species": "cow",
+      "is_empty": false,
+      "species_probability": 0.03061784485616954,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 1.3326860000015586,
+      "stages": {
+        "detection": 0.6763183750008466,
+        "tracking_and_classification": 0.656367625000712
+      }
+    },
+    "sa_fari_000447_low_light.mp4": {
+      "species": "baird's tapir",
+      "is_empty": false,
+      "species_probability": 0.0003995896258857101,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 1.537466999998287,
+      "stages": {
+        "detection": 0.7348521249987243,
+        "tracking_and_classification": 0.8026148749995627
+      }
+    },
+    "sa_fari_000447_blur.mp4": {
+      "species": "baird's tapir",
+      "is_empty": false,
+      "species_probability": 0.0023131887428462505,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.0680884170033096,
+      "stages": {
+        "detection": 0.7140071249996254,
+        "tracking_and_classification": 0.3540812920036842
+      }
+    },
+    "sa_fari_000447_downscale.mp4": {
+      "species": "baird's tapir",
+      "is_empty": false,
+      "species_probability": 0.00012151776609243825,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.2306291250060895,
+      "stages": {
+        "detection": 0.7032220420005615,
+        "tracking_and_classification": 0.527407083005528
+      }
+    },
+    "sa_fari_000447_occlusion.mp4": {
+      "species": "baird's tapir",
+      "is_empty": false,
+      "species_probability": 0.00031860172312008216,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.2494142509967787,
+      "stages": {
+        "detection": 0.707187416999659,
+        "tracking_and_classification": 0.5422268339971197
+      }
+    },
+    "sa_fari_000542_low_light.mp4": {
+      "species": "ninebanded armadillo",
+      "is_empty": false,
+      "species_probability": 0.44798535108566284,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.1400520419992972,
+      "stages": {
+        "detection": 0.7505126670002937,
+        "tracking_and_classification": 0.3895393749990035
+      }
+    },
+    "sa_fari_000542_blur.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.000688946514103006,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.166410457000893,
+      "stages": {
+        "detection": 0.6707409160007956,
+        "tracking_and_classification": 0.4956695410000975
+      }
+    },
+    "sa_fari_000542_downscale.mp4": {
+      "species": "ninebanded armadillo",
+      "is_empty": false,
+      "species_probability": 0.4875432550907135,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.9664512089984783,
+      "stages": {
+        "detection": 0.6398113340001146,
+        "tracking_and_classification": 0.32663987499836367
+      }
+    },
+    "sa_fari_000542_occlusion.mp4": {
+      "species": "cow",
+      "is_empty": false,
+      "species_probability": 0.002425527642481029,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.2507476249957108,
+      "stages": {
+        "detection": 0.7317819169984432,
+        "tracking_and_classification": 0.5189657079972676
+      }
+    },
+    "sa_fari_000252_low_light.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.2524563159169998,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 1.5412337920024584,
+      "stages": {
+        "detection": 0.7472291249978298,
+        "tracking_and_classification": 0.7940046670046286
+      }
+    },
+    "sa_fari_000252_blur.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.6915289999997185,
+      "stages": {
+        "detection": 0.6910943329967267,
+        "tracking_and_classification": 0.0004346670029917732
+      }
+    },
+    "sa_fari_000252_downscale.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.17890344115421136,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 2,
+      "latency_seconds": 1.4801469159974658,
+      "stages": {
+        "detection": 0.6975055409966444,
+        "tracking_and_classification": 0.7826413750008214
+      }
+    },
+    "sa_fari_000252_occlusion.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "species_probability": 0.3477016091346741,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 1.4223397919995477,
+      "stages": {
+        "detection": 0.7501491250004619,
+        "tracking_and_classification": 0.6721906669990858
+      }
+    },
+    "sa_fari_000285_low_light.mp4": {
+      "species": "puma",
+      "is_empty": false,
+      "species_probability": 0.5517463747411966,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 1.2774804169930576,
+      "stages": {
+        "detection": 0.7432798749978247,
+        "tracking_and_classification": 0.5342005419952329
+      }
+    },
+    "sa_fari_000285_blur.mp4": {
+      "species": "puma",
+      "is_empty": false,
+      "species_probability": 0.9312427043914795,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.0338374170023599,
+      "stages": {
+        "detection": 0.7047175830011838,
+        "tracking_and_classification": 0.32911983400117606
+      }
+    },
+    "sa_fari_000285_downscale.mp4": {
+      "species": "puma",
+      "is_empty": false,
+      "species_probability": 0.45475549548864364,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 1.567924207996839,
+      "stages": {
+        "detection": 0.6904380829982983,
+        "tracking_and_classification": 0.8774861249985406
+      }
+    },
+    "sa_fari_000285_occlusion.mp4": {
+      "species": "puma",
+      "is_empty": false,
+      "species_probability": 0.6773798078298569,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 1.2412837090014364,
+      "stages": {
+        "detection": 0.7292188749997877,
+        "tracking_and_classification": 0.5120648340016487
+      }
+    },
+    "sa_fari_000160_low_light.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.007924174873110479,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 1.323122207999404,
+      "stages": {
+        "detection": 0.8323332910003955,
+        "tracking_and_classification": 0.4907889169990085
+      }
+    },
+    "sa_fari_000160_blur.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.7508008750082809,
+      "stages": {
+        "detection": 0.7503761670013773,
+        "tracking_and_classification": 0.00042470800690352917
+      }
+    },
+    "sa_fari_000160_downscale.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "species_probability": 0.007370261276082602,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 1.440974291999737,
+      "stages": {
+        "detection": 0.8020921669995005,
+        "tracking_and_classification": 0.6388821250002366
+      }
+    },
+    "sa_fari_000160_occlusion.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "species_probability": 0.011905213817954063,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 3,
+      "det_max_per_frame": 3,
+      "track_count": 1,
+      "latency_seconds": 1.3884493749974354,
+      "stages": {
+        "detection": 0.8497747920009715,
+        "tracking_and_classification": 0.5386745829964639
+      }
+    },
+    "sa_fari_000480_low_light.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.7615348098317989,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 1.7532872920019145,
+      "stages": {
+        "detection": 0.8072034169999824,
+        "tracking_and_classification": 0.946083875001932
+      }
+    },
+    "sa_fari_000480_blur.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.7882449926742083,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.0675762080027198,
+      "stages": {
+        "detection": 0.6939200000015262,
+        "tracking_and_classification": 0.3736562080011936
+      }
+    },
+    "sa_fari_000480_downscale.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.7203465426577729,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 1.4516597080000793,
+      "stages": {
+        "detection": 0.7017848329996923,
+        "tracking_and_classification": 0.749874875000387
+      }
+    },
+    "sa_fari_000480_occlusion.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.8291176315702342,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 1.6930282499997702,
+      "stages": {
+        "detection": 0.8142022499996528,
+        "tracking_and_classification": 0.8788260000001173
+      }
+    },
+    "kabr_18_01_2023_session_7-DJI_0070_000360.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.8023421670004609,
+      "stages": {
+        "detection": 0.8019179170005373,
+        "tracking_and_classification": 0.00042424999992363155
+      }
+    },
+    "kabr_18_01_2023_session_7-DJI_0070_003060.mp4": {
+      "species": "bird",
+      "is_empty": false,
+      "species_probability": 1.9283328583696857e-05,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.0802655009974842,
+      "stages": {
+        "detection": 0.719912166998256,
+        "tracking_and_classification": 0.3603533339992282
+      }
+    },
+    "kabr_12_01_23-DJI_0002_002545.mp4": {
+      "species": "bird",
+      "is_empty": false,
+      "species_probability": 0.004466005296368773,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 3,
+      "det_max_per_frame": 3,
+      "track_count": 4,
+      "latency_seconds": 2.4648427500032994,
+      "stages": {
+        "detection": 0.7918251249975583,
+        "tracking_and_classification": 1.6730176250057411
+      }
+    },
+    "kabr_18_01_2023_session_7-DJI_0070_003960.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.7240723330032779,
+      "stages": {
+        "detection": 0.7236422499991022,
+        "tracking_and_classification": 0.00043008300417568535
+      }
+    },
+    "kabr_18_01_2023_session_7-DJI_0070_001260.mp4": {
+      "species": "bird",
+      "is_empty": false,
+      "species_probability": 1.1426460105212755e-05,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 1.1023276659980183,
+      "stages": {
+        "detection": 0.7349122079976951,
+        "tracking_and_classification": 0.36741545800032327
+      }
+    },
+    "kabr_18_01_2023_session_7-DJI_0070_002160.mp4": {
+      "species": "bird",
+      "is_empty": false,
+      "species_probability": 6.4458208726136945e-06,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.0321479169979284,
+      "stages": {
+        "detection": 0.6899757920000411,
+        "tracking_and_classification": 0.3421721249978873
+      }
+    },
+    "kabr_12_01_23-DJI_0001_005040.mp4": {
+      "species": "bird",
+      "is_empty": false,
+      "species_probability": 0.0023511257953941823,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 8,
+      "det_max_per_frame": 8,
+      "track_count": 8,
+      "latency_seconds": 4.201110333004181,
+      "stages": {
+        "detection": 1.3390851670010306,
+        "tracking_and_classification": 2.86202516600315
+      }
+    },
+    "sa_fari_000269.mp4": {
+      "species": "great curassow",
+      "is_empty": false,
+      "species_probability": 0.022780173625505995,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 3,
+      "latency_seconds": 5.485257083000761,
+      "stages": {
+        "detection": 2.9687383329983277,
+        "tracking_and_classification": 2.516518750002433
+      }
+    },
+    "sa_fari_000332.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.0045907565071158455,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 4.381102584004111,
+      "stages": {
+        "detection": 2.529416917001072,
+        "tracking_and_classification": 1.8516856670030393
+      }
+    },
+    "sa_fari_000636.mp4": {
+      "species": "ninebanded armadillo",
+      "is_empty": false,
+      "species_probability": 0.8181233167648315,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 2,
+      "latency_seconds": 4.857600040999387,
+      "stages": {
+        "detection": 2.421510957999999,
+        "tracking_and_classification": 2.4360890829993878
+      }
+    },
+    "sa_fari_000262.mp4": {
+      "species": "bird",
+      "is_empty": false,
+      "species_probability": 0.0024351832747925074,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 4.2268454159966495,
+      "stages": {
+        "detection": 2.4616248330021335,
+        "tracking_and_classification": 1.765220582994516
+      }
+    },
+    "sa_fari_000415.mp4": {
+      "species": "great curassow",
+      "is_empty": false,
+      "species_probability": 0.9235382437705993,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.3970196249974833,
+      "stages": {
+        "detection": 2.1249107500007085,
+        "tracking_and_classification": 1.2721088749967748
+      }
+    },
+    "sa_fari_000395.mp4": {
+      "species": "white-lipped peccary",
+      "is_empty": false,
+      "species_probability": 0.9570359269777934,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 5,
+      "det_max_per_frame": 5,
+      "track_count": 4,
+      "latency_seconds": 10.836069166995003,
+      "stages": {
+        "detection": 7.505467791997944,
+        "tracking_and_classification": 3.330601374997059
+      }
+    },
+    "sa_fari_000783.mp4": {
+      "species": "bird",
+      "is_empty": false,
+      "species_probability": 0.038034606235305544,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 3,
+      "det_max_per_frame": 3,
+      "track_count": 1,
+      "latency_seconds": 4.119663666002452,
+      "stages": {
+        "detection": 2.5871315830008825,
+        "tracking_and_classification": 1.5325320830015698
+      }
+    },
+    "sa_fari_000113.mp4": {
+      "species": "bird",
+      "is_empty": false,
+      "species_probability": 0.07712642025823395,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 3,
+      "det_max_per_frame": 3,
+      "track_count": 4,
+      "latency_seconds": 5.909782707996783,
+      "stages": {
+        "detection": 2.5989740829973016,
+        "tracking_and_classification": 3.3108086249994813
+      }
+    },
+    "sa_fari_000760.mp4": {
+      "species": "cow",
+      "is_empty": false,
+      "species_probability": 0.9363190531730652,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.3315627910014882,
+      "stages": {
+        "detection": 0.8842865410006198,
+        "tracking_and_classification": 0.44727625000086846
+      }
+    },
+    "sa_fari_000055.mp4": {
+      "species": "tayra",
+      "is_empty": false,
+      "species_probability": 0.9528068900108337,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 2.7704068749953876,
+      "stages": {
+        "detection": 1.660807542000839,
+        "tracking_and_classification": 1.1095993329945486
+      }
+    },
+    "sa_fari_000389.mp4": {
+      "species": "ocelot",
+      "is_empty": false,
+      "species_probability": 0.22918329760432243,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 6.396843208003702,
+      "stages": {
+        "detection": 4.9160603750024165,
+        "tracking_and_classification": 1.4807828330012853
+      }
+    },
+    "sa_fari_000393.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.00016761743026641462,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 4.9649472089949995,
+      "stages": {
+        "detection": 3.34849291700084,
+        "tracking_and_classification": 1.6164542919941596
+      }
+    },
+    "sa_fari_000598.mp4": {
+      "species": "dove",
+      "is_empty": false,
+      "species_probability": 0.38822222879975404,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 3,
+      "latency_seconds": 3.128187791997334,
+      "stages": {
+        "detection": 1.4809743750010966,
+        "tracking_and_classification": 1.6472134169962374
+      }
+    },
+    "sa_fari_000398.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.052730075288749845,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 2.9079554170020856,
+      "stages": {
+        "detection": 1.673729624999396,
+        "tracking_and_classification": 1.2342257920026896
+      }
+    },
+    "sa_fari_000106.mp4": {
+      "species": "ocelot",
+      "is_empty": false,
+      "species_probability": 0.9887480974197388,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 3.979858459006209,
+      "stages": {
+        "detection": 2.113619917003234,
+        "tracking_and_classification": 1.866238542002975
+      }
+    },
+    "sa_fari_000120.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.0002434042452038876,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.416590916000132,
+      "stages": {
+        "detection": 1.8659180829999968,
+        "tracking_and_classification": 1.5506728330001351
+      }
+    },
+    "sa_fari_000153.mp4": {
+      "species": "wild boar",
+      "is_empty": false,
+      "species_probability": 0.9740744233131409,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.1666940420036553,
+      "stages": {
+        "detection": 0.7390822090019356,
+        "tracking_and_classification": 0.4276118330017198
+      }
+    },
+    "sa_fari_000793.mp4": {
+      "species": "trumpeter",
+      "is_empty": false,
+      "species_probability": 0.772988570613094,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 3.654863250001654,
+      "stages": {
+        "detection": 1.9045490000025893,
+        "tracking_and_classification": 1.7503142499990645
+      }
+    },
+    "sa_fari_000191.mp4": {
+      "species": "wild boar",
+      "is_empty": false,
+      "species_probability": 0.009884566999971867,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.622216167004808,
+      "stages": {
+        "detection": 1.9776083750002726,
+        "tracking_and_classification": 1.6446077920045354
+      }
+    },
+    "sa_fari_000343.mp4": {
+      "species": "wild boar",
+      "is_empty": false,
+      "species_probability": 0.0006259117275476455,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.7433669160018326,
+      "stages": {
+        "detection": 1.921839208000165,
+        "tracking_and_classification": 1.8215277080016676
+      }
+    },
+    "sa_fari_000675.mp4": {
+      "species": "wild boar",
+      "is_empty": false,
+      "species_probability": 0.01599745824933052,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 3.618484917002206,
+      "stages": {
+        "detection": 1.8322208329991554,
+        "tracking_and_classification": 1.7862640840030508
+      }
+    },
+    "sa_fari_000355.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.0033606714645987115,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 3,
+      "latency_seconds": 4.977120499999728,
+      "stages": {
+        "detection": 2.0881120420017396,
+        "tracking_and_classification": 2.8890084579979884
+      }
+    },
+    "sa_fari_000074.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 1.935470541997347,
+      "stages": {
+        "detection": 1.935032957997464,
+        "tracking_and_classification": 0.00043758399988291785
+      }
+    },
+    "sa_fari_000465.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 2.4183884999984,
+      "stages": {
+        "detection": 2.417901917000563,
+        "tracking_and_classification": 0.0004865829978371039
+      }
+    },
+    "sa_fari_000753.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 1.9612117920041783,
+      "stages": {
+        "detection": 1.9608224580006208,
+        "tracking_and_classification": 0.00038933400355745107
+      }
+    },
+    "sa_fari_000328.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.014620317041454101,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 2,
+      "latency_seconds": 2.6622491249981977,
+      "stages": {
+        "detection": 1.3277406669985794,
+        "tracking_and_classification": 1.3345084579996183
+      }
+    },
+    "sa_fari_000683.mp4": {
+      "species": "wild boar",
+      "is_empty": false,
+      "species_probability": 0.006815052688277016,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 3,
+      "latency_seconds": 5.554955416992016,
+      "stages": {
+        "detection": 2.7551850419986295,
+        "tracking_and_classification": 2.799770374993386
+      }
+    },
+    "sa_fari_000302.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.02188154139443177,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 2,
+      "latency_seconds": 5.040099666999595,
+      "stages": {
+        "detection": 2.504943125000864,
+        "tracking_and_classification": 2.535156541998731
+      }
+    },
+    "sa_fari_000514.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 4.045265407457343e-05,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 2.9527707079942047,
+      "stages": {
+        "detection": 1.6017474159998528,
+        "tracking_and_classification": 1.351023291994352
+      }
+    },
+    "sa_fari_000730.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.7306126889412505,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 4.568388707997656,
+      "stages": {
+        "detection": 2.4647542080019775,
+        "tracking_and_classification": 2.103634499995678
+      }
+    },
+    "sa_fari_000282.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.002350005827652657,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 3.553520583001955,
+      "stages": {
+        "detection": 1.9464677910000319,
+        "tracking_and_classification": 1.607052792001923
+      }
+    },
+    "sa_fari_000133.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 1.8952792080017389,
+      "stages": {
+        "detection": 1.8948565000027884,
+        "tracking_and_classification": 0.00042270799895050004
+      }
+    },
+    "sa_fari_000266.mp4": {
+      "species": "four-eyed opossum",
+      "is_empty": false,
+      "species_probability": 0.004278145854286208,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.661842290995992,
+      "stages": {
+        "detection": 2.003859625001496,
+        "tracking_and_classification": 1.6579826659944956
+      }
+    },
+    "sa_fari_000386.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.005326038972725655,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 1.2015057919961691,
+      "stages": {
+        "detection": 0.7754003749978438,
+        "tracking_and_classification": 0.4261054169983254
+      }
+    },
+    "sa_fari_000647.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.02657530866558986,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.2669449570021243,
+      "stages": {
+        "detection": 0.7122822910023388,
+        "tracking_and_classification": 0.5546626659997855
+      }
+    },
+    "sa_fari_000075.mp4": {
+      "species": "capuchin monkey",
+      "is_empty": false,
+      "species_probability": 0.06853017517232196,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 2.8891677089995937,
+      "stages": {
+        "detection": 1.603919417000725,
+        "tracking_and_classification": 1.2852482919988688
+      }
+    },
+    "sa_fari_000521.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.07977615708904295,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.6593387920038367,
+      "stages": {
+        "detection": 1.9577160829976492,
+        "tracking_and_classification": 1.7016227090061875
+      }
+    },
+    "sa_fari_000407.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.009433416927039496,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.9128157509985613,
+      "stages": {
+        "detection": 2.0699289170006523,
+        "tracking_and_classification": 1.842886833997909
+      }
+    },
+    "sa_fari_000728.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 1.9808891669999866,
+      "stages": {
+        "detection": 1.9804682499998307,
+        "tracking_and_classification": 0.00042091700015589595
+      }
+    },
+    "sa_fari_000291.mp4": {
+      "species": "bird",
+      "is_empty": false,
+      "species_probability": 0.19036419158364878,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 3,
+      "latency_seconds": 3.1331297920041834,
+      "stages": {
+        "detection": 1.435938750000787,
+        "tracking_and_classification": 1.6971910420033964
+      }
+    },
+    "sa_fari_000814.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.0029810937718468544,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 2,
+      "latency_seconds": 2.0891358330009098,
+      "stages": {
+        "detection": 0.7385750409994216,
+        "tracking_and_classification": 1.3505607920014882
+      }
+    },
+    "sa_fari_000533.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.0012945032280919921,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 4.194973165998817,
+      "stages": {
+        "detection": 2.6201598330007982,
+        "tracking_and_classification": 1.5748133329980192
+      }
+    },
+    "sa_fari_000689.mp4": {
+      "species": "wild boar",
+      "is_empty": false,
+      "species_probability": 0.011462974175810815,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 4.711447666002641,
+      "stages": {
+        "detection": 2.3606038329999137,
+        "tracking_and_classification": 2.3508438330027275
+      }
+    },
+    "sa_fari_000189.mp4": {
+      "species": "trumpeter",
+      "is_empty": false,
+      "species_probability": 0.3695992384140965,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 2.8704718749977474,
+      "stages": {
+        "detection": 1.6381119170000602,
+        "tracking_and_classification": 1.2323599579976872
+      }
+    },
+    "sa_fari_000717.mp4": {
+      "species": "squirrel monkey",
+      "is_empty": false,
+      "species_probability": 0.4734094571637115,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.5963002920034342,
+      "stages": {
+        "detection": 0.9024887920022593,
+        "tracking_and_classification": 0.6938115000011749
+      }
+    },
+    "sa_fari_000289.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "species_probability": 0.8126349568367004,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 4.900614583002607,
+      "stages": {
+        "detection": 2.5245017079978425,
+        "tracking_and_classification": 2.3761128750047646
+      }
+    },
+    "sa_fari_000477.mp4": {
+      "species": "cow",
+      "is_empty": false,
+      "species_probability": 0.04158143126405776,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 3.2931557910014817,
+      "stages": {
+        "detection": 1.8529820000003383,
+        "tracking_and_classification": 1.4401737910011434
+      }
+    },
+    "sa_fari_000065.mp4": {
+      "species": "trumpeter",
+      "is_empty": false,
+      "species_probability": 0.8090176943358984,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 4,
+      "det_max_per_frame": 4,
+      "track_count": 5,
+      "latency_seconds": 5.004672707997088,
+      "stages": {
+        "detection": 2.0358898749982473,
+        "tracking_and_classification": 2.9687828329988406
+      }
+    },
+    "sa_fari_000535.mp4": {
+      "species": "spix's guan",
+      "is_empty": false,
+      "species_probability": 0.1591328838840127,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 8.043426458003523,
+      "stages": {
+        "detection": 3.986151958000846,
+        "tracking_and_classification": 4.057274500002677
+      }
+    },
+    "sa_fari_000097.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.058836514936488005,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 2.1127892090007663,
+      "stages": {
+        "detection": 1.374657959000615,
+        "tracking_and_classification": 0.7381312500001513
+      }
+    },
+    "sa_fari_000345.mp4": {
+      "species": "giant armadillo",
+      "is_empty": false,
+      "species_probability": 0.9809016784032186,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.5630638340007863,
+      "stages": {
+        "detection": 1.9588409170028172,
+        "tracking_and_classification": 1.6042229169979692
+      }
+    },
+    "sa_fari_000657.mp4": {
+      "species": "trumpeter",
+      "is_empty": false,
+      "species_probability": 0.9166008164766707,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 3,
+      "det_max_per_frame": 3,
+      "track_count": 5,
+      "latency_seconds": 4.826913209002669,
+      "stages": {
+        "detection": 1.9997584999982791,
+        "tracking_and_classification": 2.8271547090043896
+      }
+    },
+    "sa_fari_000594.mp4": {
+      "species": "wild boar",
+      "is_empty": false,
+      "species_probability": 0.44952893257141113,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 4,
+      "latency_seconds": 2.9774074159977317,
+      "stages": {
+        "detection": 1.3044590829995286,
+        "tracking_and_classification": 1.6729483329982031
+      }
+    },
+    "sa_fari_000051.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.9530862089995935,
+      "stages": {
+        "detection": 0.9526412500017614,
+        "tracking_and_classification": 0.00044495899783214554
+      }
+    },
+    "sa_fari_000248.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 3.181153645695142e-05,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 4.069875916993624,
+      "stages": {
+        "detection": 2.279835124998499,
+        "tracking_and_classification": 1.790040791995125
+      }
+    },
+    "sa_fari_000634.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.0006686602803403774,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.634340582997538,
+      "stages": {
+        "detection": 2.0020650410006056,
+        "tracking_and_classification": 1.6322755419969326
+      }
+    },
+    "sa_fari_000059.mp4": {
+      "species": "blue duiker",
+      "is_empty": false,
+      "species_probability": 0.5503591584662597,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 3,
+      "det_max_per_frame": 3,
+      "track_count": 5,
+      "latency_seconds": 3.247164624997822,
+      "stages": {
+        "detection": 1.1730558749986812,
+        "tracking_and_classification": 2.074108749999141
+      }
+    },
+    "sa_fari_000064.mp4": {
+      "species": "trumpeter",
+      "is_empty": false,
+      "species_probability": 0.7016825768388627,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 3,
+      "det_max_per_frame": 3,
+      "track_count": 3,
+      "latency_seconds": 4.030215874998248,
+      "stages": {
+        "detection": 1.789465374997235,
+        "tracking_and_classification": 2.2407505000010133
+      }
+    },
+    "sa_fari_000173.mp4": {
+      "species": "dog",
+      "is_empty": false,
+      "species_probability": 0.8993653953075409,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 7.901608167005179,
+      "stages": {
+        "detection": 3.9018038750000414,
+        "tracking_and_classification": 3.9998042920051375
+      }
+    },
+    "sa_fari_000817.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "species_probability": 0.6568077206611633,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 2,
+      "latency_seconds": 8.29113162399517,
+      "stages": {
+        "detection": 4.162839915999939,
+        "tracking_and_classification": 4.128291707995231
+      }
+    },
+    "sa_fari_000036.mp4": {
+      "species": "ocelot",
+      "is_empty": false,
+      "species_probability": 0.9769843518733978,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 2,
+      "latency_seconds": 4.747989873998449,
+      "stages": {
+        "detection": 2.3642169579979964,
+        "tracking_and_classification": 2.383772916000453
+      }
+    },
+    "sa_fari_000421.mp4": {
+      "species": "collared peccary",
+      "is_empty": false,
+      "species_probability": 0.43785086274147034,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 1.936229082999489,
+      "stages": {
+        "detection": 0.9361544579987822,
+        "tracking_and_classification": 1.0000746250007069
+      }
+    },
+    "sa_fari_000038.mp4": {
+      "species": "capuchin monkey",
+      "is_empty": false,
+      "species_probability": 0.03798293425451841,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 5.3198974579972855,
+      "stages": {
+        "detection": 2.7683976250009437,
+        "tracking_and_classification": 2.551499832996342
+      }
+    },
+    "sa_fari_000016.mp4": {
+      "species": "red river hog",
+      "is_empty": false,
+      "species_probability": 0.6552052481969197,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 5,
+      "det_max_per_frame": 5,
+      "track_count": 7,
+      "latency_seconds": 4.11971191700286,
+      "stages": {
+        "detection": 1.2908652920013992,
+        "tracking_and_classification": 2.828846625001461
+      }
+    },
+    "sa_fari_000401.mp4": {
+      "species": "bird",
+      "is_empty": false,
+      "species_probability": 0.07084720600396395,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 4.83711270799904,
+      "stages": {
+        "detection": 2.509443042003113,
+        "tracking_and_classification": 2.327669665995927
+      }
+    },
+    "sa_fari_000156.mp4": {
+      "species": "bird",
+      "is_empty": false,
+      "species_probability": 0.37243337010343874,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 4,
+      "latency_seconds": 4.510955375004414,
+      "stages": {
+        "detection": 1.9145244999999704,
+        "tracking_and_classification": 2.596430875004444
+      }
+    },
+    "sa_fari_000526.mp4": {
+      "species": "northern tamandua",
+      "is_empty": false,
+      "species_probability": 0.3277388922870159,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 2,
+      "latency_seconds": 3.6287510419970204,
+      "stages": {
+        "detection": 1.821157750000566,
+        "tracking_and_classification": 1.8075932919964544
+      }
+    },
+    "sa_fari_000769.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.02571281045692745,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 3,
+      "det_max_per_frame": 3,
+      "track_count": 4,
+      "latency_seconds": 5.143640333008079,
+      "stages": {
+        "detection": 2.1116866250013118,
+        "tracking_and_classification": 3.0319537080067676
+      }
+    },
+    "sa_fari_000299.mp4": {
+      "species": "jaguar",
+      "is_empty": false,
+      "species_probability": 0.9903566837310791,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 3.9641999999985273,
+      "stages": {
+        "detection": 1.999575999998342,
+        "tracking_and_classification": 1.9646240000001853
+      }
+    },
+    "sa_fari_000796.mp4": {
+      "species": "wild boar",
+      "is_empty": false,
+      "species_probability": 0.018606810171240794,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.501023583005008,
+      "stages": {
+        "detection": 1.8745049999997718,
+        "tracking_and_classification": 1.626518583005236
+      }
+    },
+    "sa_fari_000807.mp4": {
+      "species": "cow",
+      "is_empty": false,
+      "species_probability": 0.027667218819260597,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 3,
+      "det_max_per_frame": 3,
+      "track_count": 2,
+      "latency_seconds": 2.0372895839973353,
+      "stages": {
+        "detection": 1.026961791998474,
+        "tracking_and_classification": 1.0103277919988614
+      }
+    },
+    "sa_fari_000027.mp4": {
+      "species": "bird",
+      "is_empty": false,
+      "species_probability": 0.09045061487704516,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 2,
+      "latency_seconds": 3.482647916996939,
+      "stages": {
+        "detection": 1.7280218339983549,
+        "tracking_and_classification": 1.754626082998584
+      }
+    },
+    "sa_fari_000742.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.0005716748306170881,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.579194166999514,
+      "stages": {
+        "detection": 1.9080457499985641,
+        "tracking_and_classification": 1.6711484170009498
+      }
+    },
+    "sa_fari_000605.mp4": {
+      "species": "peters's duiker",
+      "is_empty": false,
+      "species_probability": 0.1802375167608261,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.6408111249984358,
+      "stages": {
+        "detection": 0.9925814160014852,
+        "tracking_and_classification": 0.6482297089969506
+      }
+    },
+    "sa_fari_000061.mp4": {
+      "species": "common opossum",
+      "is_empty": false,
+      "species_probability": 0.18579866271466017,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 2,
+      "latency_seconds": 3.568232417008403,
+      "stages": {
+        "detection": 1.8373897500023304,
+        "tracking_and_classification": 1.7308426670060726
+      }
+    },
+    "sa_fari_000340.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.0016199867420776393,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 4.030489999997371,
+      "stages": {
+        "detection": 2.528467249998357,
+        "tracking_and_classification": 1.5020227499990142
+      }
+    },
+    "sa_fari_000424.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.057015046690834126,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 4.215568749998056,
+      "stages": {
+        "detection": 2.4573282080018544,
+        "tracking_and_classification": 1.7582405419962015
+      }
+    },
+    "sa_fari_000277.mp4": {
+      "species": "ocelot",
+      "is_empty": false,
+      "species_probability": 0.9015789031982422,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 4.670650958993065,
+      "stages": {
+        "detection": 2.664846874999057,
+        "tracking_and_classification": 2.0058040839940077
+      }
+    },
+    "sa_fari_000146.mp4": {
+      "species": "spix's guan",
+      "is_empty": false,
+      "species_probability": 0.16877891421318053,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 2.8222573329985607,
+      "stages": {
+        "detection": 1.6461069159995532,
+        "tracking_and_classification": 1.1761504169990076
+      }
+    },
+    "sa_fari_000245.mp4": {
+      "species": "baird's tapir",
+      "is_empty": false,
+      "species_probability": 0.0018486457178369165,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.530195332998119,
+      "stages": {
+        "detection": 1.9045958749993588,
+        "tracking_and_classification": 1.62559945799876
+      }
+    },
+    "sa_fari_000379.mp4": {
+      "species": "wild boar",
+      "is_empty": false,
+      "species_probability": 0.009103545919060707,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.7521410829976958,
+      "stages": {
+        "detection": 1.104170292001072,
+        "tracking_and_classification": 0.6479707909966237
+      }
+    },
+    "sa_fari_000139.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.17649819505132314,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.5842991680001433,
+      "stages": {
+        "detection": 2.0085114590001467,
+        "tracking_and_classification": 1.5757877089999965
+      }
+    },
+    "sa_fari_000653.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.03327709503941367,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.1257158759981394,
+      "stages": {
+        "detection": 1.7386842089981656,
+        "tracking_and_classification": 1.3870316669999738
+      }
+    },
+    "sa_fari_000385.mp4": {
+      "species": "collared peccary",
+      "is_empty": false,
+      "species_probability": 0.9826257944107055,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 4.84756954200202,
+      "stages": {
+        "detection": 2.5093863330002932,
+        "tracking_and_classification": 2.338183209001727
+      }
+    },
+    "caltech_6f116461-5567-11e8-94df-dca9047ef277.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.00028474910746985674,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.8892312079988187,
+      "stages": {
+        "detection": 0.608978541000397,
+        "tracking_and_classification": 0.2802526669984218
+      }
+    },
+    "caltech_7010740a-5567-11e8-90ce-dca9047ef277.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.583698792004725,
+      "stages": {
+        "detection": 0.5832711670009303,
+        "tracking_and_classification": 0.00042762500379467383
+      }
+    },
+    "caltech_6f09bd47-5567-11e8-ba34-dca9047ef277.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.0006078917228571068,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.9273725829989417,
+      "stages": {
+        "detection": 0.6529945000002044,
+        "tracking_and_classification": 0.2743780829987372
+      }
+    },
+    "caltech_6f068005-5567-11e8-9ba9-dca9047ef277.mp4": {
+      "species": "cow",
+      "is_empty": false,
+      "species_probability": 0.0232219104655087,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 1.3243012089951662,
+      "stages": {
+        "detection": 0.6337835419981275,
+        "tracking_and_classification": 0.6905176669970388
+      }
+    },
+    "caltech_6f0ab3cc-5567-11e8-b152-dca9047ef277.mp4": {
+      "species": "cow",
+      "is_empty": false,
+      "species_probability": 0.001100882317405194,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.114687833996868,
+      "stages": {
+        "detection": 0.6286231669982953,
+        "tracking_and_classification": 0.48606466699857265
+      }
+    },
+    "caltech_6f11068c-5567-11e8-a2b4-dca9047ef277.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.010379610247444049,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 1.974717499993858,
+      "stages": {
+        "detection": 0.8773083749983925,
+        "tracking_and_classification": 1.0974091249954654
+      }
+    },
+    "caltech_6f0b4f3a-5567-11e8-ab80-dca9047ef277.mp4": {
+      "species": "bird",
+      "is_empty": false,
+      "species_probability": 0.0011633741669356823,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 1.4862088339978072,
+      "stages": {
+        "detection": 0.6412162919987168,
+        "tracking_and_classification": 0.8449925419990905
+      }
+    },
+    "caltech_6f1c768c-5567-11e8-9a1f-dca9047ef277.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.576670666996506,
+      "stages": {
+        "detection": 0.5762568339996506,
+        "tracking_and_classification": 0.0004138329968554899
+      }
+    },
+    "caltech_70164d26-5567-11e8-ac55-dca9047ef277.mp4": {
+      "species": "cow",
+      "is_empty": false,
+      "species_probability": 0.017941065737977623,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 1.4061170010063506,
+      "stages": {
+        "detection": 0.6072894589997304,
+        "tracking_and_classification": 0.7988275420066202
+      }
+    },
+    "caltech_6f1e8c4c-5567-11e8-a8b9-dca9047ef277.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.0002981061581181943,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.2288879579973582,
+      "stages": {
+        "detection": 0.7883778750001511,
+        "tracking_and_classification": 0.44051008299720706
+      }
+    },
+    "caltech_6f11ec28-5567-11e8-80fd-dca9047ef277.mp4": {
+      "species": "cow",
+      "is_empty": false,
+      "species_probability": 0.0007281548654039701,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.9678755830027512,
+      "stages": {
+        "detection": 0.626455249999708,
+        "tracking_and_classification": 0.3414203330030432
+      }
+    },
+    "caltech_6f06566b-5567-11e8-8426-dca9047ef277.mp4": {
+      "species": "ocelot",
+      "is_empty": false,
+      "species_probability": 0.012676341459155083,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 1.3379604590008967,
+      "stages": {
+        "detection": 0.6224900419983896,
+        "tracking_and_classification": 0.715470417002507
+      }
+    },
+    "caltech_701dcaa6-5567-11e8-a064-dca9047ef277.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.0046979386096310805,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.2713582910000696,
+      "stages": {
+        "detection": 0.9556657499997527,
+        "tracking_and_classification": 0.31569254100031685
+      }
+    },
+    "caltech_701aff87-5567-11e8-bca4-dca9047ef277.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.6292804580007214,
+      "stages": {
+        "detection": 0.6288599580002483,
+        "tracking_and_classification": 0.00042050000047311187
+      }
+    },
+    "caltech_6f1d0523-5567-11e8-b207-dca9047ef277.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.0015216050624188224,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 2,
+      "latency_seconds": 1.3846948740028893,
+      "stages": {
+        "detection": 0.654646082999534,
+        "tracking_and_classification": 0.7300487910033553
+      }
+    },
+    "caltech_701a5d57-5567-11e8-ae64-dca9047ef277.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.0014823317170532756,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.0231331669965584,
+      "stages": {
+        "detection": 0.5993485420003708,
+        "tracking_and_classification": 0.42378462499618763
+      }
+    },
+    "caltech_701a5cae-5567-11e8-be1c-dca9047ef277.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.6833876669988967,
+      "stages": {
+        "detection": 0.6829148329998134,
+        "tracking_and_classification": 0.0004728339990833774
+      }
+    },
+    "caltech_6f0ebb5c-5567-11e8-8b52-dca9047ef277.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.3977083780455155,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.0786637919954956,
+      "stages": {
+        "detection": 0.6225494169993908,
+        "tracking_and_classification": 0.45611437499610474
+      }
+    },
+    "caltech_7016371c-5567-11e8-a5da-dca9047ef277.mp4": {
+      "species": "cow",
+      "is_empty": false,
+      "species_probability": 0.0008228654769482091,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.0053586249996442,
+      "stages": {
+        "detection": 0.6245432499999879,
+        "tracking_and_classification": 0.38081537499965634
+      }
+    },
+    "caltech_6f0676d7-5567-11e8-a80b-dca9047ef277.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.5989608750023763,
+      "stages": {
+        "detection": 0.5985479579976527,
+        "tracking_and_classification": 0.0004129170047235675
+      }
+    },
+    "caltech_70163370-5567-11e8-b158-dca9047ef277.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.6082786249935452,
+      "stages": {
+        "detection": 0.6079209999988961,
+        "tracking_and_classification": 0.00035762499464908615
+      }
+    },
+    "caltech_7013d263-5567-11e8-a5df-dca9047ef277.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.6259110829996644,
+      "stages": {
+        "detection": 0.6254638329992304,
+        "tracking_and_classification": 0.0004472500004339963
+      }
+    },
+    "caltech_6f0b30cc-5567-11e8-a372-dca9047ef277.mp4": {
+      "species": "bird",
+      "is_empty": false,
+      "species_probability": 0.00045295755262486637,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 1.451601542001299,
+      "stages": {
+        "detection": 0.639232916997571,
+        "tracking_and_classification": 0.8123686250037281
+      }
+    },
+    "caltech_6f05f4ca-5567-11e8-ad0f-dca9047ef277.mp4": {
+      "species": "bird",
+      "is_empty": false,
+      "species_probability": 0.00020676084677688776,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 1.1333054999959131,
+      "stages": {
+        "detection": 0.6700788749985804,
+        "tracking_and_classification": 0.4632266249973327
+      }
+    },
+    "caltech_701ebe97-5567-11e8-8c3a-dca9047ef277.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.6285948340009782,
+      "stages": {
+        "detection": 0.6281962089997251,
+        "tracking_and_classification": 0.0003986250012530945
+      }
+    },
+    "caltech_6f12e023-5567-11e8-bfc7-dca9047ef277.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.00035300323492037933,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.185259125995799,
+      "stages": {
+        "detection": 0.7352876669974648,
+        "tracking_and_classification": 0.44997145899833413
+      }
+    },
+    "caltech_6f085828-5567-11e8-8d95-dca9047ef277.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.6695151669955521,
+      "stages": {
+        "detection": 0.6690990419992886,
+        "tracking_and_classification": 0.00041612499626353383
+      }
+    },
+    "caltech_6f0f836e-5567-11e8-8e12-dca9047ef277.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.6108012080003391,
+      "stages": {
+        "detection": 0.6104430830018828,
+        "tracking_and_classification": 0.00035812499845633283
+      }
+    },
+    "caltech_6f10bc19-5567-11e8-ac09-dca9047ef277.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.5947476250039472,
+      "stages": {
+        "detection": 0.5943048750013986,
+        "tracking_and_classification": 0.0004427500025485642
+      }
+    },
+    "caltech_701dd014-5567-11e8-9760-dca9047ef277.mp4": {
+      "species": "bird",
+      "is_empty": false,
+      "species_probability": 0.003272194880992174,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 1.5087073339964263,
+      "stages": {
+        "detection": 0.61875820899877,
+        "tracking_and_classification": 0.8899491249976563
+      }
+    },
+    "caltech_6f19353a-5567-11e8-8df3-dca9047ef277.mp4": {
+      "species": "common opossum",
+      "is_empty": false,
+      "species_probability": 0.00528540825471282,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 1.6011640830038232,
+      "stages": {
+        "detection": 0.797356208000565,
+        "tracking_and_classification": 0.8038078750032582
+      }
+    },
+    "caltech_6f0ed0eb-5567-11e8-882f-dca9047ef277.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.6486698329972569,
+      "stages": {
+        "detection": 0.6482564999969327,
+        "tracking_and_classification": 0.00041333300032420084
+      }
+    },
+    "caltech_7018709c-5567-11e8-9660-dca9047ef277.mp4": {
+      "species": "bird",
+      "is_empty": false,
+      "species_probability": 0.0019990828819572925,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.0431494579970604,
+      "stages": {
+        "detection": 0.5913398749980843,
+        "tracking_and_classification": 0.4518095829989761
+      }
+    },
+    "caltech_6f06378c-5567-11e8-942d-dca9047ef277.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.000683351731619819,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 0.9585207080017426,
+      "stages": {
+        "detection": 0.6612235829961719,
+        "tracking_and_classification": 0.2972971250055707
+      }
+    },
+    "caltech_6f192eae-5567-11e8-970c-dca9047ef277.mp4": {
+      "species": "bird",
+      "is_empty": false,
+      "species_probability": 2.7054844395024702e-05,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 3,
+      "det_max_per_frame": 3,
+      "track_count": 3,
+      "latency_seconds": 2.079528583002684,
+      "stages": {
+        "detection": 0.8467904580029426,
+        "tracking_and_classification": 1.2327381249997416
+      }
+    },
+    "sa_fari_000526_low_light.mp4": {
+      "species": "northern tamandua",
+      "is_empty": false,
+      "species_probability": 0.20023609325289726,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 2,
+      "latency_seconds": 1.5320139999967068,
+      "stages": {
+        "detection": 0.6913223329975153,
+        "tracking_and_classification": 0.8406916669991915
+      }
+    },
+    "sa_fari_000526_blur.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.6689972079984727,
+      "stages": {
+        "detection": 0.6685952499974519,
+        "tracking_and_classification": 0.0004019580010208301
+      }
+    },
+    "sa_fari_000526_downscale.mp4": {
+      "species": "northern tamandua",
+      "is_empty": false,
+      "species_probability": 0.11585439120729764,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.096015791001264,
+      "stages": {
+        "detection": 0.680109833003371,
+        "tracking_and_classification": 0.415905957997893
+      }
+    },
+    "sa_fari_000526_occlusion.mp4": {
+      "species": "northern tamandua",
+      "is_empty": false,
+      "species_probability": 0.17684227724870047,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.1553049169961014,
+      "stages": {
+        "detection": 0.7142135419999249,
+        "tracking_and_classification": 0.44109137499617646
+      }
+    },
+    "sa_fari_000139_low_light.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.046177075052384,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.0743055829952937,
+      "stages": {
+        "detection": 0.699857207997411,
+        "tracking_and_classification": 0.37444837499788264
+      }
+    },
+    "sa_fari_000139_blur.mp4": {
+      "species": "wild boar",
+      "is_empty": false,
+      "species_probability": 0.0009521910105831921,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.9807781239942415,
+      "stages": {
+        "detection": 0.6451052909978898,
+        "tracking_and_classification": 0.33567283299635164
+      }
+    },
+    "sa_fari_000139_downscale.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.022735963759089373,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.0191535830017528,
+      "stages": {
+        "detection": 0.6816157499997644,
+        "tracking_and_classification": 0.3375378330019885
+      }
+    },
+    "sa_fari_000139_occlusion.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.18093320365694865,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.0690792090026662,
+      "stages": {
+        "detection": 0.7024424170012935,
+        "tracking_and_classification": 0.36663679200137267
+      }
+    },
+    "sa_fari_000016_low_light.mp4": {
+      "species": "red river hog",
+      "is_empty": false,
+      "species_probability": 0.6011971631397803,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 5,
+      "det_max_per_frame": 5,
+      "track_count": 7,
+      "latency_seconds": 3.8002279579959577,
+      "stages": {
+        "detection": 1.042177208000794,
+        "tracking_and_classification": 2.7580507499951636
+      }
+    },
+    "sa_fari_000016_blur.mp4": {
+      "species": "red river hog",
+      "is_empty": false,
+      "species_probability": 0.5032633145650227,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 4,
+      "det_max_per_frame": 4,
+      "track_count": 5,
+      "latency_seconds": 2.543226624999079,
+      "stages": {
+        "detection": 0.8254682499973569,
+        "tracking_and_classification": 1.717758375001722
+      }
+    },
+    "sa_fari_000016_downscale.mp4": {
+      "species": "wild boar",
+      "is_empty": false,
+      "species_probability": 0.4105456057315071,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 5,
+      "det_max_per_frame": 5,
+      "track_count": 7,
+      "latency_seconds": 3.4324856249950244,
+      "stages": {
+        "detection": 0.8758123749939841,
+        "tracking_and_classification": 2.5566732500010403
+      }
+    },
+    "sa_fari_000016_occlusion.mp4": {
+      "species": "red river hog",
+      "is_empty": false,
+      "species_probability": 0.6417422230872843,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 5,
+      "det_max_per_frame": 5,
+      "track_count": 7,
+      "latency_seconds": 3.6344510409981012,
+      "stages": {
+        "detection": 0.9836905409974861,
+        "tracking_and_classification": 2.650760500000615
+      }
+    },
+    "sa_fari_000245_low_light.mp4": {
+      "species": "paca",
+      "is_empty": false,
+      "species_probability": 0.0007900860742665827,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.2980006669968134,
+      "stages": {
+        "detection": 0.7198438749983325,
+        "tracking_and_classification": 0.5781567919984809
+      }
+    },
+    "sa_fari_000245_blur.mp4": {
+      "species": "red brocket deer",
+      "is_empty": false,
+      "species_probability": 0.025696574116591365,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.1172671250023996,
+      "stages": {
+        "detection": 0.6296382920045289,
+        "tracking_and_classification": 0.48762883299787063
+      }
+    },
+    "sa_fari_000245_downscale.mp4": {
+      "species": "baird's tapir",
+      "is_empty": false,
+      "species_probability": 0.0013204164803028106,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.1601021669994225,
+      "stages": {
+        "detection": 0.659629916997801,
+        "tracking_and_classification": 0.5004722500016214
+      }
+    },
+    "sa_fari_000245_occlusion.mp4": {
+      "species": "baird's tapir",
+      "is_empty": false,
+      "species_probability": 0.0005402311682701111,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.2097443339953315,
+      "stages": {
+        "detection": 0.6845594170008553,
+        "tracking_and_classification": 0.5251849169944762
+      }
+    },
+    "sa_fari_000653_low_light.mp4": {
+      "species": "bird",
+      "is_empty": false,
+      "species_probability": 0.02164535119663924,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 2,
+      "latency_seconds": 1.4559204159886576,
+      "stages": {
+        "detection": 0.7055943749946891,
+        "tracking_and_classification": 0.7503260409939685
+      }
+    },
+    "sa_fari_000653_blur.mp4": {
+      "species": "african elephant",
+      "is_empty": false,
+      "species_probability": 0.009579389356076717,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 0.9990649579995079,
+      "stages": {
+        "detection": 0.6634215829981258,
+        "tracking_and_classification": 0.3356433750013821
+      }
+    },
+    "sa_fari_000653_downscale.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.0019763933927841038,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.9380050840045442,
+      "stages": {
+        "detection": 0.5866079590050504,
+        "tracking_and_classification": 0.3513971249994938
+      }
+    },
+    "sa_fari_000653_occlusion.mp4": {
+      "species": "bird",
+      "is_empty": false,
+      "species_probability": 0.13088594924192876,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.1945726250050939,
+      "stages": {
+        "detection": 0.7041216659999918,
+        "tracking_and_classification": 0.49045095900510205
+      }
+    },
+    "sa_fari_000146_low_light.mp4": {
+      "species": "spix's guan",
+      "is_empty": false,
+      "species_probability": 0.09036037512123585,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.255640957999276,
+      "stages": {
+        "detection": 0.6988959579975926,
+        "tracking_and_classification": 0.5567450000016834
+      }
+    },
+    "sa_fari_000146_blur.mp4": {
+      "species": "bird",
+      "is_empty": false,
+      "species_probability": 0.07567494362592697,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 0.9993187510044663,
+      "stages": {
+        "detection": 0.6784310420043766,
+        "tracking_and_classification": 0.32088770900008967
+      }
+    },
+    "sa_fari_000146_downscale.mp4": {
+      "species": "bird",
+      "is_empty": false,
+      "species_probability": 0.10629532658495008,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.1310607509949477,
+      "stages": {
+        "detection": 0.6562760419983533,
+        "tracking_and_classification": 0.4747847089965944
+      }
+    },
+    "sa_fari_000146_occlusion.mp4": {
+      "species": "spix's guan",
+      "is_empty": false,
+      "species_probability": 0.1492997571825981,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.1768025000055786,
+      "stages": {
+        "detection": 0.6864938750004512,
+        "tracking_and_classification": 0.4903086250051274
+      }
+    },
+    "sa_fari_000424_low_light.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.07315741021288176,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.2096700420006528,
+      "stages": {
+        "detection": 0.6861783339991234,
+        "tracking_and_classification": 0.5234917080015293
+      }
+    },
+    "sa_fari_000424_blur.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.6465683750066091,
+      "stages": {
+        "detection": 0.6461519170043175,
+        "tracking_and_classification": 0.0004164580022916198
+      }
+    },
+    "sa_fari_000424_downscale.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.003308386775202621,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.0527017909989809,
+      "stages": {
+        "detection": 0.672314750001533,
+        "tracking_and_classification": 0.3803870409974479
+      }
+    },
+    "sa_fari_000424_occlusion.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.0007113094138575526,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.0728404160036007,
+      "stages": {
+        "detection": 0.6911267079995014,
+        "tracking_and_classification": 0.3817137080040993
+      }
+    },
+    "sa_fari_000061_low_light.mp4": {
+      "species": "wild boar",
+      "is_empty": false,
+      "species_probability": 0.04202031547320075,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.4336467510001967,
+      "stages": {
+        "detection": 0.78109733400197,
+        "tracking_and_classification": 0.6525494169982267
+      }
+    },
+    "sa_fari_000061_blur.mp4": {
+      "species": "white-lipped peccary",
+      "is_empty": false,
+      "species_probability": 0.27696748450398445,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.1739771670036134,
+      "stages": {
+        "detection": 0.7151885830026004,
+        "tracking_and_classification": 0.4587885840010131
+      }
+    },
+    "sa_fari_000061_downscale.mp4": {
+      "species": "common opossum",
+      "is_empty": false,
+      "species_probability": 0.26011750590987504,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.2528021670004819,
+      "stages": {
+        "detection": 0.7457344170034048,
+        "tracking_and_classification": 0.507067749997077
+      }
+    },
+    "sa_fari_000061_occlusion.mp4": {
+      "species": "common opossum",
+      "is_empty": false,
+      "species_probability": 0.3204226352274418,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.2981044179978198,
+      "stages": {
+        "detection": 0.7489507089994731,
+        "tracking_and_classification": 0.5491537089983467
+      }
+    },
+    "sa_fari_000340_low_light.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.7021415419949335,
+      "stages": {
+        "detection": 0.7017103749967646,
+        "tracking_and_classification": 0.00043116699816891924
+      }
+    },
+    "sa_fari_000340_blur.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.6692792079993524,
+      "stages": {
+        "detection": 0.6689209999967716,
+        "tracking_and_classification": 0.00035820800258079544
+      }
+    },
+    "sa_fari_000340_downscale.mp4": {
+      "species": "bird",
+      "is_empty": false,
+      "species_probability": 0.04929540306329727,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 1.0115680419985438,
+      "stages": {
+        "detection": 0.685966124998231,
+        "tracking_and_classification": 0.3256019170003128
+      }
+    },
+    "sa_fari_000340_occlusion.mp4": {
+      "species": "wild boar",
+      "is_empty": false,
+      "species_probability": 0.0006115709547884762,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.0644002920016646,
+      "stages": {
+        "detection": 0.6981098749965895,
+        "tracking_and_classification": 0.36629041700507514
+      }
+    },
+    "sa_fari_000027_low_light.mp4": {
+      "species": "bird",
+      "is_empty": false,
+      "species_probability": 0.1145473338663578,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.2736690419988008,
+      "stages": {
+        "detection": 0.7119550419956795,
+        "tracking_and_classification": 0.5617140000031213
+      }
+    },
+    "sa_fari_000027_blur.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.6472419999918202,
+      "stages": {
+        "detection": 0.6468284579968895,
+        "tracking_and_classification": 0.00041354199493071064
+      }
+    },
+    "sa_fari_000027_downscale.mp4": {
+      "species": "bird",
+      "is_empty": false,
+      "species_probability": 0.1722584366798401,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.1689768750002258,
+      "stages": {
+        "detection": 0.688438250006584,
+        "tracking_and_classification": 0.48053862499364186
+      }
+    },
+    "sa_fari_000027_occlusion.mp4": {
+      "species": "bird",
+      "is_empty": false,
+      "species_probability": 0.026937534101307392,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 1.5244757499967818,
+      "stages": {
+        "detection": 0.7301422919990728,
+        "tracking_and_classification": 0.794333457997709
+      }
+    },
+    "sa_fari_000796_low_light.mp4": {
+      "species": "wild boar",
+      "is_empty": false,
+      "species_probability": 0.003542505505004101,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.2729083339945646,
+      "stages": {
+        "detection": 0.707086624999647,
+        "tracking_and_classification": 0.5658217089949176
+      }
+    },
+    "sa_fari_000796_blur.mp4": {
+      "species": "peters's duiker",
+      "is_empty": false,
+      "species_probability": 0.04411950951907784,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 2,
+      "latency_seconds": 1.4709856669942383,
+      "stages": {
+        "detection": 0.6696931669939659,
+        "tracking_and_classification": 0.8012925000002724
+      }
+    },
+    "sa_fari_000796_downscale.mp4": {
+      "species": "wild boar",
+      "is_empty": false,
+      "species_probability": 0.1501764481072314,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.1389119169980404,
+      "stages": {
+        "detection": 0.6626173749973532,
+        "tracking_and_classification": 0.4762945420006872
+      }
+    },
+    "sa_fari_000796_occlusion.mp4": {
+      "species": "wild boar",
+      "is_empty": false,
+      "species_probability": 0.08986454262048937,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.21598208299838,
+      "stages": {
+        "detection": 0.701746999999159,
+        "tracking_and_classification": 0.514235082999221
+      }
+    },
+    "sa_fari_000401_low_light.mp4": {
+      "species": "wild boar",
+      "is_empty": false,
+      "species_probability": 0.006559649969858583,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 1.5993572079969454,
+      "stages": {
+        "detection": 0.7781857500012848,
+        "tracking_and_classification": 0.8211714579956606
+      }
+    },
+    "sa_fari_000401_blur.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.6453681660059374,
+      "stages": {
+        "detection": 0.6448809580033412,
+        "tracking_and_classification": 0.00048720800259616226
+      }
+    },
+    "sa_fari_000401_downscale.mp4": {
+      "species": "capuchin monkey",
+      "is_empty": false,
+      "species_probability": 0.15685427141574698,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.2308647919999203,
+      "stages": {
+        "detection": 0.6932857089996105,
+        "tracking_and_classification": 0.5375790830003098
+      }
+    },
+    "sa_fari_000401_occlusion.mp4": {
+      "species": "capuchin monkey",
+      "is_empty": false,
+      "species_probability": 0.045171348293564506,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.3366487919993233,
+      "stages": {
+        "detection": 0.8036247079944587,
+        "tracking_and_classification": 0.5330240840048646
+      }
+    },
+    "sa_fari_000807_low_light.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.21091162562753085,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 3,
+      "det_max_per_frame": 3,
+      "track_count": 3,
+      "latency_seconds": 1.6439199999949778,
+      "stages": {
+        "detection": 0.6868622499969206,
+        "tracking_and_classification": 0.9570577499980573
+      }
+    },
+    "sa_fari_000807_blur.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.6158352920028847,
+      "stages": {
+        "detection": 0.6154158330027713,
+        "tracking_and_classification": 0.0004194590001134202
+      }
+    },
+    "sa_fari_000807_downscale.mp4": {
+      "species": "wild boar",
+      "is_empty": false,
+      "species_probability": 0.7504023313522339,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.9158092910001869,
+      "stages": {
+        "detection": 0.6342846659972565,
+        "tracking_and_classification": 0.2815246250029304
+      }
+    },
+    "sa_fari_000807_occlusion.mp4": {
+      "species": "collared peccary",
+      "is_empty": false,
+      "species_probability": 0.6725098490715027,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 3,
+      "det_max_per_frame": 3,
+      "track_count": 3,
+      "latency_seconds": 1.7910567090002587,
+      "stages": {
+        "detection": 0.7157916669966653,
+        "tracking_and_classification": 1.0752650420035934
+      }
+    },
+    "sa_fari_000742_low_light.mp4": {
+      "species": "ninebanded armadillo",
+      "is_empty": false,
+      "species_probability": 0.9408808946609497,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.1883631669988972,
+      "stages": {
+        "detection": 0.7754421249992447,
+        "tracking_and_classification": 0.4129210419996525
+      }
+    },
+    "sa_fari_000742_blur.mp4": {
+      "species": "wild boar",
+      "is_empty": false,
+      "species_probability": 0.0006203650089446455,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 1.1505426660005469,
+      "stages": {
+        "detection": 0.648516583001765,
+        "tracking_and_classification": 0.5020260829987819
+      }
+    },
+    "sa_fari_000742_downscale.mp4": {
+      "species": "ninebanded armadillo",
+      "is_empty": false,
+      "species_probability": 0.2687564392884572,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 2,
+      "latency_seconds": 1.5276434999977937,
+      "stages": {
+        "detection": 0.6505719999986468,
+        "tracking_and_classification": 0.8770714999991469
+      }
+    },
+    "sa_fari_000742_occlusion.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.00013761318600154573,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 1.2259393750064191,
+      "stages": {
+        "detection": 0.7138390000036452,
+        "tracking_and_classification": 0.5121003750027739
+      }
+    },
+    "sa_fari_000385_low_light.mp4": {
+      "species": "collared peccary",
+      "is_empty": false,
+      "species_probability": 0.9236408233642578,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.4622018329973798,
+      "stages": {
+        "detection": 0.8208593750023283,
+        "tracking_and_classification": 0.6413424579950515
+      }
+    },
+    "sa_fari_000385_blur.mp4": {
+      "species": "collared peccary",
+      "is_empty": false,
+      "species_probability": 0.803030808766683,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.1175594580054167,
+      "stages": {
+        "detection": 0.6483646670021699,
+        "tracking_and_classification": 0.4691947910032468
+      }
+    },
+    "sa_fari_000385_downscale.mp4": {
+      "species": "collared peccary",
+      "is_empty": false,
+      "species_probability": 0.8574582219123841,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.2439198749998468,
+      "stages": {
+        "detection": 0.702822291998018,
+        "tracking_and_classification": 0.5410975830018288
+      }
+    },
+    "sa_fari_000385_occlusion.mp4": {
+      "species": "collared peccary",
+      "is_empty": false,
+      "species_probability": 0.9768356442451477,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 3,
+      "det_max_per_frame": 3,
+      "track_count": 2,
+      "latency_seconds": 1.8328425830040942,
+      "stages": {
+        "detection": 0.8051269170027808,
+        "tracking_and_classification": 1.0277156660013134
+      }
+    },
+    "sa_fari_000299_low_light.mp4": {
+      "species": "jaguar",
+      "is_empty": false,
+      "species_probability": 0.9710825085639954,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 1.178152707994741,
+      "stages": {
+        "detection": 0.7302388329990208,
+        "tracking_and_classification": 0.4479138749957201
+      }
+    },
+    "sa_fari_000299_blur.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.6146647089990438,
+      "stages": {
+        "detection": 0.6142520419962239,
+        "tracking_and_classification": 0.0004126670028199442
+      }
+    },
+    "sa_fari_000299_downscale.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.0025041154638997245,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 1.1660480409991578,
+      "stages": {
+        "detection": 0.6865768749994459,
+        "tracking_and_classification": 0.47947116599971196
+      }
+    },
+    "sa_fari_000299_occlusion.mp4": {
+      "species": "jaguar",
+      "is_empty": false,
+      "species_probability": 0.9615157544612885,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 3,
+      "latency_seconds": 1.8009647500002757,
+      "stages": {
+        "detection": 0.746499250002671,
+        "tracking_and_classification": 1.0544654999976046
+      }
+    },
+    "sa_fari_000156_low_light.mp4": {
+      "species": "bird",
+      "is_empty": false,
+      "species_probability": 0.2626893918592638,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 5,
+      "latency_seconds": 2.298773083006381,
+      "stages": {
+        "detection": 0.7649387080018641,
+        "tracking_and_classification": 1.533834375004517
+      }
+    },
+    "sa_fari_000156_blur.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.6872582910000347,
+      "stages": {
+        "detection": 0.6868383330001961,
+        "tracking_and_classification": 0.0004199579998385161
+      }
+    },
+    "sa_fari_000156_downscale.mp4": {
+      "species": "bird",
+      "is_empty": false,
+      "species_probability": 0.25227105617523193,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.0837205819989322,
+      "stages": {
+        "detection": 0.699679165998532,
+        "tracking_and_classification": 0.3840414160004002
+      }
+    },
+    "sa_fari_000156_occlusion.mp4": {
+      "species": "bird",
+      "is_empty": false,
+      "species_probability": 0.3710447184275836,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 4,
+      "latency_seconds": 2.0386572499992326,
+      "stages": {
+        "detection": 0.7506940000021132,
+        "tracking_and_classification": 1.2879632499971194
+      }
+    },
+    "sa_fari_000605_low_light.mp4": {
+      "species": "bird",
+      "is_empty": false,
+      "species_probability": 0.008933973498642445,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.4901235420111334,
+      "stages": {
+        "detection": 0.9142056250057067,
+        "tracking_and_classification": 0.5759179170054267
+      }
+    },
+    "sa_fari_000605_blur.mp4": {
+      "species": "bird",
+      "is_empty": false,
+      "species_probability": 0.01585336960852146,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.1495588760080864,
+      "stages": {
+        "detection": 0.7202222920022905,
+        "tracking_and_classification": 0.4293365840057959
+      }
+    },
+    "sa_fari_000605_downscale.mp4": {
+      "species": "peters's duiker",
+      "is_empty": false,
+      "species_probability": 0.08052797615528107,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.1739150420035003,
+      "stages": {
+        "detection": 0.7627156250018743,
+        "tracking_and_classification": 0.411199417001626
+      }
+    },
+    "sa_fari_000605_occlusion.mp4": {
+      "species": "peters's duiker",
+      "is_empty": false,
+      "species_probability": 0.4312625527381897,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.4299531249998836,
+      "stages": {
+        "detection": 0.9011200000022654,
+        "tracking_and_classification": 0.5288331249976181
+      }
+    },
+    "sa_fari_000769_low_light.mp4": {
+      "species": "puma",
+      "is_empty": false,
+      "species_probability": 0.7294577956199646,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 1.8118882089911494,
+      "stages": {
+        "detection": 0.8958724169933703,
+        "tracking_and_classification": 0.9160157919977792
+      }
+    },
+    "sa_fari_000769_blur.mp4": {
+      "species": "puma",
+      "is_empty": false,
+      "species_probability": 0.7785034775733948,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.3288883330023964,
+      "stages": {
+        "detection": 0.8313835410008323,
+        "tracking_and_classification": 0.49750479200156406
+      }
+    },
+    "sa_fari_000769_downscale.mp4": {
+      "species": "puma",
+      "is_empty": false,
+      "species_probability": 0.7612626949946085,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 3,
+      "det_max_per_frame": 3,
+      "track_count": 3,
+      "latency_seconds": 2.018686290997721,
+      "stages": {
+        "detection": 0.8273174159985501,
+        "tracking_and_classification": 1.1913688749991707
+      }
+    },
+    "sa_fari_000769_occlusion.mp4": {
+      "species": "puma",
+      "is_empty": false,
+      "species_probability": 0.6718113571405411,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 3,
+      "det_max_per_frame": 3,
+      "track_count": 4,
+      "latency_seconds": 2.401207875002001,
+      "stages": {
+        "detection": 0.7900704580024467,
+        "tracking_and_classification": 1.6111374169995543
+      }
+    },
+    "sa_fari_000277_low_light.mp4": {
+      "species": "ocelot",
+      "is_empty": false,
+      "species_probability": 0.7673428893089295,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.1841107919972274,
+      "stages": {
+        "detection": 0.6866494170026272,
+        "tracking_and_classification": 0.4974613749946002
+      }
+    },
+    "sa_fari_000277_blur.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.706352291002986,
+      "stages": {
+        "detection": 0.705935000005411,
+        "tracking_and_classification": 0.0004172909975750372
+      }
+    },
+    "sa_fari_000277_downscale.mp4": {
+      "species": "ocelot",
+      "is_empty": false,
+      "species_probability": 0.5082697793841362,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.0940202080018935,
+      "stages": {
+        "detection": 0.6651254160024109,
+        "tracking_and_classification": 0.42889479199948255
+      }
+    },
+    "sa_fari_000277_occlusion.mp4": {
+      "species": "ocelot",
+      "is_empty": false,
+      "species_probability": 0.8149323701858521,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 1.2302865419987938,
+      "stages": {
+        "detection": 0.7226772499998333,
+        "tracking_and_classification": 0.5076092919989605
+      }
+    },
+    "sa_fari_000379_low_light.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.0002850204175350035,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.1024262079954497,
+      "stages": {
+        "detection": 0.6610872499950347,
+        "tracking_and_classification": 0.441338958000415
+      }
+    },
+    "sa_fari_000379_blur.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.6041547499989974,
+      "stages": {
+        "detection": 0.6037420420034323,
+        "tracking_and_classification": 0.0004127079955651425
+      }
+    },
+    "sa_fari_000379_downscale.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.6407176670036279,
+      "stages": {
+        "detection": 0.640356875002908,
+        "tracking_and_classification": 0.00036079200071981177
+      }
+    },
+    "sa_fari_000379_occlusion.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.6922341250028694,
+      "stages": {
+        "detection": 0.6918353750006645,
+        "tracking_and_classification": 0.0003987500022049062
+      }
+    },
+    "kabr_21_01_2023_session_5-DJI_0206_002700.mp4": {
+      "species": "cow",
+      "is_empty": false,
+      "species_probability": 0.04470581142231822,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 8,
+      "det_max_per_frame": 8,
+      "track_count": 3,
+      "latency_seconds": 2.65480116699473,
+      "stages": {
+        "detection": 1.737226291996194,
+        "tracking_and_classification": 0.917574874998536
+      }
+    },
+    "kabr_20_01_2023_session_3-DJI_0145_001980.mp4": {
+      "species": "grevy's zebra",
+      "is_empty": false,
+      "species_probability": 0.02442001993767917,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 4,
+      "det_max_per_frame": 4,
+      "track_count": 3,
+      "latency_seconds": 2.3501437500017346,
+      "stages": {
+        "detection": 0.9444105840011616,
+        "tracking_and_classification": 1.405733166000573
+      }
+    },
+    "kabr_12_01_23-DJI_0006_005340.mp4": {
+      "species": "bird",
+      "is_empty": false,
+      "species_probability": 0.0047340658493340015,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 3,
+      "det_max_per_frame": 3,
+      "track_count": 3,
+      "latency_seconds": 1.8538109579967568,
+      "stages": {
+        "detection": 0.7513169169978937,
+        "tracking_and_classification": 1.102494040998863
+      }
+    },
+    "kabr_20_01_2023_session_3-DJI_0145_001080.mp4": {
+      "species": "grevy's zebra",
+      "is_empty": false,
+      "species_probability": 0.0557996351737529,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 5,
+      "det_max_per_frame": 5,
+      "track_count": 4,
+      "latency_seconds": 2.340373708997504,
+      "stages": {
+        "detection": 0.8166450419957982,
+        "tracking_and_classification": 1.5237286670017056
+      }
+    },
+    "kabr_12_01_23-DJI_0006_008040.mp4": {
+      "species": "bird",
+      "is_empty": false,
+      "species_probability": 0.0386440996080637,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 1.2583352910005488,
+      "stages": {
+        "detection": 0.7467050830018707,
+        "tracking_and_classification": 0.5116302079986781
+      }
+    },
+    "kabr_20_01_2023_session_3-DJI_0145_000360.mp4": {
+      "species": "grevy's zebra",
+      "is_empty": false,
+      "species_probability": 0.06457105783435206,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 5,
+      "det_max_per_frame": 5,
+      "track_count": 7,
+      "latency_seconds": 3.278820084000472,
+      "stages": {
+        "detection": 0.7521891249998589,
+        "tracking_and_classification": 2.526630959000613
+      }
+    },
+    "kabr_21_01_2023_session_5-DJI_0208_000000.mp4": {
+      "species": "cow",
+      "is_empty": false,
+      "species_probability": 0.03219473506323993,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 6,
+      "det_max_per_frame": 6,
+      "track_count": 7,
+      "latency_seconds": 3.0132303740028874,
+      "stages": {
+        "detection": 1.1948583330013207,
+        "tracking_and_classification": 1.8183720410015667
+      }
+    },
+    "kabr_20_01_2023_session_3-DJI_0145_000180.mp4": {
+      "species": "grevy's zebra",
+      "is_empty": false,
+      "species_probability": 0.057811348681570965,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 5,
+      "det_max_per_frame": 5,
+      "track_count": 5,
+      "latency_seconds": 2.654864498996176,
+      "stages": {
+        "detection": 0.7742863329985994,
+        "tracking_and_classification": 1.8805781659975764
+      }
+    },
+    "kabr_21_01_2023_session_5-DJI_0208_001980.mp4": {
+      "species": "cow",
+      "is_empty": false,
+      "species_probability": 0.07937875658411671,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 9,
+      "det_max_per_frame": 9,
+      "track_count": 16,
+      "latency_seconds": 6.0727839170067455,
+      "stages": {
+        "detection": 1.4616393340038485,
+        "tracking_and_classification": 4.611144583002897
+      }
+    },
+    "kabr_21_01_2023_session_5-DJI_0208_000360.mp4": {
+      "species": "cow",
+      "is_empty": false,
+      "species_probability": 0.03706633439287543,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 6,
+      "det_max_per_frame": 6,
+      "track_count": 5,
+      "latency_seconds": 3.294809790997533,
+      "stages": {
+        "detection": 1.2896802079994814,
+        "tracking_and_classification": 2.0051295829980518
+      }
+    },
+    "kabr_20_01_2023_session_3-DJI_0145_000000.mp4": {
+      "species": "grevy's zebra",
+      "is_empty": false,
+      "species_probability": 0.1029219180267925,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 4,
+      "det_max_per_frame": 4,
+      "track_count": 4,
+      "latency_seconds": 2.560659875991405,
+      "stages": {
+        "detection": 0.8557003339956282,
+        "tracking_and_classification": 1.7049595419957768
+      }
+    },
+    "kabr_21_01_2023_session_5-DJI_0208_001080.mp4": {
+      "species": "cow",
+      "is_empty": false,
+      "species_probability": 0.010957952793687581,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 4,
+      "det_max_per_frame": 4,
+      "track_count": 7,
+      "latency_seconds": 3.0975666669983184,
+      "stages": {
+        "detection": 0.8152819169990835,
+        "tracking_and_classification": 2.282284749999235
+      }
+    },
+    "kabr_12_01_23-DJI_0006_007140.mp4": {
+      "species": "bird",
+      "is_empty": false,
+      "species_probability": 0.015127229131758213,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 1.2928161250019912,
+      "stages": {
+        "detection": 0.7550929999997607,
+        "tracking_and_classification": 0.5377231250022305
+      }
+    },
+    "kabr_21_01_2023_session_5-DJI_0208_000180.mp4": {
+      "species": "cow",
+      "is_empty": false,
+      "species_probability": 0.05886866413056851,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 7,
+      "det_max_per_frame": 7,
+      "track_count": 6,
+      "latency_seconds": 3.0451521660070284,
+      "stages": {
+        "detection": 0.8982688750038506,
+        "tracking_and_classification": 2.146883291003178
+      }
+    },
+    "kabr_12_01_23-DJI_0006_006240.mp4": {
+      "species": "bird",
+      "is_empty": false,
+      "species_probability": 0.005831021025369409,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 1.5508772909961408,
+      "stages": {
+        "detection": 0.7336152909992961,
+        "tracking_and_classification": 0.8172619999968447
+      }
+    }
+  },
+  "taxonomy_coverage": {
+    "african elephant": 1,
+    "baird's tapir": 1,
+    "bird": 1,
+    "blue duiker": 1,
+    "capuchin monkey": 11,
+    "chimpanzee": 1,
+    "collared peccary": 1,
+    "common opossum": 1,
+    "cow": 1,
+    "crab-eating raccoon": 1,
+    "crested guan": 1,
+    "dog": 1,
+    "dove": 67,
+    "four-eyed opossum": 4,
+    "fox": 0,
+    "giant armadillo": 1,
+    "great curassow": 1,
+    "great tinamou, squirrel": 0,
+    "grevy's zebra": 1,
+    "iberian lynx": 1,
+    "jaguar": 1,
+    "jaguarundi": 1,
+    "kinkajou": 1,
+    "night monkey": 2,
+    "ninebanded armadillo": 1,
+    "northern tamandua": 1,
+    "ocelot": 1,
+    "olingo": 1,
+    "paca": 1,
+    "pacarana": 1,
+    "peccary": 2,
+    "peters's duiker": 1,
+    "porcupine": 0,
+    "puma": 1,
+    "rabbit": 0,
+    "red brocket deer": 1,
+    "red howler": 0,
+    "red river hog": 1,
+    "red-billed currasow": 0,
+    "reticulated giraffe": 0,
+    "saddleback tamarin ": 1,
+    "spider monkey": 3,
+    "spix's guan": 1,
+    "squirrel": 123,
+    "squirrel monkey": 3,
+    "tayra": 1,
+    "trumpeter": 7,
+    "white-lipped peccary": 1,
+    "white-nosed coati": 1,
+    "wild boar": 1,
+    "woolly opossum": 4
+  },
+  "device": "mps"
+}

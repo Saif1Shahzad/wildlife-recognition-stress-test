@@ -1,0 +1,81 @@
+{
+  "saved_prompt_runs": {
+    "baseline": {
+      "dev": {
+        "coverage": 94,
+        "expected": 94,
+        "parse_errors": 2,
+        "non_empty": 79,
+        "correct_labels": 24
+      },
+      "test": {
+        "coverage": 218,
+        "expected": 218,
+        "parse_errors": 1,
+        "non_empty": 183,
+        "correct_labels": 34
+      }
+    },
+    "p1": {
+      "dev": {
+        "coverage": 94,
+        "expected": 94,
+        "parse_errors": 0,
+        "non_empty": 79,
+        "correct_labels": 14
+      },
+      "test": {
+        "coverage": 0,
+        "expected": 218,
+        "parse_errors": 0,
+        "non_empty": 0,
+        "correct_labels": 0
+      }
+    },
+    "p2": {
+      "dev": {
+        "coverage": 94,
+        "expected": 94,
+        "parse_errors": 0,
+        "non_empty": 79,
+        "correct_labels": 17
+      },
+      "test": {
+        "coverage": 0,
+        "expected": 218,
+        "parse_errors": 0,
+        "non_empty": 0,
+        "correct_labels": 0
+      }
+    }
+  },
+  "normalized_labels": 51,
+  "label_aliases": 87,
+  "frame_check": {
+    "(768, 432)": 16,
+    "(768, 512)": 1,
+    "(768, 431)": 1
+  },
+  "strict_clean_stress": {
+    "clean": {
+      "n": 62,
+      "parent_videos": 62,
+      "speciesnet_correct": 29,
+      "qwen_correct": 16,
+      "paired_gain_ci95": [
+        0.0,
+        0.41818181818181815
+      ]
+    },
+    "stress": {
+      "n": 72,
+      "parent_videos": 18,
+      "speciesnet_correct": 29,
+      "qwen_correct": 10,
+      "paired_gain_ci95": [
+        0.09722222222222224,
+        0.4444444444444444
+      ]
+    }
+  }
+}

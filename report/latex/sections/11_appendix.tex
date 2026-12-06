@@ -1,0 +1,127 @@
+\section{Per-Subset Results on the Confirmatory Benchmark}
+\label{app:subsets}
+
+Table~\ref{tab:appsubsets} expands Table~\ref{tab:ablation} across the three
+measurable subsets of the 130-clip benchmark. The single aerial clip is
+omitted: with $n{=}1$ its accuracy column is $0$ or $100$ and carries no
+information. All values are read from
+\code{results/summary/public\_confirmatory\_summary.json}.
+
+\begin{table}[htbp]
+\centering
+\begin{threeparttable}
+\caption{Per-subset breakdown on the confirmatory benchmark. Accuracy is
+reported for the two animal subsets and rejection behaviour for the empty
+subset.}
+\label{tab:appsubsets}
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{\textbf{clean trap} ($n{=}39$)}
+& \multicolumn{2}{c}{\textbf{stress} ($n{=}60$)}
+& \multicolumn{3}{c}{\textbf{empty} ($n{=}30$)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-8}
+\textbf{ID} & Acc & MAE & Acc & MAE & E-F1 & recall & MAE \\
+\midrule
+\code{A0} plain      & 53.8\% & 1.08 & 41.7\% & 1.08 & \phantom{0}0.0\% & 0.00 & 1.27 \\
+\code{A0} \code{p1}  & 35.9\% & 1.08 & 20.0\% & 1.08 & 100.0\% & 1.00 & 1.27 \\
+\code{A0} \code{p2}  & 41.0\% & 1.08 & 23.3\% & 1.08 & \phantom{0}98.3\% & 0.97 & 1.27 \\
+\code{A2} BioCLIP    & 30.8\% & 0.28 & 11.7\% & 0.70 & \phantom{0}46.2\% & 0.30 & 0.90 \\
+\code{A3} SpeciesNet & \textbf{71.8\%} & 0.28 & \textbf{40.0\%} & 0.70 & \phantom{0}46.2\% & 0.30 & 0.90 \\
+\rowcolor{specgreen!8}
+\code{A3b} + gate    & \textbf{71.8\%} & \textbf{0.26} & \textbf{40.0\%} & 0.62 & \phantom{0}63.6\% & 0.47 & 0.60 \\
+\code{A4} + router   & 59.0\% & 0.28 & 35.0\% & 0.70 & \phantom{0}46.2\% & 0.30 & 0.90 \\
+\code{A5} + gate     & 59.0\% & \textbf{0.26} & 35.0\% & 0.62 & \phantom{0}63.6\% & 0.47 & 0.60 \\
+\code{A6} + SAHI/IR  & 56.4\% & 0.28 & 33.3\% & 0.72 & \phantom{0}60.5\% & 0.43 & 0.67 \\
+\code{A7} + merge    & 56.4\% & 0.28 & 30.0\% & 0.72 & \phantom{0}60.5\% & 0.43 & 0.67 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item Empty-subset recall is the share of the 30 confirmed empty clips
+correctly reported empty; empty-subset MAE is the mean predicted animal count
+on footage whose true count is zero. The three Qwen rows share a counting
+path and therefore a MAE column.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\section{Development-Split Prompt Behaviour}
+\label{app:dev}
+
+Table~\ref{tab:appdev} records the three prompts on all 94 development clips.
+These are the measurements that selected the plain prompt for the test-split
+comparison and that motivated the detector-first empty gate.
+
+\begin{table}[htbp]
+\centering
+\caption{Baseline prompts on the 94-clip development split (79 animal, 15
+empty). Source: \code{docs/failure\_analysis.md}.}
+\label{tab:appdev}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Prompt} & \textbf{Species acc} & \textbf{Empty F1} &
+\textbf{Empty subset F1} & \textbf{Animal clips rejected} & \textbf{Parse errors} \\
+\midrule
+\code{baseline} & 30.4\% & 0.000 & 0.000 & \phantom{0}0 / 79 \phantom{0}(0.0\%) & 2 \\
+\code{p1}       & 17.7\% & 0.318 & 0.966 & 59 / 79 (74.7\%) & 0 \\
+\code{p2}       & 21.5\% & 0.373 & 0.966 & 46 / 79 (58.2\%) & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Most Frequent Baseline Confusions}
+\label{app:confusions}
+
+Table~\ref{tab:appconf} lists the ten most frequent species confusions
+produced by the plain prompt on the 218-clip test split, from
+\code{docs/failure\_analysis\_test.md}. The pattern discussed in
+Section~\ref{sec:fail-clutter} is visible directly: small and medium arboreal
+mammals collapse onto \code{squirrel}, and distinct ungulates collapse onto
+the group label \code{peccary}.
+
+\begin{table}[htbp]
+\centering
+\caption{Ten most frequent plain-prompt confusions on the test split.}
+\label{tab:appconf}
+\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+\textbf{Ground truth} & \textbf{Predicted} & \textbf{Count} \\
+\midrule
+kinkajou              & squirrel          & 8 \\
+porcupine             & squirrel          & 7 \\
+baird's tapir         & peccary           & 6 \\
+white-lipped peccary  & peccary           & 5 \\
+saddleback tamarin    & squirrel monkey   & 5 \\
+common opossum        & squirrel          & 5 \\
+woolly opossum        & squirrel          & 5 \\
+collared peccary      & peccary           & 5 \\
+ninebanded armadillo  & giant armadillo   & 4 \\
+night monkey          & squirrel          & 4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Build Instructions}
+\label{app:build}
+
+The report compiles from \code{report/latex/} with a standard LaTeX
+distribution and no non-free packages:
+
+\begin{verbatim}
+py -3.12 make_figures.py   # rebuild figures from committed data
+latexmk -pdf main.tex      # or pdflatex, bibtex, pdflatex x2
+\end{verbatim}
+
+\noindent
+\code{make\_figures.py} requires \code{matplotlib}, \code{numpy} and
+\code{Pillow}. Vector figures are written as PDF; the three photographic
+figures are cropped from the committed failure and comparison galleries.
+Figures drawn from the confirmatory benchmark read
+\pcode{results/summary/public_confirmatory_summary.json} directly. Values
+from the 218-clip split are declared in the \code{AUDIT\_*} tables at the top
+of the script, each naming its source document; they can be recomputed from
+the committed per-clip predictions in \code{results/} by rescoring with
+\code{eval/metrics.py} against \code{data/ground\_truth.json} and the
+\code{test} split.

@@ -1,0 +1,64 @@
+prompt,actual,predicted,count
+baseline,kinkajou,squirrel,8
+baseline,porcupine,squirrel,7
+baseline,baird's tapir,peccary,6
+baseline,white-lipped peccary,peccary,5
+baseline,saddleback tamarin ,squirrel monkey,5
+baseline,common opossum,squirrel,5
+baseline,woolly opossum,squirrel,5
+baseline,collared peccary,peccary,5
+baseline,ninebanded armadillo,giant armadillo,4
+baseline,night monkey,squirrel,4
+baseline,trumpeter,spix's guan,4
+baseline,capuchin monkey,squirrel monkey,4
+baseline,red river hog,peccary,4
+baseline,spider monkey,squirrel monkey,4
+baseline,jaguar,ocelot,4
+baseline,peters's duiker,red brocket deer,4
+baseline,spix's guan,squirrel monkey,4
+baseline,chimpanzee,squirrel,4
+baseline,grevy's zebra,reticulated giraffe,4
+baseline,white-nosed coati,squirrel,3
+baseline,northern tamandua,squirrel monkey,3
+baseline,puma,ocelot,3
+baseline,spix's guan,crested guan,3
+baseline,crested guan,squirrel,3
+baseline,crab-eating raccoon,ocelot,2
+baseline,crested guan,bird,2
+baseline,puma,white-nosed coati,2
+baseline,grevy's zebra,african elephant,2
+baseline,red-billed currasow,great curassow,1
+baseline,olingo,squirrel monkey,1
+baseline,great curassow,bird,1
+baseline,red-billed currasow,crested guan,1
+baseline,"great tinamou, squirrel",spix's guan,1
+baseline,cow,peccary,1
+baseline,dove,bird,1
+baseline,ocelot,jaguarundi,1
+baseline,wild boar,porcupine,1
+baseline,baird's tapir,ocelot,1
+baseline,red brocket deer,squirrel,1
+baseline,squirrel monkey,squirrel,1
+baseline,paca,squirrel,1
+baseline,four-eyed opossum,squirrel,1
+baseline,capuchin monkey,squirrel,1
+baseline,dove,squirrel,1
+baseline,peccary,squirrel,1
+baseline,trumpeter,squirrel,1
+baseline,bird,squirrel,1
+baseline,olingo,squirrel,1
+baseline,white-nosed coati,peccary,1
+baseline,collared peccary,squirrel,1
+baseline,red howler,squirrel monkey,1
+baseline,northern tamandua,african elephant,1
+baseline,northern tamandua,squirrel,1
+baseline,spix's guan,squirrel,1
+baseline,baird's tapir,wild boar,1
+baseline,baird's tapir,squirrel,1
+baseline,baird's tapir,blue duiker,1
+baseline,baird's tapir,white-lipped peccary,1
+baseline,spider monkey,squirrel,1
+baseline,white-lipped peccary,white-nosed coati,1
+baseline,ninebanded armadillo,squirrel,1
+baseline,peters's duiker,blue duiker,1
+baseline,chimpanzee,squirrel monkey,1

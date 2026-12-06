@@ -1,0 +1,74 @@
+\section{Introduction and Problem Definition}
+\label{sec:intro}
+
+A single camera-trap grid can return hundreds of thousands of triggered
+sequences in a season, and ecologists reviewing them spend most of their effort
+on footage that turns out to be worthless. Wind moves a branch, a shadow
+crosses the sensor, the sun warms a rock, and the camera records three frames
+of nothing. The sequences that do contain an animal are rarely the clean
+side-on portraits that appear in classification benchmarks: a tapir walks
+through at four in the morning under monochrome infrared, a coati's tail
+disappears behind a trunk, a drone passes over a zebra herd from eighty metres
+and each animal covers forty pixels. Automating this review is an old goal in
+the literature~\citep{norouzzadeh2018automatically,tuia2022perspectives}, and
+the obstacle has never been the easy frames.
+
+Large vision-language models change the economics of the problem because they
+accept a species list as text. A site in Ecuador and a site in Kenya can share
+one model and differ only in the prompt, which removes the per-site retraining
+step that makes classical classifiers expensive to deploy. Recent work has
+pushed this idea directly at camera-trap video: Real-Wild-VLM prompts a large
+VLM over uniformly sampled frames with a closed label list and a structured
+\code{Label|Confidence} output grammar~\citep{deng2026realwildvlm}. The open
+question is not whether such a system produces plausible answers --- it does ---
+but whether the answers survive the conditions that dominate real archives.
+
+This project treats that question empirically. We take the Real-Wild-VLM
+recognition protocol and the detector-plus-tracker counting baseline used in
+SA-FARI-style evaluations~\citep{safari2025}, reproduce both locally, and then
+try hard to break them on footage chosen for difficulty. Three questions
+organise the work:
+
+\begin{enumerate}
+  \item How does a faithful local reproduction of the prompting baseline behave
+        across normal and degraded video, and does the published prompt design
+        hold up when the empty-clip rate is realistic?
+  \item Which specific mechanisms produce the errors --- is the problem the
+        model's taxonomic knowledge, the amount of background it is asked to
+        look at, the detector's threshold, the tracker, or the output grammar?
+  \item Does decomposing the task into detection, empty gating and specialist
+        classification repair those mechanisms, and what does the decomposition
+        cost?
+\end{enumerate}
+
+Answering the second question honestly turned out to matter more than we
+expected. A single accuracy number hides the fact that the baseline and its
+rejection-prompted variants fail in opposite directions, and that the detector
+and the classifier fail on disjoint sets of clips. Most of
+Section~\ref{sec:failure} is an attempt to separate those effects before
+proposing anything.
+
+The third question forced a methodological correction partway through. Our
+first round of improved-pipeline results reused the same 218-clip holdout that
+had already guided several earlier decisions, which makes those numbers
+exploratory rather than confirmatory. Rather than quietly present them as a
+clean comparison, we assembled a second benchmark from disjoint public footage,
+froze every hyperparameter beforehand, and ran the complete ablation ladder on
+it. Both sets of results appear in Section~\ref{sec:experiments}, labelled for
+what they are. The confirmatory run is also where three of our own five repair
+modules turned out not to earn their place.
+
+\paragraph{Contributions.}
+We reproduce the assigned baseline locally, including both the recognition and
+counting paths, and document every deviation forced by hardware or by elided
+detail in the source description (Section~\ref{sec:baseline}, with the four
+that proved unavoidable itemised in Section~\ref{sec:deviations}). We assemble a
+312-clip stress benchmark with grouped splits and publish its curation defects
+rather than silently repairing them (Section~\ref{sec:dataset}). We isolate
+five failure mechanisms with per-category measurements and visual evidence
+(Section~\ref{sec:failure}). We implement a detector-first pipeline plus five
+targeted modules, each motivated by one measured failure
+(Section~\ref{sec:proposed}). Finally, we evaluate ten system configurations
+with paired, source-grouped bootstrap intervals on a disjoint public benchmark,
+and report which interventions survive that test and which do not
+(Section~\ref{sec:experiments}).

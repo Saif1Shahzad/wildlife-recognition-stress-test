@@ -1,0 +1,3282 @@
+{
+  "signature": "5229d93d0de2a24663ef62d62e6886dc9394daae46632f4e2be32b1e6d1a91d4",
+  "ceiling": 1.01,
+  "clips": {
+    "sa_fari_000640.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "ninebanded armadillo",
+            "giant armadillo",
+            "crab-eating raccoon"
+          ],
+          "probabilities": [
+            0.6109792590141296,
+            0.1234569102525711,
+            0.06337852776050568
+          ],
+          "qwen": {
+            "species": "giant armadillo",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 0.7324447909995797
+        }
+      ],
+      "animal_count": 1,
+      "is_empty": false,
+      "specialist_seconds": 6.373654834002082
+    },
+    "sa_fari_000150.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "white-nosed coati",
+            "capuchin monkey",
+            "squirrel monkey"
+          ],
+          "probabilities": [
+            0.8694857358932495,
+            0.04865327104926109,
+            0.03704142943024635
+          ],
+          "qwen": {
+            "species": "white-nosed coati",
+            "parse_error": false
+          },
+          "raw": "A",
+          "seconds": 1.5509540419952828
+        }
+      ],
+      "animal_count": 1,
+      "is_empty": false,
+      "specialist_seconds": 3.514567917001841
+    },
+    "sa_fari_000536.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "crested guan",
+            "red-billed currasow",
+            "squirrel monkey"
+          ],
+          "probabilities": [
+            0.6304332613945007,
+            0.2513173818588257,
+            0.06113211438059807
+          ],
+          "qwen": {
+            "species": "crested guan",
+            "parse_error": false
+          },
+          "raw": "A",
+          "seconds": 2.060042915996746
+        },
+        {
+          "candidates": [
+            "red-billed currasow",
+            "crested guan",
+            "olingo"
+          ],
+          "probabilities": [
+            0.832107424736023,
+            0.15454527735710144,
+            0.00413821404799819
+          ],
+          "qwen": {
+            "species": "crested guan",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 1.5754421249948791
+        }
+      ],
+      "animal_count": 2,
+      "is_empty": false,
+      "specialist_seconds": 2.7762279589951504
+    },
+    "sa_fari_000467.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "squirrel monkey",
+            "crab-eating raccoon",
+            "great tinamou, squirrel"
+          ],
+          "probabilities": [
+            0.35711702704429626,
+            0.31500697135925293,
+            0.13270266354084015
+          ],
+          "qwen": {
+            "species": "crab-eating raccoon",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 1.839522999995097
+        }
+      ],
+      "animal_count": 1,
+      "is_empty": false,
+      "specialist_seconds": 6.212339625999448
+    },
+    "sa_fari_000261.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "blue duiker",
+            "peters's duiker",
+            "baird's tapir"
+          ],
+          "probabilities": [
+            0.45857876539230347,
+            0.3040432035923004,
+            0.08386564999818802
+          ],
+          "qwen": {
+            "species": "peters's duiker",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 2.182619375002105
+        }
+      ],
+      "animal_count": 1,
+      "is_empty": false,
+      "specialist_seconds": 3.6530131660038023
+    },
+    "sa_fari_000005.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "jaguar",
+            "jaguarundi",
+            "puma"
+          ],
+          "probabilities": [
+            0.8856990337371826,
+            0.034435153007507324,
+            0.030295507982373238
+          ],
+          "qwen": {
+            "species": "jaguarundi",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 1.5412996249942807
+        },
+        {
+          "candidates": [
+            "red howler",
+            "crab-eating raccoon",
+            "spider monkey"
+          ],
+          "probabilities": [
+            0.7065015435218811,
+            0.13006596267223358,
+            0.02983100153505802
+          ],
+          "qwen": {
+            "species": "crab-eating raccoon",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 1.0487208329941495
+        }
+      ],
+      "animal_count": 1,
+      "is_empty": false,
+      "specialist_seconds": 2.612191708001774
+    },
+    "sa_fari_000487.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "squirrel monkey",
+            "crab-eating raccoon",
+            "rabbit"
+          ],
+          "probabilities": [
+            0.43112674355506897,
+            0.3346655070781708,
+            0.17887715995311737
+          ],
+          "qwen": {
+            "species": "rabbit",
+            "parse_error": false
+          },
+          "raw": "C",
+          "seconds": 1.3052188329966157
+        }
+      ],
+      "animal_count": 1,
+      "is_empty": false,
+      "specialist_seconds": 3.861725374998059
+    },
+    "sa_fari_000171.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "wild boar",
+            "cow",
+            "collared peccary"
+          ],
+          "probabilities": [
+            0.6102544069290161,
+            0.18538275361061096,
+            0.07192826271057129
+          ],
+          "qwen": {
+            "species": "wild boar",
+            "parse_error": false
+          },
+          "raw": "A",
+          "seconds": 2.0554811660040286
+        },
+        {
+          "candidates": [
+            "african elephant",
+            "wild boar",
+            "northern tamandua"
+          ],
+          "probabilities": [
+            0.616390585899353,
+            0.12255555391311646,
+            0.06952737271785736
+          ],
+          "qwen": {
+            "species": "african elephant",
+            "parse_error": false
+          },
+          "raw": "A",
+          "seconds": 2.2183626670012018
+        },
+        {
+          "candidates": [
+            "african elephant",
+            "wild boar",
+            "dog"
+          ],
+          "probabilities": [
+            0.5867587924003601,
+            0.20503342151641846,
+            0.08968927711248398
+          ],
+          "qwen": {
+            "species": "african elephant",
+            "parse_error": false
+          },
+          "raw": "A",
+          "seconds": 1.6304139999992913
+        },
+        {
+          "candidates": [
+            "african elephant",
+            "northern tamandua",
+            "cow"
+          ],
+          "probabilities": [
+            0.3006593883037567,
+            0.2501241862773895,
+            0.13021649420261383
+          ],
+          "qwen": {
+            "species": "african elephant",
+            "parse_error": false
+          },
+          "raw": "A",
+          "seconds": 2.0481980409967946
+        }
+      ],
+      "animal_count": 3,
+      "is_empty": false,
+      "specialist_seconds": 2.297343998998258
+    },
+    "sa_fari_000402.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "squirrel monkey",
+            "white-nosed coati",
+            "crab-eating raccoon"
+          ],
+          "probabilities": [
+            0.5840708017349243,
+            0.17720799148082733,
+            0.14317171275615692
+          ],
+          "qwen": {
+            "species": "white-nosed coati",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 2.6545494579986553
+        }
+      ],
+      "animal_count": 1,
+      "is_empty": false,
+      "specialist_seconds": 2.605170166007156
+    },
+    "sa_fari_000296.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "red-billed currasow",
+            "great curassow",
+            "crested guan"
+          ],
+          "probabilities": [
+            0.5171249508857727,
+            0.39832282066345215,
+            0.07418863475322723
+          ],
+          "qwen": {
+            "species": "crested guan",
+            "parse_error": false
+          },
+          "raw": "C",
+          "seconds": 2.0557266660034657
+        },
+        {
+          "candidates": [
+            "great curassow",
+            "squirrel monkey",
+            "olingo"
+          ],
+          "probabilities": [
+            0.48394834995269775,
+            0.18365390598773956,
+            0.12090621143579483
+          ],
+          "qwen": {
+            "species": "great curassow",
+            "parse_error": false
+          },
+          "raw": "A",
+          "seconds": 1.0942665830007172
+        },
+        {
+          "candidates": [
+            "crested guan",
+            "great curassow",
+            "red-billed currasow"
+          ],
+          "probabilities": [
+            0.7277055382728577,
+            0.11786635965108871,
+            0.04114809259772301
+          ],
+          "qwen": {
+            "species": "great curassow",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 0.7131810830032919
+        },
+        {
+          "candidates": [
+            "chimpanzee",
+            "great tinamou, squirrel",
+            "red howler"
+          ],
+          "probabilities": [
+            0.5924389362335205,
+            0.3055042028427124,
+            0.016342509537935257
+          ],
+          "qwen": {
+            "species": "great tinamou, squirrel",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 0.8731520420042216
+        }
+      ],
+      "animal_count": 2,
+      "is_empty": false,
+      "specialist_seconds": 3.5896490419982
+    },
+    "sa_fari_000752.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "night monkey",
+            "great tinamou, squirrel",
+            "olingo"
+          ],
+          "probabilities": [
+            0.9694705009460449,
+            0.01212485320866108,
+            0.011296347714960575
+          ],
+          "qwen": {
+            "species": "olingo",
+            "parse_error": false
+          },
+          "raw": "C",
+          "seconds": 1.9240169999975478
+        }
+      ],
+      "animal_count": 1,
+      "is_empty": false,
+      "specialist_seconds": 3.5868143740008236
+    },
+    "sa_fari_000615.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "squirrel monkey",
+            "wild boar",
+            "trumpeter"
+          ],
+          "probabilities": [
+            0.429397314786911,
+            0.23323626816272736,
+            0.07235872745513916
+          ],
+          "qwen": {
+            "species": "wild boar",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 1.0501650419973885
+        }
+      ],
+      "animal_count": 1,
+      "is_empty": false,
+      "specialist_seconds": 3.7521977500036883
+    },
+    "sa_fari_000369.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "white-nosed coati",
+            "capuchin monkey",
+            "squirrel monkey"
+          ],
+          "probabilities": [
+            0.9975337982177734,
+            0.0021757250651717186,
+            9.346031583845615e-05
+          ],
+          "qwen": {
+            "species": "white-nosed coati",
+            "parse_error": false
+          },
+          "raw": "A",
+          "seconds": 2.5685688750018016
+        },
+        {
+          "candidates": [
+            "squirrel monkey",
+            "spider monkey",
+            "squirrel"
+          ],
+          "probabilities": [
+            0.8446124792098999,
+            0.0952916294336319,
+            0.015162037685513496
+          ],
+          "qwen": {
+            "species": "squirrel",
+            "parse_error": false
+          },
+          "raw": "C",
+          "seconds": 1.7112973749972298
+        }
+      ],
+      "animal_count": 2,
+      "is_empty": false,
+      "specialist_seconds": 7.556652125997061
+    },
+    "sa_fari_000367.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "crab-eating raccoon",
+            "squirrel monkey",
+            "olingo"
+          ],
+          "probabilities": [
+            0.3625238239765167,
+            0.1500762552022934,
+            0.14904671907424927
+          ],
+          "qwen": {
+            "species": "olingo",
+            "parse_error": false
+          },
+          "raw": "C",
+          "seconds": 1.100475875005941
+        }
+      ],
+      "animal_count": 1,
+      "is_empty": false,
+      "specialist_seconds": 3.5996698740018473
+    },
+    "sa_fari_000233.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "squirrel monkey",
+            "spider monkey",
+            "night monkey"
+          ],
+          "probabilities": [
+            0.8421144485473633,
+            0.07017309963703156,
+            0.05980142951011658
+          ],
+          "qwen": {
+            "species": "night monkey",
+            "parse_error": false
+          },
+          "raw": "C",
+          "seconds": 2.0588992499979213
+        }
+      ],
+      "animal_count": 1,
+      "is_empty": false,
+      "specialist_seconds": 3.2913358750010957
+    },
+    "sa_fari_000611.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "crab-eating raccoon",
+            "white-nosed coati",
+            "wild boar"
+          ],
+          "probabilities": [
+            0.7249122858047485,
+            0.14400982856750488,
+            0.05031786486506462
+          ],
+          "qwen": {
+            "species": "wild boar",
+            "parse_error": false
+          },
+          "raw": "C",
+          "seconds": 0.8642442080017645
+        }
+      ],
+      "animal_count": 2,
+      "is_empty": false,
+      "specialist_seconds": 3.34620387499308
+    },
+    "sa_fari_000046.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "blue duiker",
+            "red brocket deer",
+            "peters's duiker"
+          ],
+          "probabilities": [
+            0.5093433856964111,
+            0.48853006958961487,
+            0.0013593094190582633
+          ],
+          "qwen": {
+            "species": "peters's duiker",
+            "parse_error": false
+          },
+          "raw": "C",
+          "seconds": 0.9774382500036154
+        },
+        {
+          "candidates": [
+            "blue duiker",
+            "squirrel monkey",
+            "red brocket deer"
+          ],
+          "probabilities": [
+            0.5922592878341675,
+            0.29792171716690063,
+            0.04274534434080124
+          ],
+          "qwen": {
+            "species": "red brocket deer",
+            "parse_error": false
+          },
+          "raw": "C",
+          "seconds": 1.1304970420023892
+        },
+        {
+          "candidates": [
+            "blue duiker",
+            "red brocket deer",
+            "baird's tapir"
+          ],
+          "probabilities": [
+            0.558606743812561,
+            0.4315207898616791,
+            0.002795661799609661
+          ],
+          "qwen": {
+            "species": "red brocket deer",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 1.8342043750017183
+        },
+        {
+          "candidates": [
+            "squirrel monkey",
+            "blue duiker",
+            "peters's duiker"
+          ],
+          "probabilities": [
+            0.6653250455856323,
+            0.2577085494995117,
+            0.05697611719369888
+          ],
+          "qwen": {
+            "species": "blue duiker",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 0.7659288330032723
+        },
+        {
+          "candidates": [
+            "squirrel monkey",
+            "rabbit",
+            "dog"
+          ],
+          "probabilities": [
+            0.20785023272037506,
+            0.1867506206035614,
+            0.10923837870359421
+          ],
+          "qwen": {
+            "species": "rabbit",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 0.987431583002035
+        }
+      ],
+      "animal_count": 3,
+      "is_empty": false,
+      "specialist_seconds": 1.8203583340036857
+    },
+    "sa_fari_000079.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "crab-eating raccoon",
+            "reticulated giraffe",
+            "squirrel"
+          ],
+          "probabilities": [
+            0.479349285364151,
+            0.11238265782594681,
+            0.07882612943649292
+          ],
+          "qwen": {
+            "species": "crab-eating raccoon",
+            "parse_error": false
+          },
+          "raw": "A",
+          "seconds": 1.0295046660030494
+        },
+        {
+          "candidates": [
+            "crested guan",
+            "blue duiker",
+            "red-billed currasow"
+          ],
+          "probabilities": [
+            0.4951402246952057,
+            0.19574019312858582,
+            0.18568582832813263
+          ],
+          "qwen": {
+            "species": "red-billed currasow",
+            "parse_error": false
+          },
+          "raw": "C",
+          "seconds": 0.9466227920056554
+        },
+        {
+          "candidates": [
+            "collared peccary",
+            "crab-eating raccoon",
+            "cow"
+          ],
+          "probabilities": [
+            0.24714112281799316,
+            0.23089249432086945,
+            0.09811677038669586
+          ],
+          "qwen": {
+            "species": "crab-eating raccoon",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 0.9895492499999818
+        },
+        {
+          "candidates": [
+            "red-billed currasow",
+            "crab-eating raccoon",
+            "cow"
+          ],
+          "probabilities": [
+            0.7158649563789368,
+            0.04861237481236458,
+            0.042718593031167984
+          ],
+          "qwen": {
+            "species": "crab-eating raccoon",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 0.8397140000015497
+        }
+      ],
+      "animal_count": 4,
+      "is_empty": false,
+      "specialist_seconds": 3.1421679590021085
+    },
+    "sa_fari_000258.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "red-billed currasow",
+            "blue duiker",
+            "great curassow"
+          ],
+          "probabilities": [
+            0.6984872817993164,
+            0.20138873159885406,
+            0.04604281112551689
+          ],
+          "qwen": {
+            "species": "great curassow",
+            "parse_error": false
+          },
+          "raw": "C",
+          "seconds": 2.152050083001086
+        },
+        {
+          "candidates": [
+            "crab-eating raccoon",
+            "chimpanzee",
+            "dog"
+          ],
+          "probabilities": [
+            0.6359922885894775,
+            0.10672497004270554,
+            0.06334579735994339
+          ],
+          "qwen": {
+            "species": "crab-eating raccoon",
+            "parse_error": false
+          },
+          "raw": "A",
+          "seconds": 0.9002840419998392
+        },
+        {
+          "candidates": [
+            "crab-eating raccoon",
+            "wild boar",
+            "cow"
+          ],
+          "probabilities": [
+            0.5810209512710571,
+            0.283342570066452,
+            0.05845978111028671
+          ],
+          "qwen": {
+            "species": "wild boar",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 0.7885202909965301
+        },
+        {
+          "candidates": [
+            "collared peccary",
+            "red-billed currasow",
+            "crested guan"
+          ],
+          "probabilities": [
+            0.28042906522750854,
+            0.26351675391197205,
+            0.25038108229637146
+          ],
+          "qwen": {
+            "species": "red-billed currasow",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 1.1986656250010128
+        },
+        {
+          "candidates": [
+            "crab-eating raccoon",
+            "jaguar",
+            "wild boar"
+          ],
+          "probabilities": [
+            0.1889009028673172,
+            0.14938095211982727,
+            0.09398959577083588
+          ],
+          "qwen": {
+            "species": "crab-eating raccoon",
+            "parse_error": false
+          },
+          "raw": "A",
+          "seconds": 0.6400027499985299
+        }
+      ],
+      "animal_count": 2,
+      "is_empty": false,
+      "specialist_seconds": 3.521020125001087
+    },
+    "sa_fari_000603.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "rabbit",
+            "puma",
+            "fox"
+          ],
+          "probabilities": [
+            0.2888872027397156,
+            0.15215185284614563,
+            0.0930774137377739
+          ],
+          "qwen": {
+            "species": "fox",
+            "parse_error": false
+          },
+          "raw": "C",
+          "seconds": 0.7743357079962152
+        }
+      ],
+      "animal_count": 2,
+      "is_empty": false,
+      "specialist_seconds": 4.564804500005266
+    },
+    "sa_fari_000790.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "white-nosed coati",
+            "dove",
+            "crab-eating raccoon"
+          ],
+          "probabilities": [
+            0.32464104890823364,
+            0.14774516224861145,
+            0.11869356036186218
+          ],
+          "qwen": {
+            "species": "crab-eating raccoon",
+            "parse_error": false
+          },
+          "raw": "C",
+          "seconds": 1.1604257080034586
+        }
+      ],
+      "animal_count": 1,
+      "is_empty": false,
+      "specialist_seconds": 7.267659458997514
+    },
+    "sa_fari_000618.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "dove",
+            "crab-eating raccoon",
+            "fox"
+          ],
+          "probabilities": [
+            0.23098209500312805,
+            0.12775738537311554,
+            0.11206330358982086
+          ],
+          "qwen": {
+            "species": "crab-eating raccoon",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 0.7971190839962219
+        },
+        {
+          "candidates": [
+            "crab-eating raccoon",
+            "white-nosed coati",
+            "squirrel"
+          ],
+          "probabilities": [
+            0.7755926847457886,
+            0.1194285899400711,
+            0.05214390531182289
+          ],
+          "qwen": {
+            "species": "white-nosed coati",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 1.010563000003458
+        }
+      ],
+      "animal_count": 2,
+      "is_empty": false,
+      "specialist_seconds": 1.7456510410011106
+    },
+    "sa_fari_000448.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "great tinamou, squirrel",
+            "olingo",
+            "crested guan"
+          ],
+          "probabilities": [
+            0.4537295401096344,
+            0.19392402470111847,
+            0.13613976538181305
+          ],
+          "qwen": {
+            "species": "olingo",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 0.9527499159958097
+        }
+      ],
+      "animal_count": 1,
+      "is_empty": false,
+      "specialist_seconds": 2.114993458995741
+    },
+    "sa_fari_000035.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "white-nosed coati",
+            "squirrel monkey",
+            "tayra"
+          ],
+          "probabilities": [
+            0.7688978314399719,
+            0.10919351875782013,
+            0.02472510002553463
+          ],
+          "qwen": {
+            "species": "white-nosed coati",
+            "parse_error": false
+          },
+          "raw": "A",
+          "seconds": 2.0501517909942777
+        },
+        {
+          "candidates": [
+            "white-nosed coati",
+            "red howler",
+            "squirrel monkey"
+          ],
+          "probabilities": [
+            0.26228639483451843,
+            0.23837493360042572,
+            0.16084569692611694
+          ],
+          "qwen": {
+            "species": "white-nosed coati",
+            "parse_error": false
+          },
+          "raw": "A",
+          "seconds": 2.5932078330006334
+        },
+        {
+          "candidates": [
+            "white-nosed coati",
+            "squirrel monkey",
+            "tayra"
+          ],
+          "probabilities": [
+            0.46663299202919006,
+            0.16466481983661652,
+            0.15849509835243225
+          ],
+          "qwen": {
+            "species": "white-nosed coati",
+            "parse_error": false
+          },
+          "raw": "A",
+          "seconds": 2.305006290996971
+        },
+        {
+          "candidates": [
+            "white-nosed coati",
+            "northern tamandua",
+            "red howler"
+          ],
+          "probabilities": [
+            0.9705533981323242,
+            0.023939400911331177,
+            0.001414729282259941
+          ],
+          "qwen": {
+            "species": "northern tamandua",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 2.5365286669984926
+        }
+      ],
+      "animal_count": 5,
+      "is_empty": false,
+      "specialist_seconds": 3.9689247090027493
+    },
+    "sa_fari_000468.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "white-nosed coati",
+            "collared peccary",
+            "blue duiker"
+          ],
+          "probabilities": [
+            0.34626632928848267,
+            0.16112864017486572,
+            0.143643319606781
+          ],
+          "qwen": {
+            "species": "collared peccary",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 2.0025827499994193
+        },
+        {
+          "candidates": [
+            "northern tamandua",
+            "white-nosed coati",
+            "blue duiker"
+          ],
+          "probabilities": [
+            0.7792680859565735,
+            0.159104585647583,
+            0.0149912741035223
+          ],
+          "qwen": {
+            "species": "northern tamandua",
+            "parse_error": false
+          },
+          "raw": "A",
+          "seconds": 2.1654460420031683
+        },
+        {
+          "candidates": [
+            "white-nosed coati",
+            "night monkey",
+            "red-billed currasow"
+          ],
+          "probabilities": [
+            0.39135149121284485,
+            0.13518056273460388,
+            0.10171083360910416
+          ],
+          "qwen": {
+            "species": "red-billed currasow",
+            "parse_error": false
+          },
+          "raw": "C",
+          "seconds": 1.846723832997668
+        },
+        {
+          "candidates": [
+            "white-nosed coati",
+            "squirrel",
+            "squirrel monkey"
+          ],
+          "probabilities": [
+            0.29901322722435,
+            0.16013026237487793,
+            0.12889878451824188
+          ],
+          "qwen": {
+            "species": "white-nosed coati",
+            "parse_error": false
+          },
+          "raw": "A",
+          "seconds": 1.2376014580004266
+        }
+      ],
+      "animal_count": 3,
+      "is_empty": false,
+      "specialist_seconds": 7.3552350840000145
+    },
+    "sa_fari_000041.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "wild boar",
+            "puma",
+            "cow"
+          ],
+          "probabilities": [
+            0.18794135749340057,
+            0.12426277995109558,
+            0.09272060543298721
+          ],
+          "qwen": {
+            "species": "wild boar",
+            "parse_error": false
+          },
+          "raw": "A",
+          "seconds": 2.2456173340033274
+        },
+        {
+          "candidates": [
+            "fox",
+            "bird",
+            "dove"
+          ],
+          "probabilities": [
+            0.2255675494670868,
+            0.1393890380859375,
+            0.10414831340312958
+          ],
+          "qwen": {
+            "species": "fox",
+            "parse_error": false
+          },
+          "raw": "A",
+          "seconds": 2.178288833005354
+        }
+      ],
+      "animal_count": 2,
+      "is_empty": false,
+      "specialist_seconds": 2.0141833330017107
+    },
+    "sa_fari_000024.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "blue duiker",
+            "squirrel monkey",
+            "wild boar"
+          ],
+          "probabilities": [
+            0.8817810416221619,
+            0.043780624866485596,
+            0.015348936431109905
+          ],
+          "qwen": {
+            "species": "blue duiker",
+            "parse_error": false
+          },
+          "raw": "A",
+          "seconds": 0.6503649579972262
+        },
+        {
+          "candidates": [
+            "squirrel",
+            "dog",
+            "fox"
+          ],
+          "probabilities": [
+            0.44886893033981323,
+            0.2693479061126709,
+            0.0704137310385704
+          ],
+          "qwen": {
+            "species": "fox",
+            "parse_error": false
+          },
+          "raw": "C",
+          "seconds": 0.7827802920000977
+        }
+      ],
+      "animal_count": 2,
+      "is_empty": false,
+      "specialist_seconds": 1.7169041260021913
+    },
+    "sa_fari_000805.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "red river hog",
+            "jaguar",
+            "puma"
+          ],
+          "probabilities": [
+            0.7835143804550171,
+            0.06075997278094292,
+            0.044409219175577164
+          ],
+          "qwen": {
+            "species": "red river hog",
+            "parse_error": false
+          },
+          "raw": "A",
+          "seconds": 0.9864540420021513
+        },
+        {
+          "candidates": [
+            "wild boar",
+            "cow",
+            "squirrel"
+          ],
+          "probabilities": [
+            0.36233755946159363,
+            0.11881361901760101,
+            0.06322715431451797
+          ],
+          "qwen": {
+            "species": "wild boar",
+            "parse_error": false
+          },
+          "raw": "A",
+          "seconds": 0.7930919170030393
+        }
+      ],
+      "animal_count": 1,
+      "is_empty": false,
+      "specialist_seconds": 1.2140553329991235
+    },
+    "sa_fari_000160.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "white-nosed coati",
+            "squirrel monkey",
+            "puma"
+          ],
+          "probabilities": [
+            0.4086757302284241,
+            0.17134544253349304,
+            0.1067434772849083
+          ],
+          "qwen": {
+            "species": "white-nosed coati",
+            "parse_error": false
+          },
+          "raw": "A",
+          "seconds": 2.709950457996456
+        }
+      ],
+      "animal_count": 2,
+      "is_empty": false,
+      "specialist_seconds": 7.107622208000976
+    },
+    "sa_fari_000542.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "crab-eating raccoon",
+            "wild boar",
+            "fox"
+          ],
+          "probabilities": [
+            0.2881626486778259,
+            0.20008507370948792,
+            0.0962853729724884
+          ],
+          "qwen": {
+            "species": "wild boar",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 1.0945246669944027
+        }
+      ],
+      "animal_count": 1,
+      "is_empty": false,
+      "specialist_seconds": 3.504238458997861
+    },
+    "sa_fari_000285.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "crab-eating raccoon",
+            "red brocket deer",
+            "white-nosed coati"
+          ],
+          "probabilities": [
+            0.524141788482666,
+            0.2056334912776947,
+            0.06644268333911896
+          ],
+          "qwen": {
+            "species": "red brocket deer",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 2.690674792000209
+        }
+      ],
+      "animal_count": 1,
+      "is_empty": false,
+      "specialist_seconds": 3.4653747500015015
+    },
+    "sa_fari_000480.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "white-nosed coati",
+            "squirrel",
+            "great tinamou, squirrel"
+          ],
+          "probabilities": [
+            0.4557057321071625,
+            0.18399286270141602,
+            0.12030524015426636
+          ],
+          "qwen": {
+            "species": "squirrel",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 1.7434744169950136
+        },
+        {
+          "candidates": [
+            "white-nosed coati",
+            "capuchin monkey",
+            "squirrel monkey"
+          ],
+          "probabilities": [
+            0.8854221701622009,
+            0.039843156933784485,
+            0.01637614518404007
+          ],
+          "qwen": {
+            "species": "squirrel monkey",
+            "parse_error": false
+          },
+          "raw": "C",
+          "seconds": 1.856486542004859
+        }
+      ],
+      "animal_count": 3,
+      "is_empty": false,
+      "specialist_seconds": 4.3845434579961875
+    },
+    "sa_fari_000252.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "squirrel",
+            "olingo",
+            "rabbit"
+          ],
+          "probabilities": [
+            0.34079939126968384,
+            0.1018725335597992,
+            0.09298605471849442
+          ],
+          "qwen": {
+            "species": "olingo",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 1.6250927089931793
+        }
+      ],
+      "animal_count": 2,
+      "is_empty": false,
+      "specialist_seconds": 3.751997166004003
+    },
+    "sa_fari_000235.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "wild boar",
+            "dog",
+            "trumpeter"
+          ],
+          "probabilities": [
+            0.2503054738044739,
+            0.10580804944038391,
+            0.09054162353277206
+          ],
+          "qwen": {
+            "species": "wild boar",
+            "parse_error": false
+          },
+          "raw": "A",
+          "seconds": 1.1353177080018213
+        }
+      ],
+      "animal_count": 1,
+      "is_empty": false,
+      "specialist_seconds": 3.1789446250040783
+    },
+    "sa_fari_000447.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "peters's duiker",
+            "red river hog",
+            "blue duiker"
+          ],
+          "probabilities": [
+            0.5783721804618835,
+            0.270671546459198,
+            0.07274924218654633
+          ],
+          "qwen": {
+            "species": "red river hog",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 2.5321852499982924
+        }
+      ],
+      "animal_count": 1,
+      "is_empty": false,
+      "specialist_seconds": 3.4909067090047756
+    },
+    "sa_fari_000620.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "red-billed currasow",
+            "white-nosed coati",
+            "crab-eating raccoon"
+          ],
+          "probabilities": [
+            0.5401073694229126,
+            0.12302132695913315,
+            0.05437951162457466
+          ],
+          "qwen": {
+            "species": "red-billed currasow",
+            "parse_error": false
+          },
+          "raw": "A",
+          "seconds": 1.8251635420019738
+        }
+      ],
+      "animal_count": 2,
+      "is_empty": false,
+      "specialist_seconds": 2.3677556669972546
+    },
+    "caltech_6f18b44a-5567-11e8-b0ee-dca9047ef277.mp4": {
+      "tracks": [],
+      "animal_count": 0,
+      "is_empty": true,
+      "specialist_seconds": 1.5720265409981948
+    },
+    "caltech_701ae4cf-5567-11e8-ba31-dca9047ef277.mp4": {
+      "tracks": [],
+      "animal_count": 0,
+      "is_empty": true,
+      "specialist_seconds": 0.5891603750023933
+    },
+    "caltech_6f00a275-5567-11e8-8960-dca9047ef277.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "dog",
+            "fox",
+            "cow"
+          ],
+          "probabilities": [
+            0.28947386145591736,
+            0.19025534391403198,
+            0.11515959352254868
+          ],
+          "qwen": {
+            "species": "fox",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 0.6238139169945498
+        }
+      ],
+      "animal_count": 2,
+      "is_empty": false,
+      "specialist_seconds": 0.9064342080055212
+    },
+    "caltech_7011cde3-5567-11e8-b734-dca9047ef277.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "fox",
+            "rabbit",
+            "bird"
+          ],
+          "probabilities": [
+            0.28721487522125244,
+            0.28082340955734253,
+            0.19141994416713715
+          ],
+          "qwen": {
+            "species": "bird",
+            "parse_error": false
+          },
+          "raw": "C",
+          "seconds": 2.0804058329958934
+        }
+      ],
+      "animal_count": 1,
+      "is_empty": false,
+      "specialist_seconds": 0.7610026670045045
+    },
+    "caltech_6efed34a-5567-11e8-8d30-dca9047ef277.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "crab-eating raccoon",
+            "rabbit",
+            "wild boar"
+          ],
+          "probabilities": [
+            0.6130620241165161,
+            0.172525092959404,
+            0.047332458198070526
+          ],
+          "qwen": {
+            "species": "rabbit",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 1.0697498329973314
+        }
+      ],
+      "animal_count": 1,
+      "is_empty": false,
+      "specialist_seconds": 1.0078754579953966
+    },
+    "caltech_6f198468-5567-11e8-9bec-dca9047ef277.mp4": {
+      "tracks": [],
+      "animal_count": 0,
+      "is_empty": true,
+      "specialist_seconds": 0.615887208005006
+    },
+    "caltech_6f1b9085-5567-11e8-bad6-dca9047ef277.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "cow",
+            "rabbit",
+            "fox"
+          ],
+          "probabilities": [
+            0.19517818093299866,
+            0.13885048031806946,
+            0.11243318021297455
+          ],
+          "qwen": {
+            "species": "fox",
+            "parse_error": false
+          },
+          "raw": "C",
+          "seconds": 0.621003041997028
+        }
+      ],
+      "animal_count": 1,
+      "is_empty": false,
+      "specialist_seconds": 0.73164762399756
+    },
+    "caltech_701989fa-5567-11e8-8c63-dca9047ef277.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "wild boar",
+            "crab-eating raccoon",
+            "kinkajou"
+          ],
+          "probabilities": [
+            0.4571942389011383,
+            0.3344001770019531,
+            0.034870266914367676
+          ],
+          "qwen": {
+            "species": "crab-eating raccoon",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 2.8920479170046747
+        }
+      ],
+      "animal_count": 1,
+      "is_empty": false,
+      "specialist_seconds": 0.7293331670080079
+    },
+    "caltech_70191f42-5567-11e8-b43f-dca9047ef277.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "wild boar",
+            "dog",
+            "peccary"
+          ],
+          "probabilities": [
+            0.7272579669952393,
+            0.08148068189620972,
+            0.02997175045311451
+          ],
+          "qwen": {
+            "species": "dog",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 0.6480302499985555
+        }
+      ],
+      "animal_count": 1,
+      "is_empty": false,
+      "specialist_seconds": 0.7753764580011193
+    },
+    "caltech_6f17279c-5567-11e8-ab40-dca9047ef277.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "reticulated giraffe",
+            "jaguar",
+            "dove"
+          ],
+          "probabilities": [
+            0.37672239542007446,
+            0.14991436898708344,
+            0.1349983662366867
+          ],
+          "qwen": {
+            "species": "jaguar",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 0.7716092080008821
+        }
+      ],
+      "animal_count": 1,
+      "is_empty": false,
+      "specialist_seconds": 0.7706580000012764
+    },
+    "caltech_701b2d59-5567-11e8-8958-dca9047ef277.mp4": {
+      "tracks": [],
+      "animal_count": 0,
+      "is_empty": true,
+      "specialist_seconds": 0.6362971250055125
+    },
+    "caltech_701b349e-5567-11e8-a7bf-dca9047ef277.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "collared peccary",
+            "wild boar",
+            "saddleback tamarin "
+          ],
+          "probabilities": [
+            0.37587296962738037,
+            0.21094349026679993,
+            0.12577195465564728
+          ],
+          "qwen": {
+            "species": "wild boar",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 0.7754442080040462
+        },
+        {
+          "candidates": [
+            "squirrel",
+            "fox",
+            "cow"
+          ],
+          "probabilities": [
+            0.2253427803516388,
+            0.15157321095466614,
+            0.12606482207775116
+          ],
+          "qwen": {
+            "species": "fox",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 0.839665707993845
+        },
+        {
+          "candidates": [
+            "wild boar",
+            "cow",
+            "fox"
+          ],
+          "probabilities": [
+            0.22808729112148285,
+            0.13511238992214203,
+            0.12699933350086212
+          ],
+          "qwen": {
+            "species": "wild boar",
+            "parse_error": false
+          },
+          "raw": "A",
+          "seconds": 0.8313929580035619
+        }
+      ],
+      "animal_count": 2,
+      "is_empty": false,
+      "specialist_seconds": 0.8909827499919629
+    },
+    "caltech_701993dc-5567-11e8-9df5-dca9047ef277.mp4": {
+      "tracks": [],
+      "animal_count": 0,
+      "is_empty": true,
+      "specialist_seconds": 0.6958000829981756
+    },
+    "caltech_6f10faf0-5567-11e8-9c96-dca9047ef277.mp4": {
+      "tracks": [],
+      "animal_count": 0,
+      "is_empty": true,
+      "specialist_seconds": 0.6663203749994864
+    },
+    "caltech_6f186859-5567-11e8-b2a7-dca9047ef277.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "spider monkey",
+            "cow",
+            "fox"
+          ],
+          "probabilities": [
+            0.2178807258605957,
+            0.12370991706848145,
+            0.1099674329161644
+          ],
+          "qwen": {
+            "species": "fox",
+            "parse_error": false
+          },
+          "raw": "C",
+          "seconds": 0.623645250001573
+        },
+        {
+          "candidates": [
+            "crab-eating raccoon",
+            "wild boar",
+            "jaguar"
+          ],
+          "probabilities": [
+            0.5900942087173462,
+            0.16623461246490479,
+            0.08913640677928925
+          ],
+          "qwen": {
+            "species": "wild boar",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 0.8066630419998546
+        }
+      ],
+      "animal_count": 2,
+      "is_empty": false,
+      "specialist_seconds": 0.897908582999662
+    },
+    "sa_fari_000620_low_light.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "cow",
+            "peccary",
+            "red-billed currasow"
+          ],
+          "probabilities": [
+            0.11907243728637695,
+            0.11713223159313202,
+            0.10728015005588531
+          ],
+          "qwen": {
+            "species": "red-billed currasow",
+            "parse_error": false
+          },
+          "raw": "C",
+          "seconds": 1.7928156250054599
+        },
+        {
+          "candidates": [
+            "white-nosed coati",
+            "dog",
+            "cow"
+          ],
+          "probabilities": [
+            0.205658420920372,
+            0.12261582911014557,
+            0.11287693679332733
+          ],
+          "qwen": {
+            "species": "dog",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 0.6587517090010806
+        }
+      ],
+      "animal_count": 2,
+      "is_empty": false,
+      "specialist_seconds": 1.0534842510060116
+    },
+    "sa_fari_000620_blur.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "crested guan",
+            "red-billed currasow",
+            "great curassow"
+          ],
+          "probabilities": [
+            0.39103764295578003,
+            0.22978559136390686,
+            0.11066852509975433
+          ],
+          "qwen": {
+            "species": "great curassow",
+            "parse_error": false
+          },
+          "raw": "C",
+          "seconds": 1.657702333999623
+        },
+        {
+          "candidates": [
+            "crab-eating raccoon",
+            "jaguar",
+            "spix's guan"
+          ],
+          "probabilities": [
+            0.16448555886745453,
+            0.1268945187330246,
+            0.08544076234102249
+          ],
+          "qwen": {
+            "species": "spix's guan",
+            "parse_error": false
+          },
+          "raw": "C",
+          "seconds": 2.5003777500023716
+        },
+        {
+          "candidates": [
+            "crested guan",
+            "white-nosed coati",
+            "dog"
+          ],
+          "probabilities": [
+            0.5721607208251953,
+            0.18488389253616333,
+            0.03224019333720207
+          ],
+          "qwen": {
+            "species": "crested guan",
+            "parse_error": false
+          },
+          "raw": "A",
+          "seconds": 2.3650704579995363
+        }
+      ],
+      "animal_count": 3,
+      "is_empty": false,
+      "specialist_seconds": 1.086436917001265
+    },
+    "sa_fari_000620_downscale.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "red-billed currasow",
+            "great curassow",
+            "white-nosed coati"
+          ],
+          "probabilities": [
+            0.6196930408477783,
+            0.11917133629322052,
+            0.06234567612409592
+          ],
+          "qwen": {
+            "species": "great curassow",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 1.7081877919990802
+        },
+        {
+          "candidates": [
+            "crab-eating raccoon",
+            "wild boar",
+            "jaguar"
+          ],
+          "probabilities": [
+            0.7646206617355347,
+            0.14926259219646454,
+            0.022827113047242165
+          ],
+          "qwen": {
+            "species": "wild boar",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 0.7571927500030142
+        }
+      ],
+      "animal_count": 1,
+      "is_empty": false,
+      "specialist_seconds": 0.8939826660025574
+    },
+    "sa_fari_000620_occlusion.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "red-billed currasow",
+            "crested guan",
+            "great curassow"
+          ],
+          "probabilities": [
+            0.4925262928009033,
+            0.29687315225601196,
+            0.08109699189662933
+          ],
+          "qwen": {
+            "species": "great curassow",
+            "parse_error": false
+          },
+          "raw": "C",
+          "seconds": 2.5381474169989815
+        },
+        {
+          "candidates": [
+            "collared peccary",
+            "crab-eating raccoon",
+            "wild boar"
+          ],
+          "probabilities": [
+            0.8497874736785889,
+            0.10186149924993515,
+            0.013842391781508923
+          ],
+          "qwen": {
+            "species": "wild boar",
+            "parse_error": false
+          },
+          "raw": "C",
+          "seconds": 0.9646738329975051
+        },
+        {
+          "candidates": [
+            "red-billed currasow",
+            "peccary",
+            "great curassow"
+          ],
+          "probabilities": [
+            0.9046376943588257,
+            0.01725795865058899,
+            0.012131869792938232
+          ],
+          "qwen": {
+            "species": "great curassow",
+            "parse_error": false
+          },
+          "raw": "C",
+          "seconds": 1.844908957995358
+        },
+        {
+          "candidates": [
+            "crab-eating raccoon",
+            "white-nosed coati",
+            "collared peccary"
+          ],
+          "probabilities": [
+            0.9449766874313354,
+            0.02205103076994419,
+            0.012183422222733498
+          ],
+          "qwen": {
+            "species": "collared peccary",
+            "parse_error": false
+          },
+          "raw": "C",
+          "seconds": 1.8434519169968553
+        }
+      ],
+      "animal_count": 2,
+      "is_empty": false,
+      "specialist_seconds": 1.0045195000056992
+    },
+    "sa_fari_000235_low_light.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "crab-eating raccoon",
+            "puma",
+            "dog"
+          ],
+          "probabilities": [
+            0.9272547960281372,
+            0.04967287555336952,
+            0.008543044328689575
+          ],
+          "qwen": {
+            "species": "dog",
+            "parse_error": false
+          },
+          "raw": "C",
+          "seconds": 1.0596847500055446
+        }
+      ],
+      "animal_count": 1,
+      "is_empty": false,
+      "specialist_seconds": 1.3279352919998928
+    },
+    "sa_fari_000235_blur.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "crab-eating raccoon",
+            "collared peccary",
+            "white-nosed coati"
+          ],
+          "probabilities": [
+            0.4974205195903778,
+            0.16328176856040955,
+            0.1426825225353241
+          ],
+          "qwen": {
+            "species": "collared peccary",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 1.1670494580030208
+        }
+      ],
+      "animal_count": 1,
+      "is_empty": false,
+      "specialist_seconds": 1.0874825829996553
+    },
+    "sa_fari_000235_downscale.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "crab-eating raccoon",
+            "white-nosed coati",
+            "jaguar"
+          ],
+          "probabilities": [
+            0.33119961619377136,
+            0.2632773518562317,
+            0.24108822643756866
+          ],
+          "qwen": {
+            "species": "white-nosed coati",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 0.9975548330039601
+        }
+      ],
+      "animal_count": 1,
+      "is_empty": false,
+      "specialist_seconds": 1.0941329170018435
+    },
+    "sa_fari_000235_occlusion.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "white-nosed coati",
+            "crab-eating raccoon",
+            "puma"
+          ],
+          "probabilities": [
+            0.29358741641044617,
+            0.1817207932472229,
+            0.12148608267307281
+          ],
+          "qwen": {
+            "species": "crab-eating raccoon",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 1.0744299169964506
+        }
+      ],
+      "animal_count": 1,
+      "is_empty": false,
+      "specialist_seconds": 1.1859423760033678
+    },
+    "sa_fari_000805_low_light.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "puma",
+            "ninebanded armadillo",
+            "collared peccary"
+          ],
+          "probabilities": [
+            0.646203339099884,
+            0.10081956535577774,
+            0.036296866834163666
+          ],
+          "qwen": {
+            "species": "ninebanded armadillo",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 1.3576200829993468
+        }
+      ],
+      "animal_count": 2,
+      "is_empty": false,
+      "specialist_seconds": 0.8447087090025889
+    },
+    "sa_fari_000805_blur.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "jaguar",
+            "wild boar",
+            "red river hog"
+          ],
+          "probabilities": [
+            0.35667043924331665,
+            0.35180962085723877,
+            0.14392362534999847
+          ],
+          "qwen": {
+            "species": "wild boar",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 1.3046702499996172
+        },
+        {
+          "candidates": [
+            "wild boar",
+            "jaguar",
+            "red river hog"
+          ],
+          "probabilities": [
+            0.39496320486068726,
+            0.2820729911327362,
+            0.14363963901996613
+          ],
+          "qwen": {
+            "species": "wild boar",
+            "parse_error": false
+          },
+          "raw": "A",
+          "seconds": 1.4804666249983711
+        }
+      ],
+      "animal_count": 2,
+      "is_empty": false,
+      "specialist_seconds": 0.8214251669996884
+    },
+    "sa_fari_000805_downscale.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "wild boar",
+            "red river hog",
+            "cow"
+          ],
+          "probabilities": [
+            0.26397234201431274,
+            0.16508030891418457,
+            0.13917681574821472
+          ],
+          "qwen": {
+            "species": "wild boar",
+            "parse_error": false
+          },
+          "raw": "A",
+          "seconds": 1.2975479169981554
+        },
+        {
+          "candidates": [
+            "crab-eating raccoon",
+            "wild boar",
+            "grevy's zebra"
+          ],
+          "probabilities": [
+            0.31658512353897095,
+            0.23110561072826385,
+            0.1832377314567566
+          ],
+          "qwen": {
+            "species": "wild boar",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 1.3056309590028832
+        }
+      ],
+      "animal_count": 2,
+      "is_empty": false,
+      "specialist_seconds": 0.8159623760002432
+    },
+    "sa_fari_000805_occlusion.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "crab-eating raccoon",
+            "wild boar",
+            "puma"
+          ],
+          "probabilities": [
+            0.9669331312179565,
+            0.011701061390340328,
+            0.008886090479791164
+          ],
+          "qwen": {
+            "species": "wild boar",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 1.1212947079984588
+        },
+        {
+          "candidates": [
+            "grevy's zebra",
+            "cow",
+            "spider monkey"
+          ],
+          "probabilities": [
+            0.8599703907966614,
+            0.03284076601266861,
+            0.019840452820062637
+          ],
+          "qwen": {
+            "species": "cow",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 0.8015327500033891
+        }
+      ],
+      "animal_count": 2,
+      "is_empty": false,
+      "specialist_seconds": 0.8148801250063116
+    },
+    "sa_fari_000447_low_light.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "peters's duiker",
+            "red river hog",
+            "blue duiker"
+          ],
+          "probabilities": [
+            0.3841182291507721,
+            0.3721241056919098,
+            0.13634023070335388
+          ],
+          "qwen": {
+            "species": "peters's duiker",
+            "parse_error": false
+          },
+          "raw": "A",
+          "seconds": 2.278027000000293
+        },
+        {
+          "candidates": [
+            "white-lipped peccary",
+            "collared peccary",
+            "wild boar"
+          ],
+          "probabilities": [
+            0.3379930257797241,
+            0.3099351227283478,
+            0.1428038477897644
+          ],
+          "qwen": {
+            "species": "collared peccary",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 1.2284981660050107
+        }
+      ],
+      "animal_count": 2,
+      "is_empty": false,
+      "specialist_seconds": 1.0469289580032637
+    },
+    "sa_fari_000447_blur.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "peters's duiker",
+            "blue duiker",
+            "wild boar"
+          ],
+          "probabilities": [
+            0.28424397110939026,
+            0.2578383982181549,
+            0.08475712686777115
+          ],
+          "qwen": {
+            "species": "wild boar",
+            "parse_error": false
+          },
+          "raw": "C",
+          "seconds": 1.4890848330032895
+        }
+      ],
+      "animal_count": 1,
+      "is_empty": false,
+      "specialist_seconds": 0.8526048749954498
+    },
+    "sa_fari_000447_downscale.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "red river hog",
+            "peters's duiker",
+            "wild boar"
+          ],
+          "probabilities": [
+            0.3713894188404083,
+            0.3171044886112213,
+            0.1884222775697708
+          ],
+          "qwen": {
+            "species": "wild boar",
+            "parse_error": false
+          },
+          "raw": "C",
+          "seconds": 2.492949250001402
+        }
+      ],
+      "animal_count": 1,
+      "is_empty": false,
+      "specialist_seconds": 0.9148860839995905
+    },
+    "sa_fari_000447_occlusion.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "wild boar",
+            "peters's duiker",
+            "cow"
+          ],
+          "probabilities": [
+            0.5004569292068481,
+            0.15325817465782166,
+            0.10449139028787613
+          ],
+          "qwen": {
+            "species": "peters's duiker",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 2.5274169159965822
+        }
+      ],
+      "animal_count": 1,
+      "is_empty": false,
+      "specialist_seconds": 0.9813468749998719
+    },
+    "sa_fari_000542_low_light.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "dog",
+            "african elephant",
+            "cow"
+          ],
+          "probabilities": [
+            0.4880577623844147,
+            0.17165341973304749,
+            0.13343697786331177
+          ],
+          "qwen": {
+            "species": "african elephant",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 0.9710156670043943
+        }
+      ],
+      "animal_count": 1,
+      "is_empty": false,
+      "specialist_seconds": 0.9484600840005442
+    },
+    "sa_fari_000542_blur.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "olingo",
+            "squirrel monkey",
+            "crab-eating raccoon"
+          ],
+          "probabilities": [
+            0.27595242857933044,
+            0.19613108038902283,
+            0.09706659615039825
+          ],
+          "qwen": {
+            "species": "olingo",
+            "parse_error": false
+          },
+          "raw": "A",
+          "seconds": 2.3190725830063457
+        }
+      ],
+      "animal_count": 1,
+      "is_empty": false,
+      "specialist_seconds": 0.8732799160061404
+    },
+    "sa_fari_000542_downscale.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "grevy's zebra",
+            "wild boar",
+            "crab-eating raccoon"
+          ],
+          "probabilities": [
+            0.4910285472869873,
+            0.28307706117630005,
+            0.06878233700990677
+          ],
+          "qwen": {
+            "species": "wild boar",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 1.0212996670015855
+        }
+      ],
+      "animal_count": 1,
+      "is_empty": false,
+      "specialist_seconds": 0.7818505840004946
+    },
+    "sa_fari_000542_occlusion.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "crab-eating raccoon",
+            "puma",
+            "rabbit"
+          ],
+          "probabilities": [
+            0.9284089803695679,
+            0.01528126746416092,
+            0.007426952477544546
+          ],
+          "qwen": {
+            "species": "rabbit",
+            "parse_error": false
+          },
+          "raw": "C",
+          "seconds": 1.8496194999970612
+        }
+      ],
+      "animal_count": 1,
+      "is_empty": false,
+      "specialist_seconds": 0.9602145000026212
+    },
+    "sa_fari_000252_low_light.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "collared peccary",
+            "crested guan",
+            "dog"
+          ],
+          "probabilities": [
+            0.20342209935188293,
+            0.18136200308799744,
+            0.14272384345531464
+          ],
+          "qwen": {
+            "species": "collared peccary",
+            "parse_error": false
+          },
+          "raw": "A",
+          "seconds": 1.9502353749994654
+        },
+        {
+          "candidates": [
+            "crested guan",
+            "dog",
+            "cow"
+          ],
+          "probabilities": [
+            0.38616281747817993,
+            0.2745826840400696,
+            0.08857972919940948
+          ],
+          "qwen": {
+            "species": "crested guan",
+            "parse_error": false
+          },
+          "raw": "A",
+          "seconds": 1.3487071669951547
+        }
+      ],
+      "animal_count": 2,
+      "is_empty": false,
+      "specialist_seconds": 1.057270959001471
+    },
+    "sa_fari_000252_blur.mp4": {
+      "tracks": [],
+      "animal_count": 0,
+      "is_empty": true,
+      "specialist_seconds": 0.6916063749995374
+    },
+    "sa_fari_000252_downscale.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "white-nosed coati",
+            "squirrel monkey",
+            "crab-eating raccoon"
+          ],
+          "probabilities": [
+            0.33058276772499084,
+            0.1629028171300888,
+            0.11133569478988647
+          ],
+          "qwen": {
+            "species": "white-nosed coati",
+            "parse_error": false
+          },
+          "raw": "A",
+          "seconds": 2.594512208001106
+        },
+        {
+          "candidates": [
+            "squirrel",
+            "dog",
+            "olingo"
+          ],
+          "probabilities": [
+            0.4239940345287323,
+            0.13569052517414093,
+            0.10310682654380798
+          ],
+          "qwen": {
+            "species": "olingo",
+            "parse_error": false
+          },
+          "raw": "C",
+          "seconds": 1.5384339590018499
+        }
+      ],
+      "animal_count": 1,
+      "is_empty": false,
+      "specialist_seconds": 0.9262619159962924
+    },
+    "sa_fari_000252_occlusion.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "white-nosed coati",
+            "blue duiker",
+            "squirrel monkey"
+          ],
+          "probabilities": [
+            0.9400913119316101,
+            0.028953393921256065,
+            0.015211310237646103
+          ],
+          "qwen": {
+            "species": "white-nosed coati",
+            "parse_error": false
+          },
+          "raw": "A",
+          "seconds": 1.7732477500030654
+        },
+        {
+          "candidates": [
+            "squirrel",
+            "trumpeter",
+            "dog"
+          ],
+          "probabilities": [
+            0.24536481499671936,
+            0.1804051548242569,
+            0.10457471758127213
+          ],
+          "qwen": {
+            "species": "trumpeter",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 1.1522974580002483
+        }
+      ],
+      "animal_count": 2,
+      "is_empty": false,
+      "specialist_seconds": 0.9872194999989006
+    },
+    "sa_fari_000285_low_light.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "crab-eating raccoon",
+            "wild boar",
+            "puma"
+          ],
+          "probabilities": [
+            0.30116936564445496,
+            0.1760496199131012,
+            0.09790723025798798
+          ],
+          "qwen": {
+            "species": "wild boar",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 2.643542083002103
+        }
+      ],
+      "animal_count": 2,
+      "is_empty": false,
+      "specialist_seconds": 1.0195293329998094
+    },
+    "sa_fari_000285_blur.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "crab-eating raccoon",
+            "wild boar",
+            "collared peccary"
+          ],
+          "probabilities": [
+            0.6810304522514343,
+            0.12167053669691086,
+            0.10413963347673416
+          ],
+          "qwen": {
+            "species": "wild boar",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 1.660366875003092
+        }
+      ],
+      "animal_count": 1,
+      "is_empty": false,
+      "specialist_seconds": 0.8359766670037061
+    },
+    "sa_fari_000285_downscale.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "crab-eating raccoon",
+            "red brocket deer",
+            "wild boar"
+          ],
+          "probabilities": [
+            0.4001302123069763,
+            0.18673177063465118,
+            0.13763999938964844
+          ],
+          "qwen": {
+            "species": "wild boar",
+            "parse_error": false
+          },
+          "raw": "C",
+          "seconds": 2.5131353339966154
+        },
+        {
+          "candidates": [
+            "chimpanzee",
+            "red river hog",
+            "reticulated giraffe"
+          ],
+          "probabilities": [
+            0.5491429567337036,
+            0.4168643355369568,
+            0.01321542076766491
+          ],
+          "qwen": {
+            "species": "red river hog",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 0.9997875000044587
+        }
+      ],
+      "animal_count": 2,
+      "is_empty": false,
+      "specialist_seconds": 0.9573655409949424
+    },
+    "sa_fari_000285_occlusion.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "crab-eating raccoon",
+            "red brocket deer",
+            "blue duiker"
+          ],
+          "probabilities": [
+            0.33682921528816223,
+            0.14447930455207825,
+            0.11600179970264435
+          ],
+          "qwen": {
+            "species": "red brocket deer",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 2.52279358299711
+        }
+      ],
+      "animal_count": 2,
+      "is_empty": false,
+      "specialist_seconds": 0.9526562920000288
+    },
+    "sa_fari_000160_low_light.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "night monkey",
+            "red-billed currasow",
+            "dog"
+          ],
+          "probabilities": [
+            0.23208144307136536,
+            0.14712989330291748,
+            0.13367284834384918
+          ],
+          "qwen": {
+            "species": "night monkey",
+            "parse_error": false
+          },
+          "raw": "A",
+          "seconds": 0.9834774169939919
+        }
+      ],
+      "animal_count": 2,
+      "is_empty": false,
+      "specialist_seconds": 1.1376188740032376
+    },
+    "sa_fari_000160_blur.mp4": {
+      "tracks": [],
+      "animal_count": 0,
+      "is_empty": true,
+      "specialist_seconds": 0.750850292002724
+    },
+    "sa_fari_000160_downscale.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "white-nosed coati",
+            "squirrel monkey",
+            "crab-eating raccoon"
+          ],
+          "probabilities": [
+            0.36377400159835815,
+            0.2868988513946533,
+            0.11168509721755981
+          ],
+          "qwen": {
+            "species": "white-nosed coati",
+            "parse_error": false
+          },
+          "raw": "A",
+          "seconds": 2.8232241669975338
+        }
+      ],
+      "animal_count": 2,
+      "is_empty": false,
+      "specialist_seconds": 1.1528300419995503
+    },
+    "sa_fari_000160_occlusion.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "squirrel monkey",
+            "red-billed currasow",
+            "great curassow"
+          ],
+          "probabilities": [
+            0.3634914457798004,
+            0.23993030190467834,
+            0.18041589856147766
+          ],
+          "qwen": {
+            "species": "red-billed currasow",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 1.6101412499992875
+        }
+      ],
+      "animal_count": 3,
+      "is_empty": false,
+      "specialist_seconds": 1.19769545800591
+    },
+    "sa_fari_000480_low_light.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "white-nosed coati",
+            "wild boar",
+            "squirrel"
+          ],
+          "probabilities": [
+            0.36933135986328125,
+            0.24450461566448212,
+            0.13932333886623383
+          ],
+          "qwen": {
+            "species": "white-nosed coati",
+            "parse_error": false
+          },
+          "raw": "A",
+          "seconds": 1.7996621249985765
+        },
+        {
+          "candidates": [
+            "wild boar",
+            "white-nosed coati",
+            "collared peccary"
+          ],
+          "probabilities": [
+            0.3258659243583679,
+            0.23524856567382812,
+            0.14791767299175262
+          ],
+          "qwen": {
+            "species": "collared peccary",
+            "parse_error": false
+          },
+          "raw": "C",
+          "seconds": 1.1816609579982469
+        }
+      ],
+      "animal_count": 2,
+      "is_empty": false,
+      "specialist_seconds": 1.2298009589976573
+    },
+    "sa_fari_000480_blur.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "white-nosed coati",
+            "olingo",
+            "squirrel monkey"
+          ],
+          "probabilities": [
+            0.7598336338996887,
+            0.13149364292621613,
+            0.03371938690543175
+          ],
+          "qwen": {
+            "species": "white-nosed coati",
+            "parse_error": false
+          },
+          "raw": "A",
+          "seconds": 1.1734685420015012
+        }
+      ],
+      "animal_count": 1,
+      "is_empty": false,
+      "specialist_seconds": 0.890692292003223
+    },
+    "sa_fari_000480_downscale.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "white-nosed coati",
+            "wild boar",
+            "great tinamou, squirrel"
+          ],
+          "probabilities": [
+            0.681499183177948,
+            0.14551697671413422,
+            0.036039289087057114
+          ],
+          "qwen": {
+            "species": "great tinamou, squirrel",
+            "parse_error": false
+          },
+          "raw": "C",
+          "seconds": 1.6622442500010948
+        },
+        {
+          "candidates": [
+            "white-nosed coati",
+            "great tinamou, squirrel",
+            "paca"
+          ],
+          "probabilities": [
+            0.5929267406463623,
+            0.24075110256671906,
+            0.04105878993868828
+          ],
+          "qwen": {
+            "species": "great tinamou, squirrel",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 1.6456971250008792
+        }
+      ],
+      "animal_count": 2,
+      "is_empty": false,
+      "specialist_seconds": 0.9490113330029999
+    },
+    "sa_fari_000480_occlusion.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "white-nosed coati",
+            "great tinamou, squirrel",
+            "olingo"
+          ],
+          "probabilities": [
+            0.6220512986183167,
+            0.11641066521406174,
+            0.10396811366081238
+          ],
+          "qwen": {
+            "species": "great tinamou, squirrel",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 1.4838498329991126
+        },
+        {
+          "candidates": [
+            "white-nosed coati",
+            "collared peccary",
+            "great tinamou, squirrel"
+          ],
+          "probabilities": [
+            0.9606115221977234,
+            0.010489153675734997,
+            0.009253601543605328
+          ],
+          "qwen": {
+            "species": "great tinamou, squirrel",
+            "parse_error": false
+          },
+          "raw": "C",
+          "seconds": 1.736363457996049
+        }
+      ],
+      "animal_count": 2,
+      "is_empty": false,
+      "specialist_seconds": 1.1833331660054682
+    },
+    "kabr_18_01_2023_session_7-DJI_0070_000360.mp4": {
+      "tracks": [],
+      "animal_count": 0,
+      "is_empty": true,
+      "specialist_seconds": 0.803106832994672
+    },
+    "kabr_18_01_2023_session_7-DJI_0070_003060.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "olingo",
+            "african elephant",
+            "spider monkey"
+          ],
+          "probabilities": [
+            0.3285016119480133,
+            0.2942934036254883,
+            0.10046748071908951
+          ],
+          "qwen": {
+            "species": "african elephant",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 0.6468061250052415
+        }
+      ],
+      "animal_count": 1,
+      "is_empty": false,
+      "specialist_seconds": 0.8627428339968901
+    },
+    "kabr_12_01_23-DJI_0002_002545.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "reticulated giraffe",
+            "spider monkey",
+            "squirrel monkey"
+          ],
+          "probabilities": [
+            0.5473038554191589,
+            0.23493734002113342,
+            0.0890178382396698
+          ],
+          "qwen": {
+            "species": "reticulated giraffe",
+            "parse_error": false
+          },
+          "raw": "A",
+          "seconds": 0.6283438750033383
+        },
+        {
+          "candidates": [
+            "reticulated giraffe",
+            "dog",
+            "cow"
+          ],
+          "probabilities": [
+            0.7390848398208618,
+            0.13218028843402863,
+            0.059515330940485
+          ],
+          "qwen": {
+            "species": "reticulated giraffe",
+            "parse_error": false
+          },
+          "raw": "A",
+          "seconds": 0.653855916003522
+        },
+        {
+          "candidates": [
+            "spider monkey",
+            "reticulated giraffe",
+            "squirrel monkey"
+          ],
+          "probabilities": [
+            0.3605019748210907,
+            0.2660166621208191,
+            0.21118834614753723
+          ],
+          "qwen": {
+            "species": "reticulated giraffe",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 0.6233684170001652
+        },
+        {
+          "candidates": [
+            "cow",
+            "dog",
+            "reticulated giraffe"
+          ],
+          "probabilities": [
+            0.24766305088996887,
+            0.24163345992565155,
+            0.22751586139202118
+          ],
+          "qwen": {
+            "species": "reticulated giraffe",
+            "parse_error": false
+          },
+          "raw": "C",
+          "seconds": 0.6808434170015971
+        }
+      ],
+      "animal_count": 3,
+      "is_empty": false,
+      "specialist_seconds": 1.2164639169968723
+    },
+    "kabr_18_01_2023_session_7-DJI_0070_003960.mp4": {
+      "tracks": [],
+      "animal_count": 0,
+      "is_empty": true,
+      "specialist_seconds": 0.7241881669979193
+    },
+    "kabr_18_01_2023_session_7-DJI_0070_001260.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "african elephant",
+            "wild boar",
+            "olingo"
+          ],
+          "probabilities": [
+            0.40265557169914246,
+            0.1233515664935112,
+            0.10160733014345169
+          ],
+          "qwen": {
+            "species": "wild boar",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 0.6784785420022672
+        }
+      ],
+      "animal_count": 2,
+      "is_empty": false,
+      "specialist_seconds": 0.9040491249979823
+    },
+    "kabr_18_01_2023_session_7-DJI_0070_002160.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "grevy's zebra",
+            "african elephant",
+            "cow"
+          ],
+          "probabilities": [
+            0.3583379089832306,
+            0.1595498025417328,
+            0.14511500298976898
+          ],
+          "qwen": {
+            "species": "african elephant",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 0.6125354579999112
+        }
+      ],
+      "animal_count": 1,
+      "is_empty": false,
+      "specialist_seconds": 0.7957291669990809
+    },
+    "kabr_12_01_23-DJI_0001_005040.mp4": {
+      "tracks": [
+        {
+          "candidates": [
+            "reticulated giraffe",
+            "african elephant",
+            "dog"
+          ],
+          "probabilities": [
+            0.9985431432723999,
+            0.0009087451035156846,
+            0.00019067779066972435
+          ],
+          "qwen": {
+            "species": "reticulated giraffe",
+            "parse_error": false
+          },
+          "raw": "A",
+          "seconds": 0.768593917004182
+        },
+        {
+          "candidates": [
+            "reticulated giraffe",
+            "african elephant",
+            "dog"
+          ],
+          "probabilities": [
+            0.8794587254524231,
+            0.04572374373674393,
+            0.02658994123339653
+          ],
+          "qwen": {
+            "species": "reticulated giraffe",
+            "parse_error": false
+          },
+          "raw": "A",
+          "seconds": 0.625273958001344
+        },
+        {
+          "candidates": [
+            "olingo",
+            "wild boar",
+            "squirrel monkey"
+          ],
+          "probabilities": [
+            0.50699383020401,
+            0.09443007409572601,
+            0.09143080562353134
+          ],
+          "qwen": {
+            "species": "wild boar",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 0.7396534170038649
+        },
+        {
+          "candidates": [
+            "crab-eating raccoon",
+            "squirrel monkey",
+            "olingo"
+          ],
+          "probabilities": [
+            0.2275281697511673,
+            0.22435897588729858,
+            0.1488104611635208
+          ],
+          "qwen": {
+            "species": "olingo",
+            "parse_error": false
+          },
+          "raw": "C",
+          "seconds": 0.6609858329975395
+        },
+        {
+          "candidates": [
+            "reticulated giraffe",
+            "cow",
+            "dog"
+          ],
+          "probabilities": [
+            0.373147577047348,
+            0.17117705941200256,
+            0.10802925378084183
+          ],
+          "qwen": {
+            "species": "reticulated giraffe",
+            "parse_error": false
+          },
+          "raw": "A",
+          "seconds": 0.6244095419970108
+        },
+        {
+          "candidates": [
+            "olingo",
+            "reticulated giraffe",
+            "spider monkey"
+          ],
+          "probabilities": [
+            0.5628910064697266,
+            0.09241844713687897,
+            0.06622394174337387
+          ],
+          "qwen": {
+            "species": "reticulated giraffe",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 0.6319878750000498
+        },
+        {
+          "candidates": [
+            "dog",
+            "olingo",
+            "chimpanzee"
+          ],
+          "probabilities": [
+            0.3203202486038208,
+            0.12905403971672058,
+            0.10166128724813461
+          ],
+          "qwen": {
+            "species": "olingo",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 0.6132098340021912
+        },
+        {
+          "candidates": [
+            "red river hog",
+            "dog",
+            "cow"
+          ],
+          "probabilities": [
+            0.4410261809825897,
+            0.19077564775943756,
+            0.12015587836503983
+          ],
+          "qwen": {
+            "species": "dog",
+            "parse_error": false
+          },
+          "raw": "B",
+          "seconds": 0.6187523339976906
+        }
+      ],
+      "animal_count": 8,
+      "is_empty": false,
+      "specialist_seconds": 1.9227235000034852
+    }
+  }
+}

@@ -1,0 +1,175 @@
+\section{Dataset Description}
+\label{sec:dataset}
+
+The benchmark is deliberately unbalanced towards difficulty. A dataset of
+clean daylight portraits would tell us nothing about the failure modes this
+project exists to find, so the manifest mixes four sources chosen so that each
+stresses a different part of the pipeline: fine-grained Neotropical taxonomy
+and infrared nights, confirmed empty triggers, an unfamiliar overhead
+viewpoint, and controlled image degradation whose ground truth is known
+exactly because we generated it.
+
+\subsection{Composition and splits}
+
+\code{data/ground\_truth.json} holds 312 clips, split into 94 development
+(30.1\%) and 218 held-out test clips (69.9\%) with no clip, parent or
+camera/event group appearing on both sides (\code{data/splits.json}).
+Table~\ref{tab:dataset} gives the breakdown and Figure~\ref{fig:dataset}
+visualises it.
+
+\begin{table}[htbp]
+\centering
+\caption{Composition of the 312-clip stress benchmark. Stress variants inherit
+the species label, animal count and split assignment of their clean
+\code{standard\_day} parent, so no degraded clip can leak information about a
+clean clip across the split boundary.}
+\label{tab:dataset}
+\small
+\begin{tabular}{@{}llrrrl@{}}
+\toprule
+\textbf{Category} & \textbf{Source} & \textbf{Dev} & \textbf{Test} &
+\textbf{Total} & \textbf{Stresses} \\
+\midrule
+\code{standard\_day}      & SA-FARI  & 9  & 21  & 30  & reference condition \\
+\code{night}              & SA-FARI  & 9  & 21  & 30  & monochrome infrared \\
+\code{small\_camouflaged} & SA-FARI  & 9  & 21  & 30  & scale, crypsis \\
+\code{occlusion\_multi}   & SA-FARI  & 9  & 21  & 30  & occlusion, multi-animal \\
+\code{stress}             & derived  & 36 & 84  & 120 & controlled degradation \\
+\code{empty}              & Caltech  & 15 & 35  & 50  & false-trigger rejection \\
+\code{aerial}             & KABR     & 7  & 15  & 22  & viewpoint, dense herds \\
+\midrule
+\textbf{Total}            &          & \textbf{94} & \textbf{218} & \textbf{312} & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_dataset.pdf}
+\caption{Manifest composition, computed directly from
+\code{data/ground\_truth.json} and \code{data/splits.json}. Panel~(b) exposes
+the most consequential property of the benchmark: stratifying on
+\code{category} alone leaves only 17 of 51 species present on both sides of
+the split, with 30 appearing only in test.}
+\label{fig:dataset}
+\end{figure}
+
+\paragraph{SA-FARI camera traps (120 base clips).}
+Supplied locally under project filenames, drawn from
+\code{facebook/SA-FARI}~\citep{safari2025}, evenly divided across
+\code{standard\_day}, \code{night}, \code{small\_camouflaged} and
+\code{occlusion\_multi}. The footage is predominantly Neotropical with some
+Old World species, and animal counts run from 1 to 8.
+
+\paragraph{Caltech Camera Traps empty bursts (50 clips).}
+Built by \code{scripts/fetch\_empty\_clips.py} from multi-frame sequences
+confirmed empty in public LILA BC metadata~\citep{beery2018terra,lila_caltech}:
+46 three-frame bursts, 3 two-frame, 1 five-frame, and --- the detail that
+matters for our purposes --- zero
+single-image repeats --- a single still looped into a video would make temporal
+gating trivially effective and the measurement meaningless. Events are capped
+at three per camera (11 development cameras, 20 test cameras) so no single
+location dominates.
+
+\paragraph{KABR drone clips (22 clips).}
+Taken from the KABR-derived Drone Maneuver Test-Clip
+Library~\citep{kholiavchenko2024kabr,dronemaneuver2024}, trimmed to 15 seconds
+and 1080p width, covering Grevy's zebra (16 clips) and reticulated giraffe
+(6 clips) with 2 to 21 animals per clip. Grouping is by source event
+(3 development, 4 test), not by clip, so temporally adjacent segments of one
+flight cannot straddle the split.
+
+\paragraph{Controlled synthetic stress variants (120 clips).}
+Generated deterministically from the 30 clean \code{standard\_day} parents by
+\code{scripts/make\_stress\_variants.py}, using four OpenCV transforms:
+\code{low\_light} (gamma $2.5$ plus Gaussian noise $\sigma{=}5$), \code{blur}
+($15\times1$ horizontal motion kernel), \code{downscale} ($4\times$ decimation
+then linear upsampling back to original size), and \code{occlusion} (a static
+black rectangle covering $22\%\times22\%$ of the frame). This subset is the
+most analytically useful part of the benchmark because the parent clip is a
+matched control: any accuracy difference between a variant and its parent is
+caused by the degradation and nothing else.
+
+\subsection{Audit findings}
+\label{sec:audit}
+
+Three properties emerged from auditing the manifest. We report them because
+each one limits what the results can support.
+
+\paragraph{Severe species shift between splits.}
+Because splitting stratified on \code{category} rather than on species, and
+because half the clean taxonomy ($26/51$ labels) consists of single-clip
+classes, the two sides see largely different animals: 30 species appear only in
+test, 4 only in development, and 17 in both. Development accuracy is therefore
+a weak predictor of test accuracy, and any threshold tuned on development is
+tuned on a different taxonomic distribution than it will be applied to. This
+single property explains more of the odd behaviour in Section~\ref{sec:failure}
+than any model limitation does.
+
+\paragraph{A mislabelled clip.}
+Visual inspection of the failure galleries showed that
+\code{sa\_fari\_000542.mp4} carries the \code{standard\_day} tag while its
+frames are plainly monochrome Bushnell infrared, timestamped
+\code{2015-08-19 05:00:26} (Figure~\ref{fig:curation}). The consequence is
+larger than one clip: that file is a \emph{parent} of four stress variants, so
+applying synthetic \code{low\_light} gamma darkening to it degrades an already
+infrared image, which is a different operation than darkening a colour daytime
+scene. We left the label as supplied rather than silently editing ground truth,
+and we flag it wherever \code{standard\_day} results are discussed.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{fig_curation.png}
+\caption{Curation defect in the supplied metadata. Three sampled frames of
+\code{sa\_fari\_000542\_low\_light.mp4}, whose parent is tagged
+\code{standard\_day}. The footage is monochrome infrared with a 05:00
+timestamp, which makes the \code{low\_light} variant a degradation of an
+already-dark image.}
+\label{fig:curation}
+\end{figure}
+
+\paragraph{Label noise retained verbatim.}
+Four upstream strings carry formatting artifacts ---
+\code{'saddleback tamarin~'} with a trailing space,
+\code{'great tinamou, squirrel'} naming two animals,
+\code{'red-billed currasow'} and \code{'ninebanded armadillo'} with
+orthographic variants --- and 19 further labels name a broad group rather than a
+species (\code{peccary}, \code{squirrel}, \code{bird}, \code{capuchin monkey}
+and others). We kept all of them unchanged and instead built the strict
+species-level audit described in Section~\ref{sec:strict}, which scores only the
+134 test clips whose target really is a species. Silently rewriting ground
+truth would have made the headline accuracy look better and the evaluation
+worth less.
+
+\subsection{Confirmatory benchmark}
+\label{sec:confirmset}
+
+Because the 218-clip split had been inspected repeatedly by the time the
+improved pipelines were ready, a second benchmark was assembled for
+confirmation. The manifest
+\pcode{data/public_confirmatory_manifest.json} holds 130 clips drawn entirely
+from public sources and disjoint from the main manifest: 39
+Caltech animal bursts spanning 20 species, 30 Caltech empty bursts from
+separate cameras, one unseen KABR aerial clip, and 60 seeded synthetic stress
+variants built with the same four transforms. Animal counts run from 1 to 18.
+The species are North American rather than Neotropical, which makes this a
+domain shift as well as a fresh sample --- useful, since it tests whether the
+conclusions hold when the taxonomy changes.
+
+One limitation of this set should be stated immediately: it contains a single
+aerial clip. Nothing in Section~\ref{sec:experiments} draws a quantitative
+conclusion about aerial performance from it. Aerial claims rest on the 15-clip
+aerial subset of the main test split, and remain correspondingly uncertain.
+
+\subsection{Licensing and ethical considerations}
+
+The three public sources carry different terms: SA-FARI is CC BY-NC
+4.0~\citep{safari2025}, Caltech Camera Traps is
+CDLA-Permissive~\citep{lila_caltech}, and the drone library is CC BY
+4.0~\citep{dronemaneuver2024}. Media files are therefore excluded from the code
+archive, which ships manifests, split identifiers, configuration and recorded
+metrics instead. Two further precautions apply before any redistribution of
+frames: screening for incidental human presence, which camera traps capture
+routinely, and redacting precise coordinates for threatened species in the
+manifest --- Iberian lynx, jaguar and Baird's tapir all appear here, and
+publishing locations for them carries a real poaching risk.

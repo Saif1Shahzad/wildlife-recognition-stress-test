@@ -1,0 +1,268 @@
+manifest_label,strict_species_target,mapping_rule,speciesnet_taxon,model_class_id
+african elephant,False,exact common name or documented synonym,loxodonta africana (african elephant) [elephantidae],55631055-3e0e-4b7a-9612-dedebe9f78b0
+baird's tapir,True,exact scientific name,tapirus bairdii (baird's tapir) [tapiridae],3ef8c05d-5dfc-470e-b1ef-19f75ac91e19
+bird,False,exact common name or documented synonym, (bird) [],b1352069-a39c-4a84-a949-60044271c0c1
+blue duiker,True,exact scientific name,philantomba monticola (blue duiker) [bovidae],82401638-0e0c-4f83-a50b-efc7707e3524
+capuchin monkey,False,genus group,cebus (cebus species) [cebidae],c36a1356-00ec-4b63-b0ab-555543ad6c14
+capuchin monkey,False,genus group,sapajus cay (azaras's capuchin) [cebidae],d0d285e1-969c-4015-9449-b827bed7e66c
+capuchin monkey,False,genus group,sapajus macrocephalus (large-headed capuchin) [cebidae],8e94fb38-c154-45a1-b16d-1a1b10cdfa34
+capuchin monkey,False,genus group,cebus capucinus (colombian white-throated capuchin) [cebidae],42d30572-ccc4-4ddf-809d-83c047377161
+capuchin monkey,False,genus group,cebus yuracus (andean white-fronted capuchin) [cebidae],c1295146-9df1-4204-9c9b-175a3bc987e5
+capuchin monkey,False,genus group,sapajus apella (margarita island capuchin) [cebidae],03c512a1-bfb6-4c47-8e1a-ace60d268b11
+capuchin monkey,False,genus group,sapajus (sapajus species) [cebidae],7dda9c6a-2cee-4283-9679-5d49f8b6727e
+capuchin monkey,False,genus group,sapajus libidinosus (bearded capuchin) [cebidae],92ade23d-3098-473d-9ae0-68d8ab72aa79
+capuchin monkey,False,genus group,cebus kaapori (ka'apor capuchin) [cebidae],5d8976d6-b63a-43d5-9ae7-19f53febb0d3
+capuchin monkey,False,genus group,cebus albifrons (humboldt's white-fronted capuchin) [cebidae],2cc1ffd0-cf54-45ec-b99a-65c121c6760e
+capuchin monkey,False,genus group,cebus imitator (panamanian white-faced capuchin) [cebidae],5f5306f3-ff42-411d-b754-fe2082887b70
+chimpanzee,True,exact scientific name,pan troglodytes (chimpanzee) [hominidae],5ff4999d-7a3c-4ad8-bf3e-3664fd25a71f
+collared peccary,True,exact common name or documented synonym,pecari tajacu (collared peccary) [tayassuidae],5acf63fb-339d-42b1-af7e-95f6151ae5fb
+common opossum,True,exact scientific name,didelphis marsupialis (common opossum) [didelphidae],4ac36fff-912b-467a-8dab-95ee49d26787
+cow,True,exact scientific name,bos taurus (domestic cattle) [bovidae],aca65aaa-8c6d-4b69-94de-842b08b13bd6
+crab-eating raccoon,True,exact scientific name,procyon cancrivorus (crab-eating raccoon) [procyonidae],c56031a6-f8ce-4929-b6eb-b5253d4e1cdc
+crested guan,True,exact scientific name,penelope purpurascens (crested guan) [cracidae],a3ae05b8-c9f9-423b-b0c3-0c99243d184d
+dog,True,exact common name or documented synonym,canis familiaris (domestic dog) [canidae],3d80f1d6-b1df-4966-9ff4-94053c7a902a
+dove,False,family group,columba oenas (stock dove) [columbidae],b86e2e10-ee3b-441f-a3d2-4e422116e361
+dove,False,family group,turtur chalcospilos (emerald-spotted wood-dove) [columbidae],5f0ecd17-fe64-42db-af26-ac05702a99f5
+dove,False,family group, (columbidae family) [columbidae],a92f5ecb-13d3-44b1-837f-d085d2e2ea19
+dove,False,family group,columbina squammata (scaled dove) [columbidae],6dbece59-b405-4e02-b766-7f0c0e12e751
+dove,False,family group,streptopelia lugens (dusky turtle-dove) [columbidae],2059230f-e150-432e-a9c9-a92a197a9624
+dove,False,family group,chalcophaps indica (common emerald dove) [columbidae],e6e39b90-f11c-415b-a01e-5beb550de1bb
+dove,False,family group,spilopelia chinensis (eastern spotted dove) [columbidae],2c533162-833a-4c0c-94be-7ba10ef92b97
+dove,False,family group,chalcophaps longirostris (brown-capped emerald dove) [columbidae],b78b2bd7-4ccd-4fd7-8519-9462b884537d
+dove,False,family group,columba arquatrix (pigeon rameron) [columbidae],deb6fcf0-60e6-4038-9b3c-ba7354b5dd71
+dove,False,family group,turtur brehmeri (blue-headed wood-dove) [columbidae],da1cdf1a-2259-4f65-8218-e57bb5d6834b
+dove,False,family group,leptotila (leptotila species) [columbidae],c9a63279-494a-4c82-9cc7-e500ed7a96c9
+dove,False,family group,streptopelia decipiens (mourning collared-dove) [columbidae],94863373-27f2-4f4f-a498-2d0d46ca3115
+dove,False,family group,patagioenas (patagioenas species) [columbidae],245d7063-837e-4b44-a0be-c543acfada9c
+dove,False,family group,streptopelia capicola (ring-necked dove) [columbidae],60d846d9-aaca-47bd-bb26-3e9d60ab7592
+dove,False,family group,treron calvus (african green pigeon) [columbidae],26802666-ac92-4322-a0f9-dc28a394d3f5
+dove,False,family group,streptopelia decaocto (collared dove) [columbidae],78406034-cab0-4208-b324-31c2e8de60cd
+dove,False,family group,zenaida asiatica (white-winged dove) [columbidae],91785c44-5b0b-4635-82dd-bd811cfa2c4f
+dove,False,family group,turtur afer (blue-spotted wood-dove) [columbidae],699df7aa-3e86-4459-b755-2d4058529dea
+dove,False,family group,columba palumbus (common woodpigeon) [columbidae],00d83fe3-c200-4ac7-8060-ca273f7d9e11
+dove,False,family group,macropygia unchall (barred cuckoo-dove) [columbidae],9e1bf8e0-7185-4c20-b537-3c0acf16d6d7
+dove,False,family group,geotrygon saphirina (sapphire quail-dove) [columbidae],a0aa1b81-3a14-4028-ab3f-f36d9486f0e7
+dove,False,family group,columbina talpacoti (ruddy ground-dove) [columbidae],0cf1383a-38fc-421a-a769-3e47494d5edc
+dove,False,family group,phaps elegans (brush bronzewing) [columbidae],3054f3d5-7d9e-4af7-afce-cab41b5e824f
+dove,False,family group,streptopelia turtur (european turtle-dove) [columbidae],e6c03f93-b93d-4049-ae1a-1e0ea29ebba9
+dove,False,family group,geopelia cuneata (diamond dove) [columbidae],5b81a421-9562-4112-a27e-95262f83c80d
+dove,False,family group,zenaida (zenaida species) [columbidae],fdcaced2-7d9b-4e0b-b769-085a081badfa
+dove,False,family group,geopelia humeralis (bar-shouldered dove) [columbidae],68d553ae-a460-488e-8a5e-b906dcc6ae93
+dove,False,family group,patagioenas plumbea (plumbeous pigeon) [columbidae],33bf308d-e734-43cd-8277-8352490734ae
+dove,False,family group,leptotila rufaxilla (grey-fronted dove) [columbidae],2709bc7f-b449-49a3-b857-9613fee1cf76
+dove,False,family group,leptotila plumbeiceps (grey-headed dove) [columbidae],c5f50b35-3352-4d8a-840c-20b93d65cfb0
+dove,False,family group,phaps chalcoptera (common bronzewing) [columbidae],03ae8a89-4294-4e3d-a47e-bef3d57df8c4
+dove,False,family group,geotrygon violacea (violaceous quail-dove) [columbidae],8c315b1d-59de-4be2-a00e-ebc63d158e7d
+dove,False,family group,zenaida macroura (mourning dove) [columbidae],0ccfe789-41e3-45b8-bdbc-36f0ce73db48
+dove,False,family group,leptotila cassinii (grey-chested dove) [columbidae],f0df20cc-7607-438e-88a4-5efc94729ab6
+dove,False,family group,claravis pretiosa (blue ground-dove) [columbidae],c92cbb16-ea5d-42d7-85e6-ee9104c77736
+dove,False,family group,aplopelia larvata (lemon dove) [columbidae],fc5d1de6-020c-4da5-875f-0f33053c3e51
+dove,False,family group,nesoenas picturatus (madagascar turtle-dove) [columbidae],ebb671b6-3932-4e00-88cb-c03593e702d1
+dove,False,family group,spilopelia suratensis (western spotted dove) [columbidae],6512e894-5e44-4c9e-a9d7-f474ce4aa81c
+dove,False,family group,ocyphaps lophotes (crested pigeon) [columbidae],a93ea241-89d8-4e5f-b7e1-9f58ad751d37
+dove,False,family group,zentrygon frenata (white-throated quail-dove) [columbidae],52083b01-2152-4740-8178-3a0ca19ffc47
+dove,False,family group,patagioenas cayennensis (pale-vented pigeon) [columbidae],2004c0b5-c89a-48a6-a9b8-7361ce5b2ccc
+dove,False,family group,patagioenas speciosa (scaled pigeon) [columbidae],08eea655-dd99-410e-a0e7-81e210106918
+dove,False,family group,macropygia ruficeps (little cuckoo-dove) [columbidae],1daed42b-b699-444e-8b53-a51ecfce8a7c
+dove,False,family group,geotrygon montana (ruddy quail-dove) [columbidae],518013b1-6f89-4679-8523-73cb73cb2f1c
+dove,False,family group,caloenas nicobarica (nicobar pigeon) [columbidae],1430f9e7-8c50-4aa9-85ba-b3658c3ff196
+dove,False,family group,stigmatopelia chinensis (spotted turtle-dove) [columbidae],88aa1080-dae1-4743-88cc-1f866161b553
+dove,False,family group,nesoenas picturata (malagasy turtle dove) [columbidae],f5b48b36-003e-43cd-8cc5-2eb2475816e8
+dove,False,family group,patagioenas picazuro (picazuro pigeon) [columbidae],d975d760-8ddb-4519-bc71-aae83232d606
+dove,False,family group,geopelia placida (peaceful dove) [columbidae],fc4d9dc5-dbe0-48b0-8761-08a6162011fd
+dove,False,family group,ducula badia (mountain imperial-pigeon) [columbidae],2eb679c6-9135-4541-937e-6c90a963d840
+dove,False,family group,leucosarcia melanoleuca (wonga pigeon) [columbidae],a8aeb363-df24-4f1d-a2ee-b528cbf43d20
+dove,False,family group,geotrygon (geotrygon species) [columbidae],53aa06c5-f848-4ba3-b27e-9f1c85c1bdd9
+dove,False,family group,columbina minuta (plain-breasted ground-dove) [columbidae],c61962ee-d112-42d6-9eaf-640fe97bff57
+dove,False,family group,leptotila verreauxi (white-tipped dove) [columbidae],fc3d18ab-f1f6-4522-94ee-6b89c412820d
+dove,False,family group,geopelia (geopelia species) [columbidae],301d5afa-186e-41e9-a486-1d925a6782b0
+dove,False,family group,columba livia (rock dove) [columbidae],4b7d3cff-8c0a-49b3-a8c0-a2e28f156818
+dove,False,family group,turtur tympanistria (tambourine dove) [columbidae],75c4fca9-364b-4215-87d6-015d8a83057a
+dove,False,family group,patagioenas fasciata (northern band-tailed pigeon) [columbidae],9dd163d5-ae08-47e9-a812-edfc5c7564b9
+dove,False,family group,spilopelia senegalensis (laughing dove) [columbidae],ef893f66-f7ef-4758-9117-ab63b05bdaa0
+dove,False,family group,geophaps plumifera (spinifex pigeon) [columbidae],750714c8-a6af-4d18-b691-624a7ef55337
+dove,False,family group,phaps (phaps species) [columbidae],0d3a3d81-0197-41c4-aea2-2ac2db8f1f0b
+dove,False,family group,columbina (columbina species) [columbidae],49f055ef-2fe5-4d2b-ba7c-cda78fe3f672
+dove,False,family group,lopholaimus antarcticus (topknot pigeon) [columbidae],1ea5d3b5-30fe-4b0d-b271-cdde66dbfee3
+dove,False,family group,macropygia phasianella (brown cuckoo-dove) [columbidae],55098287-85ac-45c1-be8a-ec6d15c89b80
+dove,False,family group,columba (columba species) [columbidae],308cdc64-ae9d-4397-8a14-01b77aae7236
+dove,False,family group,streptopelia (streptopelia species) [columbidae],39d7c61c-abc9-400b-8371-768fc222f934
+dove,False,family group,columbina passerina (common ground-dove) [columbidae],d0a759dc-58ec-4c06-abb9-e60a26931962
+four-eyed opossum,False,genus group,philander opossum (gray four-eyed opossum) [didelphidae],bf9fb6c1-8c5e-4800-b0ed-bd82b16caf57
+four-eyed opossum,False,genus group,philander andersoni (anderson's four-eyed opossum) [didelphidae],d0f3398b-aa49-4c2a-94f8-414502e8170d
+four-eyed opossum,False,genus group,philander mondolfii (mondolfi's four-eyed opossum) [didelphidae],2bcc7f04-5886-4a79-a066-9e14398bba68
+four-eyed opossum,False,genus group,philander (philander species) [didelphidae],b72e9e54-9d97-4267-a501-77484125496d
+fox,False,unmapped,,
+giant armadillo,True,exact scientific name,priodontes maximus (giant armadillo) [chlamyphoridae],d23e77b7-0314-4129-b2e8-810e9c4771e7
+great curassow,True,exact scientific name,crax rubra (great curassow) [cracidae],df1ec79b-6867-4737-9f73-17153f6c4e49
+"great tinamou, squirrel",False,unmapped,,
+grevy's zebra,True,exact scientific name,equus grevyi (grevy's zebra) [equidae],3877192e-7bc5-4311-a737-0262ba9d3395
+iberian lynx,True,exact scientific name,lynx pardinus (iberian lynx) [felidae],20fde0f4-b2ea-47b4-b5ab-372ac0508b13
+jaguar,True,exact scientific name,panthera onca (jaguar) [felidae],9b7fea59-cfa3-499c-a420-bcf36277dcd8
+jaguarundi,True,exact scientific name,herpailurus yagouaroundi (jaguarundi) [felidae],5bf1ea7e-141a-4cc2-92ac-5e20bf64b408
+kinkajou,True,exact scientific name,potos flavus (kinkajou) [procyonidae],becf3932-4ec8-4897-8d41-f9f248648794
+night monkey,False,genus group,aotus vociferans (spix's night monkey) [aotidae],11e7460d-4299-4916-bb2a-2a2caab02b29
+night monkey,False,genus group,aotus nigriceps (black-headed night monkey) [aotidae],57040d85-6d00-438a-a597-d9ee50bd8333
+ninebanded armadillo,True,exact scientific name,dasypus novemcinctus (nine-banded armadillo) [dasypodidae],07843615-e1fc-49d8-9821-fd1d7ff2e773
+northern tamandua,True,exact scientific name,tamandua mexicana (northern tamandua) [myrmecophagidae],25248c94-2e54-4c9d-9939-0d8800296747
+ocelot,True,exact scientific name,leopardus pardalis (ocelot) [felidae],22976d14-d424-4f18-a67a-d8e1689cefcc
+olingo,False,genus group,bassaricyon alleni (eastern lowland olingo) [procyonidae],f8042d26-00a0-4dec-9d99-bb24c2bb1c7d
+paca,True,exact scientific name,cuniculus paca (spotted paca) [cuniculidae],32c0147f-1967-4644-b107-8133ae1f020a
+pacarana,True,exact scientific name,dinomys branickii (pacarana) [dinomyidae],485e93d1-fe8f-4e3f-9dd6-1f29390c20d7
+peccary,False,family group,pecari (pecari species) [tayassuidae],394f30d9-dbb3-400f-88bd-551078fbf44d
+peccary,False,family group, (peccary family) [tayassuidae],988b8b2d-6d3b-4c5f-899c-c76b6108b90b
+peters's duiker,True,exact scientific name,cephalophus callipygus (peters' duiker) [bovidae],ef8a2b86-0d37-420b-918a-e0517b0825e3
+porcupine,False,unmapped,,
+puma,True,exact scientific name,puma concolor (puma) [felidae],9c564562-9429-405c-8529-04cff7752282
+rabbit,False,unmapped,,
+red brocket deer,True,exact scientific name,mazama americana (red brocket) [cervidae],0dba69b2-dfd7-48af-8e64-e576cbda74c3
+red howler,False,unmapped,,
+red river hog,True,exact scientific name,potamochoerus porcus (red river hog) [suidae],9a52e12e-aa3c-4b25-9f1d-13b9d71106e7
+red-billed currasow,True,unmapped,,
+reticulated giraffe,True,unmapped,,
+saddleback tamarin ,True,exact common name or documented synonym,leontocebus fuscicollis (saddleback tamarin) [callitrichidae],d5120db5-2a59-45d7-a3ee-bc6d06b00b57
+spider monkey,False,genus group,ateles hybridus (variegated spider monkey) [atelidae],8d89eb76-e6bc-406b-bc71-dbc0837dca16
+spider monkey,False,genus group,ateles belzebuth (white-bellied spider monkey) [atelidae],11cd447b-2067-4a30-8c43-b6172993f08c
+spider monkey,False,genus group,ateles chamek (black-faced black spider monkey) [atelidae],a4a2a814-b05c-4dce-b1d2-124a44661804
+spix's guan,True,exact scientific name,penelope jacquacu (spix's guan) [cracidae],6071f8bb-793d-45f5-9013-8668014e86e3
+squirrel,False,family group,notocitellus annulatus (ring-tailed ground squirrel) [sciuridae],8866b53e-f3b0-4bfe-82ea-dcc106e9ea31
+squirrel,False,family group,sciurus colliaei (collie's squirrel) [sciuridae],fde8ac1d-6275-4f86-9b1f-814ef3d55223
+squirrel,False,family group,neotamias quadrivittatus (colorado chipmunk) [sciuridae],46229fae-6dc6-4f38-983f-f2b6e147e0e2
+squirrel,False,family group,sundasciurus hippurus (horse-tailed squirrel) [sciuridae],0e4a65dc-0e3a-446f-b248-9560fd615a66
+squirrel,False,family group, (sciuridae family) [sciuridae],e4d1e892-0e4b-475a-a8ac-b5c3502e0d55
+squirrel,False,family group,paraxerus boehmi (boehm's bush squirrel) [sciuridae],8d02d93a-7cfb-497e-850f-59898a145949
+squirrel,False,family group,sciurus ignitus (bolivian squirrel) [sciuridae],9af4d863-b129-4d47-9871-5f9c6f2fba39
+squirrel,False,family group,callospermophilus saturatus (cascade golden-mantled ground squirrel) [sciuridae],0a70bcbc-28fd-4cfd-be26-ca23bd258128
+squirrel,False,family group,marmota caligata (hoary marmot) [sciuridae],795fc464-9666-4839-a0b8-dd652662da7d
+squirrel,False,family group,sciurus carolinensis (eastern gray squirrel) [sciuridae],86f5b978-4f30-40cc-bd08-be9e3fba27a0
+squirrel,False,family group,sciurus aberti (abert's squirrel) [sciuridae],ff5c3cf5-1966-4044-b1e8-580e9fbaf059
+squirrel,False,family group,ratufa indica (indian giant squirrel) [sciuridae],5ecdd572-2281-4a90-a00e-92f48503773c
+squirrel,False,family group,sciurus igniventris (northern amazon red squirrel) [sciuridae],46bbb254-6a97-40f0-b07b-d229b211e6db
+squirrel,False,family group,paraxerus vexillarius (svynnerton's bush squirrel) [sciuridae],cb90a4d4-3e8d-4a31-b5ea-961f50bfc08b
+squirrel,False,family group,xerus rutilus (unstriped ground squirrel) [sciuridae],9d113466-c5b5-4f4f-a96e-997b8a9dcf0c
+squirrel,False,family group,eutamias sibiricus (siberian chipmunk) [sciuridae],b8fcd6ad-a58e-4d68-9661-0a7c4fe537fa
+squirrel,False,family group,callospermophilus lateralis (golden mantled ground squirrel) [sciuridae],a72e70e6-4979-40fc-831d-74121cbc0b93
+squirrel,False,family group,petaurista elegans (spotted giant flying squirrel) [sciuridae],0e8c1092-b02b-426e-a498-bf372cc8b93a
+squirrel,False,family group,funisciurus leucogenys (orange headed tree squirrel) [sciuridae],22aa81e3-8ce1-4548-be20-ea13a50553f5
+squirrel,False,family group,tamiops (tamiops species) [sciuridae],d35c166c-eb85-4083-80f7-8258f7c0c625
+squirrel,False,family group,urocitellus armatus (uinta ground squirrel) [sciuridae],6a13dc3c-d3f6-4409-a621-0aef1baf7784
+squirrel,False,family group,xerus erythropus (striped ground squirrel) [sciuridae],6b218406-8790-4580-b691-c9207a01a2fb
+squirrel,False,family group,heliosciurus ruwenzorii (ruwenzori sun squirrel) [sciuridae],1dc49d22-31a5-4ebc-8ea5-4a7d735f3e4b
+squirrel,False,family group,neotamias minimus (least chipmunk) [sciuridae],6785e65d-bba4-45f0-b7ae-3aa8be99540d
+squirrel,False,family group,neotamias umbrinus (uinta chipmunk) [sciuridae],93bd99ea-193d-4fec-ba55-e2dffd4621d8
+squirrel,False,family group,sciurus spadiceus (southern amazon red squirrel) [sciuridae],e89c255c-dcc9-4459-be88-b6e9128503e4
+squirrel,False,family group,ratufa affinis (pale giant squirrel) [sciuridae],a6049054-2182-47be-abad-cdec069ce7a6
+squirrel,False,family group,dremomys rufigenis (red-cheeked squirrel) [sciuridae],ac068717-6079-4aec-a5ab-99e8d14da40b
+squirrel,False,family group,xerus (xerus species) [sciuridae],b9d71614-e824-48df-93bd-162af5675912
+squirrel,False,family group,callosciurus notatus (plantain squirrel) [sciuridae],982cbeec-cf43-45f0-ae49-7218c85d53ba
+squirrel,False,family group,funisciurus carruthersi (carruther's mountain squirrel) [sciuridae],e387a329-ec4d-4f0e-87bd-1c637c2b4ad8
+squirrel,False,family group,funisciurus anerythrus (redness tree squirrel) [sciuridae],4385382e-2007-4b12-a150-54e63bbfee0d
+squirrel,False,family group,otospermophilus variegatus (rock squirrel) [sciuridae],4898c4d3-b7f2-4ce5-ae25-5d4acdfaa39c
+squirrel,False,family group,sundasciurus lowii (low's squirrel) [sciuridae],bbafe791-3129-4ac8-8118-321d43239a3b
+squirrel,False,family group,petaurista (petaurista species) [sciuridae],0ca61e4d-2bee-4256-bf03-52f6e4ca34fe
+squirrel,False,family group,glaucomys volans (mexican flying squirrel) [sciuridae],764a8bff-2ae5-4d5c-81d3-eb550732940f
+squirrel,False,family group,sciurus aestuans (guianan squirrel) [sciuridae],1bba4a10-b709-4fef-8640-451b5690caf4
+squirrel,False,family group,trogopterus xanthipes (complex-toothed flying squirrel) [sciuridae],3d46bd65-5e6b-429b-bafc-8ae6f475375f
+squirrel,False,family group,eutamias (eutamias species) [sciuridae],54579631-8d56-4aa3-9227-fef787abace6
+squirrel,False,family group,sciurus aureogaster (mexican gray squirrel) [sciuridae],1c3a9b8c-8413-457a-b62a-803792cc4a7d
+squirrel,False,family group,urocitellus undulatus (long-tailed ground squirrel) [sciuridae],aeebd4b3-d42c-48b4-93b9-77b150dc8997
+squirrel,False,family group,sciurus arizonensis (arizona gray squirrel) [sciuridae],0a2ec348-14c3-44d9-965f-80ec7681551c
+squirrel,False,family group,marmota himalayana (himalayan marmot) [sciuridae],8c8a05bc-62e4-45e9-91a8-93aeef454003
+squirrel,False,family group,ictidomys mexicanus (mexican ground squirrel) [sciuridae],07c94304-20e3-44dc-93f4-bbf3b19da6bd
+squirrel,False,family group,marmota (marmota species) [sciuridae],c9f7a600-58ec-40f7-ac9e-b777c07783f7
+squirrel,False,family group,cynomys ludovicianus (arizona black-tailed prairie dog) [sciuridae],fdc27cfb-3756-4794-992d-1d512f7c5474
+squirrel,False,family group,funisciurus pyrropus (fire-footed rope squirrel) [sciuridae],a17a9c95-9301-4c9c-884a-cbfc11fa743b
+squirrel,False,family group,hylopetes alboniger (particolored flying squirrel) [sciuridae],84980ca0-3cb4-49eb-ac0c-550eaed40a66
+squirrel,False,family group,paraxerus palliatus (red bush squirrel) [sciuridae],efaa7c26-2800-4dc7-8e8a-f581f394dc71
+squirrel,False,family group,paraxerus ochraceus (ochre bush squirrel) [sciuridae],858d6e76-684d-46c8-9c27-304c04cbb88a
+squirrel,False,family group,sciurus niger (eastern fox squirrel) [sciuridae],e07c537d-08b8-4c31-9768-51e4adf5a5ab
+squirrel,False,family group,neotamias senex (shadow chipmunk) [sciuridae],3c727840-a266-492f-b403-d3af7a595121
+squirrel,False,family group,rhinosciurus laticaudatus (shrew-faced squirrel) [sciuridae],a32b6378-c6fa-4d58-a182-1ff52b8edddd
+squirrel,False,family group,sciurotamias davidianus (pére david's rock squirrel) [sciuridae],b00fabc8-b05f-4e00-a0e3-ff39a714e5f8
+squirrel,False,family group,urocitellus richardsonii (richardson's ground squirrel) [sciuridae],33149db4-b72c-49ef-a279-94ebf19cbe87
+squirrel,False,family group,glaucomys sabrinus (carolina flying squirrel) [sciuridae],9cb9136f-84fc-4fca-b8da-52401e3981d9
+squirrel,False,family group,otospermophilus beecheyi (california ground squirrel) [sciuridae],d01f67fd-836b-4b25-89fc-2239e59f56b0
+squirrel,False,family group,xerospermophilus tereticaudus (round-tailed ground squirrel) [sciuridae],f10a66fe-0a06-4f36-b9ad-e255655ee115
+squirrel,False,family group,microsciurus (microsciurus species) [sciuridae],bc402390-cad2-4bd9-93b1-a3a7aef7adb4
+squirrel,False,family group,cynomys (cynomys species) [sciuridae],9d27cd05-5e49-4d56-ac9d-ef742fe1cfa2
+squirrel,False,family group,neotamias amoenus (yellow-pine chipmunk) [sciuridae],2e2e018d-1fd4-48a3-97bc-625461c10057
+squirrel,False,family group,menetes berdmorei (berdmore's squirrel) [sciuridae],9f852335-8d69-4ba0-8c88-92d29ecc4335
+squirrel,False,family group,marmota monax (woodchuck) [sciuridae],b9a7f328-3bb9-4326-9665-cc8ab5d870e1
+squirrel,False,family group,protoxerus stangeri (african giant squirrel) [sciuridae],8f9f148d-b152-467d-be08-bfed6cf291c8
+squirrel,False,family group,sciurus granatensis (red-tailed squirrel) [sciuridae],1cba8403-375b-4719-8099-daa4712cf386
+squirrel,False,family group,sciurus variegatoides (variegated squirrel) [sciuridae],0f7df16b-d8d7-4539-8420-a053d7fab30d
+squirrel,False,family group,funambulus palmarum (common palm squirrel) [sciuridae],633135f2-7b64-4a59-97aa-6e1a3c39bd7e
+squirrel,False,family group,tamiops maritimus (maritime striped squirrel) [sciuridae],d17ee71d-ac39-44cf-b189-5eabd120b26f
+squirrel,False,family group,lariscus insignis (three-striped ground squirrel) [sciuridae],67f8d7af-2d29-4b22-8810-71e798cac94d
+squirrel,False,family group,marmota sibirica (mongolian marmot) [sciuridae],fd8f5fbf-494b-4de4-969b-a8d2fdac7f38
+squirrel,False,family group,heliosciurus rufobrachium (red-legged sun squirrel) [sciuridae],d319ff8c-2178-4d59-968e-fad82b44efda
+squirrel,False,family group,callosciurus erythraeus (pallas's squirrel) [sciuridae],8de05af8-ee42-4603-ae80-d0d4da880182
+squirrel,False,family group,marmota marmota (alpine marmot) [sciuridae],6286f8b4-312f-4d04-a018-51a5d65be3f6
+squirrel,False,family group,sundasciurus juvencus (northern palawan tree squirrel) [sciuridae],33daa044-7cf6-42e9-b908-6f85b94701bb
+squirrel,False,family group,neotamias dorsalis (cliff chipmunk) [sciuridae],85dba961-ba18-4330-9783-8ffd476ffa96
+squirrel,False,family group,sciurus anomalus (caucasian squirrel) [sciuridae],33f5f924-adc0-4c05-8a54-6899a2fc5807
+squirrel,False,family group,sciurus stramineus (guayaquil squirrel) [sciuridae],d19ada53-e773-44bb-8e83-b9285376b6d8
+squirrel,False,family group,ratufa bicolor (black giant squirrel) [sciuridae],185c2482-9e60-47a2-ac40-81b5d78ffbbe
+squirrel,False,family group,sciurus vulgaris (eurasian red squirrel) [sciuridae],aba05f1e-020f-49ce-a5c3-528482e1c5ce
+squirrel,False,family group,callosciurus finlaysonii (variable squirrel) [sciuridae],0ad79cf9-e2a2-48ac-bc4e-f3ca24faeacc
+squirrel,False,family group,glaucomys (glaucomys species) [sciuridae],26364870-549e-42e6-80e8-52bcba12bfe0
+squirrel,False,family group,funisciurus congicus (congo rope squirrel) [sciuridae],f7936a36-e0bd-439e-9c84-80dcb962ff5a
+squirrel,False,family group,tamias striatus (eastern chipmunk) [sciuridae],1db1c6e2-2ea9-45a6-ab69-a730133298eb
+squirrel,False,family group,neotamias townsendii (townsend's chipmunk) [sciuridae],13263335-364f-4bf5-b732-50035863086f
+squirrel,False,family group,sciurillus (sciurillus species) [sciuridae],ec2b3d0c-1b4c-4cd8-954e-96c218be264e
+squirrel,False,family group,sundasciurus tenuis (slender squirrel) [sciuridae],538c156a-d783-44f4-a445-35d8c7f2cf74
+squirrel,False,family group,ammospermophilus harrisii (harris's antelope squirrel) [sciuridae],58436acd-e714-445f-a03c-48d205f8d9fe
+squirrel,False,family group,spermophilus erythrogenys (red-cheeked ground squirrel) [sciuridae],4e3ac52c-c777-441f-a220-508108dee71d
+squirrel,False,family group,marmota flaviventris (yellow-bellied marmot) [sciuridae],12aaee1d-c0e6-4c0c-ac13-5ff1eff8313a
+squirrel,False,family group,tamiasciurus hudsonicus (red squirrel) [sciuridae],b3f3e9e3-440d-44df-9a89-081f276c8bdd
+squirrel,False,family group,cynomys leucurus (white-tailed prairie dog) [sciuridae],af11c270-698d-4dd0-bc86-b661d8781b54
+squirrel,False,family group,ammospermophilus leucurus (white-tailed antelope squirrel) [sciuridae],f7fb32b6-1531-44e9-a7e2-a3197edafdb9
+squirrel,False,family group,sundasciurus philippinensis (philippine tree squirrel) [sciuridae],cc3c7cd2-b7e9-43da-af40-6e3074e4f454
+squirrel,False,family group,tamiasciurus douglasii (douglas's squirrel) [sciuridae],f67c4346-bbbd-43d5-9b19-b541d493019b
+squirrel,False,family group,paraxerus lucifer (black and red bush squirrel) [sciuridae],dd375353-f213-406c-8506-4fc118958a73
+squirrel,False,family group,tamiops swinhoei (swinhoe's striped squirrel) [sciuridae],0fbf41ad-443c-4569-a3ab-b36200ea70ef
+squirrel,False,family group,tamiasciurus (tamiasciurus species) [sciuridae],4e553460-a59c-4b30-a1f2-16f32bab800c
+squirrel,False,family group,paraxerus cepapi (smith's bush squirrel) [sciuridae],b509dbd0-97bd-44cf-9aea-116e3796c328
+squirrel,False,family group,microsciurus flaviventer (amazon dwarf squirrel) [sciuridae],2376f974-2f42-4a78-a2e1-cc6e3cea5d22
+squirrel,False,family group,neotamias sonomae (sonoma chipmunk) [sciuridae],aec8529a-01ae-4d7e-8f5b-1937aa5bfd82
+squirrel,False,family group,urocitellus columbianus (columbian ground squirrel) [sciuridae],1fe5e097-647f-4447-9766-a572187fc6b8
+squirrel,False,family group,callosciurus caniceps (grey-bellied squirrel) [sciuridae],49b92f05-d8ca-46f9-8b43-ee2873d8743c
+squirrel,False,family group,petaurista philippensis (indian giant flying squirrel) [sciuridae],7fe7e31a-154d-424c-89f9-c46b4a34bcd4
+squirrel,False,family group,neotamias merriami (merriam's chipmunk) [sciuridae],7e487297-83f6-443e-8e44-d94062ce4d88
+squirrel,False,family group,neotamias obscurus (california chipmunk) [sciuridae],bf92583d-3a1c-49e2-8883-868be0866f1b
+squirrel,False,family group,neotamias (neotamias species) [sciuridae],5a06cb57-9553-46f9-ace2-fcfddbcdc753
+squirrel,False,family group,aeromys tephromelas (black flying squirrel) [sciuridae],8bff2ed4-679e-4a5d-8874-948b9c4700b5
+squirrel,False,family group,dremomys pernyi (perny's long-nosed squirrel) [sciuridae],b4449821-3241-4cea-bd80-cf7891a9f9bc
+squirrel,False,family group,urocitellus (urocitellus species) [sciuridae],2279639f-8521-44dd-bf93-8ea84e42f64d
+squirrel,False,family group,neotamias siskiyou (siskiyou chipmunk) [sciuridae],a8f8b53d-9256-4b8f-8e50-cbab23138a7f
+squirrel,False,family group,sciurus (sciurus species) [sciuridae],88a54afe-71de-4833-b420-86630f9dfd86
+squirrel,False,family group,callosciurus prevostii (prevost's squirrel) [sciuridae],5fa97561-0c1d-468d-a47f-d94d5b1c9e71
+squirrel,False,family group,guerlinguetus brasiliensis (brazilian squirrel) [sciuridae],230c8c2d-4758-42c6-ac85-36a722f04977
+squirrel,False,family group,rheithrosciurus macrotis (tufted ground squirrel) [sciuridae],8388dd08-c7aa-4407-bc97-fe2673139d02
+squirrel,False,family group,notocitellus adocetus (lesser tropical ground squirel) [sciuridae],072d8e15-64e0-41a6-9e81-007bef444fff
+squirrel,False,family group,urocitellus beldingi (belding's ground squirrel) [sciuridae],0c4a2424-71c5-4637-b42a-f522b8381c4e
+squirrel,False,family group,neotamias speciosus (lodgepole chipmunk) [sciuridae],a71ae710-7033-40e6-8aa7-cba453daf950
+squirrel,False,family group,funisciurus lemniscatus (ribboned rope squirrel) [sciuridae],d2309561-3fe4-4e7d-88ee-429be08ef393
+squirrel,False,family group,sciurus nayaritensis (mexican fox squirrel) [sciuridae],6a6327f5-fd6d-4e02-9562-d65d261ef067
+squirrel,False,family group,sciurus deppei (deppe's squirrel) [sciuridae],134ef942-4e04-422b-a822-6f089949f3e3
+squirrel,False,family group,sciurus griseus (western gray squirrel) [sciuridae],16ec4010-f175-4de7-8a99-85aadec3963b
+squirrel,False,family group,petaurista petaurista (red giant flying squirrel) [sciuridae],ed6e4617-a719-4784-acf8-ec46879ae8f3
+squirrel,False,family group,tamias (tamias species) [sciuridae],8a9cc0e5-2fe9-411a-a4f3-982f56a1e68a
+squirrel monkey,False,genus group,saimiri boliviensis (bolivian/peruvian squirrel monkey) [cebidae],a1cc00d4-9082-4b20-b1bc-aeee3e195c70
+squirrel monkey,False,genus group,saimiri (saimiri species) [cebidae],a12be0a5-ac69-4da2-a4c4-feda1d4a6f42
+squirrel monkey,False,genus group,saimiri sciureus (common squirrel monkey) [cebidae],38be5860-88eb-4aee-8055-67db8342c8ac
+tayra,True,exact scientific name,eira barbara (tayra) [mustelidae],6d0d096e-79b8-4fbe-90e1-044e41e24c2c
+trumpeter,False,genus group,psophia ochroptera (ochre-winged trumpeter) [psophiidae],711807fc-ba18-4107-bb8f-daf9caea5c13
+trumpeter,False,genus group,psophia obscura (black-winged trumpeter) [psophiidae],8d3957d7-0150-4d46-9a8b-c7278d9d0b9d
+trumpeter,False,genus group,psophia crepitans (gray-winged trumpeter) [psophiidae],ef405f67-563e-4311-ae9c-63f44ee7a9aa
+trumpeter,False,genus group,psophia leucoptera (white-winged trumpeter) [psophiidae],33eb439a-de3d-4f9f-b6d8-f0763533d116
+trumpeter,False,genus group,psophia viridis (dark-winged trumpeter) [psophiidae],cd8d5ed3-16a1-40f3-bec9-1e3b96e3d8f9
+trumpeter,False,genus group,psophia (psophia species) [psophiidae],5f55ff8f-bf76-4454-89f2-d92b9cd3978d
+trumpeter,False,genus group,psophia dextralis (olive-winged trumpeter) [psophiidae],199a9842-5e9d-43f8-ace6-2bfe868a81c9
+white-lipped peccary,True,exact scientific name,tayassu pecari (white-lipped peccary) [tayassuidae],575008c3-8e3b-4efe-8da6-47631d60d5b7
+white-nosed coati,True,exact scientific name,nasua narica (white-nosed coati) [procyonidae],1df7d5e4-16ac-4533-81f7-b2e6c8a0ff00
+wild boar,True,exact scientific name,sus scrofa (wild boar) [suidae],d372cda5-a8ca-4b7b-97ed-4e4fab9c9b4b
+woolly opossum,False,genus group,caluromys philander (bare-tailed woolly opossum) [didelphidae],5c15d334-fffa-4fc5-b706-a6700b5e6bd4
+woolly opossum,False,genus group,caluromys lanatus (brown-eared woolly opossum) [didelphidae],0697cbbf-d958-4bcd-9aea-117cbc5fceeb
+woolly opossum,False,genus group,caluromys (caluromys species) [didelphidae],bab83cdb-9bcc-4364-9bd1-c9e21b654a42
+woolly opossum,False,genus group,caluromys derbianus (central american woolly opossum) [didelphidae],1e2c064c-0f62-4cdf-bf7d-aa135140b1f2

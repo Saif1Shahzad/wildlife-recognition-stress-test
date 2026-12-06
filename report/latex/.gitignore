@@ -1,0 +1,13 @@
+# LaTeX build artifacts (main.pdf is a deliverable and is kept)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.synctex.gz
+*.toc
+*.xdv

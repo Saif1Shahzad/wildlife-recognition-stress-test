@@ -1,0 +1,40 @@
+% ===========================================================================
+%  Wildlife Recognition Stress Test -- Final Project Report
+%  Build:  latexmk -pdf main.tex     (or pdflatex -> bibtex -> pdflatex x2)
+% ===========================================================================
+\documentclass[11pt,a4paper]{article}
+
+\input{preamble}
+
+\begin{document}
+
+\input{sections/00_titlepage}
+
+\input{sections/00_abstract}
+
+\clearpage
+\setcounter{tocdepth}{2}
+{\small\tableofcontents}
+\clearpage
+
+\input{sections/01_introduction}
+\input{sections/02_literature}
+\input{sections/03_baseline}
+\input{sections/04_dataset}
+\input{sections/05_failure}
+\input{sections/06_proposed}
+\input{sections/07_implementation}
+\input{sections/08_experiments}
+\input{sections/09_discussion}
+\input{sections/10_conclusion}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+\input{sections/11_appendix}
+
+\end{document}

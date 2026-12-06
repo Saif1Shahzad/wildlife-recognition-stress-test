@@ -1,0 +1,161 @@
+\section{Baseline Methodology and System Architecture}
+\label{sec:baseline}
+
+The baseline package (\code{baseline/}) reproduces two independent
+reference systems over the same clips: the Real-Wild-VLM recognition
+protocol~\citep{deng2026realwildvlm} and a MegaDetector\,+\,ByteTrack counting
+pipeline in the style of SA-FARI evaluations~\citep{safari2025}. The two paths
+share only the video decoder, which matters for the analysis in
+Section~\ref{sec:failure}: recognition errors and counting errors are produced
+by different components and can be attributed separately.
+Figure~\ref{fig:arch-baseline} shows the arrangement. An automated check
+enforces the separation at the source level --- the \code{baseline/} package
+contains zero imports from \code{improved/}.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[node distance=5mm and 6mm]
+  \node[io, text width=15mm] (vid) {clip\\\code{.mp4}};
+
+  % recognition path
+  \node[stage, above right=3mm and 7mm of vid] (samp)
+    {segment-centre\\sampling\\$N{=}10$, 768\,px};
+  \node[stage, right=of samp, text width=27mm] (prm)
+    {prompt builder\\\code{baseline} / \code{p1} / \code{p2}\\51-label list};
+  \node[model, right=of prm] (vlm)
+    {Qwen2.5-VL-7B\\4-bit MLX or BF16\\greedy, 48 tokens};
+  \node[stage, right=of vlm] (par)
+    {strict parser\\NFKC + aliases};
+  \node[io, right=of par, text width=20mm] (rout)
+    {species or\\\code{EMPTY}\\+ High/Low};
+
+  % counting path
+  \node[stage, below right=3mm and 7mm of vid] (samp2)
+    {uniform sampling\\15 frames};
+  \node[model, right=of samp2, text width=31mm] (det)
+    {MegaDetectorV6\\\code{MDV6-yolov10-c}\\cache $\tau_{\min}{=}0.10$};
+  \node[stage, right=of det] (filt)
+    {confidence filter\\$\tau{=}0.25$};
+  \node[model, right=of filt] (byte)
+    {ByteTrack\\(Supervision)};
+  \node[io, right=of byte, text width=36mm] (cout)
+    {\code{det\_track\_count}\\\code{det\_max\_per\_frame}};
+
+  \draw[flow] (vid.east) -- ++(2.5mm,0) |- (samp.west);
+  \draw[flow] (vid.east) -- ++(2.5mm,0) |- (samp2.west);
+  \foreach \a/\b in {samp/prm, prm/vlm, vlm/par, par/rout,
+                     samp2/det, det/filt, filt/byte, byte/cout}
+    \draw[flow] (\a) -- (\b);
+
+  \node[grouplab, text=stepblue, anchor=south west]
+    at ([yshift=1.6mm]samp.north west) {recognition path};
+  \node[grouplab, text=basered, anchor=north west]
+    at ([yshift=-1.6mm]samp2.south west) {counting path};
+\end{tikzpicture}}
+\caption{Baseline architecture. The recognition and counting paths run
+independently over the same clip, so a wrong species label and a wrong animal
+count are attributable to different components. The detector cache stores raw
+boxes at the lowest threshold any experiment needs
+($\tau_{\min}{=}0.10$) and every later stage filters that cached evidence,
+which keeps detector latency and detector behaviour identical across all
+configurations compared in Section~\ref{sec:experiments}.}
+\label{fig:arch-baseline}
+\end{figure}
+
+\subsection{Recognition path}
+
+Frame selection follows the protocol exactly. For a clip of $T$ frames and
+$N{=}10$ samples, frame $i$ is taken at the centre of the $i$-th temporal
+segment,
+\begin{equation}
+  k_i = \left\lfloor \frac{(2i+1)\,T}{2N} \right\rfloor ,
+  \qquad i = 0,\dots,N-1 ,
+  \label{eq:sampling}
+\end{equation}
+Equation~\eqref{eq:sampling} is implemented in integer arithmetic so the
+indices are reproducible across platforms and decoder versions. Each sampled
+frame is resized so its longer edge equals 768 pixels, preserving aspect ratio,
+with area interpolation when downscaling and bilinear when upscaling.
+
+The three prompts differ in their output grammar, which is the design feature
+that drives the behaviour we measure later. The \code{baseline} prompt permits
+only \code{Label|High} or \code{Label|Low}; it is structurally incapable of
+reporting an empty clip. \code{p1} adds \code{EMPTY|High} together with an
+instruction that a false positive on an empty clip is a critical error.
+\code{p2} keeps that rejection rule and adds cross-frame consistency checking,
+an instruction to prioritise silhouette and body proportion over colour under
+infrared, and five species-pair disambiguation cues.
+
+Model responses pass through a deliberately strict parser. After trimming, a
+reply must match
+\begin{center}
+\verb!^([^|\r\n]+)\|\s*(high|low)$!
+\end{center}
+and the label is then
+normalised with Unicode NFKC, case-folded, whitespace-collapsed, and looked up
+in an alias table covering 51 normalised labels through 87 surface forms.
+Anything that fails is flagged \code{parse\_error} and kept in the denominator
+rather than dropped, so a model that answers unparseably is scored as wrong
+rather than excused. The plain prompt produced one parse error across the 218
+test clips, and two across the 94 development clips.
+
+\subsection{Counting path}
+
+The counting path samples 15 frames uniformly and runs MegaDetectorV6 on each.
+Raw detections are written to a cache keyed by file size, modification time,
+frame count and threshold, scored at the lowest threshold any experiment will
+need ($\tau_{\min}{=}0.10$). Counting then filters the cached boxes at
+$\tau{=}0.25$ and passes them to ByteTrack. Two counts are recorded: the number
+of confirmed track identities (\code{det\_track\_count}, the baseline's reported
+\code{animal\_count}) and the maximum simultaneous detections in any single
+frame (\code{det\_max\_per\_frame}). Keeping both costs nothing and turns out to
+matter, because they behave differently on the dense aerial clips.
+
+Counting quality is reported as mean absolute error against the manifest count,
+\begin{equation}
+  \mathrm{MAE} = \frac{1}{|\mathcal{C}|}\sum_{c \in \mathcal{C}}
+                 \bigl| \hat{n}_c - n_c \bigr| ,
+  \label{eq:mae}
+\end{equation}
+over all clips $\mathcal{C}$ for which a prediction exists, empty clips
+included --- a detector that fires on a rock is penalised here as well as in the
+rejection metrics.
+
+\subsection{Documented deviations from the published protocol}
+\label{sec:deviations}
+
+Four deviations were unavoidable, and we record them because they bound how
+directly our baseline numbers can be compared with published ones. They are
+listed in full in \code{docs/baseline\_deviations.md}.
+
+\emph{Quantisation and decoding.} We run Qwen2.5-VL-7B~\citep{bai2025qwen25vl}
+from 4-bit MLX weights on Apple Silicon, and from \code{bfloat16} Hugging Face
+weights on CUDA. Decoding is greedy ($\text{temperature}{=}0$) with a 48-token
+limit. The source describes unified decoding but does not supply every value,
+so these are our choices, held fixed across all prompts and configurations.
+
+\emph{Reconstructed prompt wording.} Parts of \code{p1} and \code{p2} are
+elided in the source. For \code{p1} we reconstructed an introduction naming a
+single camera-trap video and an instruction to choose exactly one valid label
+when an animal is clearly present. For \code{p2} we added the consistency and
+infrared-invariance instructions described above. The runner records when it
+falls back to this generic reconstruction.
+
+\emph{Locally derived \code{p2} cues.} The published cues target Northeast
+Asian species pairs that do not occur in our data. We replaced them with five
+cues derived from the plain baseline's most frequent confusions on the
+\emph{development} split only --- coati versus squirrel and squirrel monkey
+(merged into one cue), trumpeter versus Spix's guan, pacarana versus squirrel,
+nine-banded armadillo versus squirrel, and puma versus ocelot. Each cue
+describes visible anatomy. The cues were frozen before any test-split run, and
+no held-out prediction informed their selection.
+
+\emph{Label vocabulary.} The closed label list is our manifest's 51 labels
+rather than the source's, because the species do not overlap.
+
+Because of these differences our baseline numbers measure \emph{this}
+reproduction on \emph{this} data. They are a valid reference point for the
+comparisons in Section~\ref{sec:experiments}, which hold the reproduction fixed
+and change one component at a time, but they are not a replication check on the
+published results.

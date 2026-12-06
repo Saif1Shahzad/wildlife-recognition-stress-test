@@ -1,0 +1,935 @@
+{
+  "signature": "15821d08882f023455670a3443b1ac44681be39538f4a08c4a1acf2ad40e6b02",
+  "predictions": {
+    "sa_fari_000640.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "white-nosed coati | High",
+      "animal_count": 1,
+      "latency_seconds": 9.794170500994369,
+      "vlm_latency_seconds": 3.5258241670017014
+    },
+    "sa_fari_000150.mp4": {
+      "species": "tayra",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "tayra | High",
+      "animal_count": 1,
+      "latency_seconds": 7.679201334001846,
+      "vlm_latency_seconds": 4.291270999994595
+    },
+    "sa_fari_000536.mp4": {
+      "species": "spix's guan",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "spix's guan | High",
+      "animal_count": 2,
+      "latency_seconds": 7.601791666995268,
+      "vlm_latency_seconds": 5.0044280830043135
+    },
+    "sa_fari_000467.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "white-nosed coati | High",
+      "animal_count": 1,
+      "latency_seconds": 10.950906208003289,
+      "vlm_latency_seconds": 4.813751791996765
+    },
+    "sa_fari_000261.mp4": {
+      "species": "paca",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "paca | High",
+      "animal_count": 1,
+      "latency_seconds": 8.60058954100532,
+      "vlm_latency_seconds": 5.037044666998554
+    },
+    "sa_fari_000005.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "white-nosed coati | High",
+      "animal_count": 1,
+      "latency_seconds": 6.373132542001258,
+      "vlm_latency_seconds": 4.02300500000274
+    },
+    "sa_fari_000487.mp4": {
+      "species": "rabbit",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "rabbit | High",
+      "animal_count": 1,
+      "latency_seconds": 7.81041033299698,
+      "vlm_latency_seconds": 4.071245083003305
+    },
+    "sa_fari_000171.mp4": {
+      "species": "african elephant",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "african elephant | High",
+      "animal_count": 3,
+      "latency_seconds": 7.155322542002978,
+      "vlm_latency_seconds": 5.120845375000499
+    },
+    "sa_fari_000402.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "white-nosed coati | High",
+      "animal_count": 1,
+      "latency_seconds": 8.058787375000975,
+      "vlm_latency_seconds": 5.545219082996482
+    },
+    "sa_fari_000296.mp4": {
+      "species": "spix's guan",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "spix's guan | High",
+      "animal_count": 2,
+      "latency_seconds": 8.290608499999507,
+      "vlm_latency_seconds": 4.967482165993715
+    },
+    "sa_fari_000752.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "white-nosed coati | High",
+      "animal_count": 1,
+      "latency_seconds": 7.828098790996592,
+      "vlm_latency_seconds": 4.362908374998369
+    },
+    "sa_fari_000615.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "white-nosed coati | High",
+      "animal_count": 1,
+      "latency_seconds": 7.4743056670013175,
+      "vlm_latency_seconds": 3.8280661669996334
+    },
+    "sa_fari_000369.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "confidence": "low",
+      "parse_error": false,
+      "raw_output": "squirrel | Low",
+      "animal_count": 2,
+      "latency_seconds": 11.713813416994526,
+      "vlm_latency_seconds": 4.333180000001448
+    },
+    "sa_fari_000367.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "white-nosed coati | High",
+      "animal_count": 1,
+      "latency_seconds": 7.37542150000445,
+      "vlm_latency_seconds": 3.8537107090014615
+    },
+    "sa_fari_000233.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "confidence": "low",
+      "parse_error": false,
+      "raw_output": "squirrel | Low",
+      "animal_count": 1,
+      "latency_seconds": 7.834910581994336,
+      "vlm_latency_seconds": 4.702071959000023
+    },
+    "sa_fari_000611.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "white-nosed coati | High",
+      "animal_count": 2,
+      "latency_seconds": 6.757404208998196,
+      "vlm_latency_seconds": 3.519778458001383
+    },
+    "sa_fari_000046.mp4": {
+      "species": "pacarana",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "pacarana | High",
+      "animal_count": 3,
+      "latency_seconds": 6.059683834002499,
+      "vlm_latency_seconds": 4.409885209002823
+    },
+    "sa_fari_000079.mp4": {
+      "species": "spix's guan",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "spix's guan | High",
+      "animal_count": 4,
+      "latency_seconds": 6.4334851670028,
+      "vlm_latency_seconds": 3.568026416003704
+    },
+    "sa_fari_000258.mp4": {
+      "species": "spix's guan",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "spix's guan | High",
+      "animal_count": 2,
+      "latency_seconds": 7.349187374995381,
+      "vlm_latency_seconds": 4.0182294999976875
+    },
+    "sa_fari_000603.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "white-nosed coati | High",
+      "animal_count": 2,
+      "latency_seconds": 8.10752937500365,
+      "vlm_latency_seconds": 3.6015257089966326
+    },
+    "sa_fari_000790.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "white-nosed coati | High",
+      "animal_count": 1,
+      "latency_seconds": 11.150880875004077,
+      "vlm_latency_seconds": 3.933965125004761
+    },
+    "sa_fari_000618.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "white-nosed coati | High",
+      "animal_count": 2,
+      "latency_seconds": 5.416305291004392,
+      "vlm_latency_seconds": 3.7296952079996117
+    },
+    "sa_fari_000448.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "white-nosed coati | High",
+      "animal_count": 1,
+      "latency_seconds": 5.806877958999394,
+      "vlm_latency_seconds": 3.7325469579955097
+    },
+    "sa_fari_000035.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "white-nosed coati | High",
+      "animal_count": 5,
+      "latency_seconds": 8.494730166999943,
+      "vlm_latency_seconds": 4.938751624998986
+    },
+    "sa_fari_000468.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "white-nosed coati | High",
+      "animal_count": 3,
+      "latency_seconds": 12.145065000000614,
+      "vlm_latency_seconds": 5.070157750000362
+    },
+    "sa_fari_000041.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "white-nosed coati | High",
+      "animal_count": 2,
+      "latency_seconds": 7.043028208001488,
+      "vlm_latency_seconds": 5.154083707995596
+    },
+    "sa_fari_000024.mp4": {
+      "species": "pacarana",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "pacarana | High",
+      "animal_count": 2,
+      "latency_seconds": 5.324716749997606,
+      "vlm_latency_seconds": 3.6705564579970087
+    },
+    "sa_fari_000805.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "white-nosed coati | High",
+      "animal_count": 1,
+      "latency_seconds": 4.435198290997505,
+      "vlm_latency_seconds": 3.412301291995391
+    },
+    "sa_fari_000160.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "white-nosed coati | High",
+      "animal_count": 2,
+      "latency_seconds": 12.566943707999599,
+      "vlm_latency_seconds": 5.5555079160039895
+    },
+    "sa_fari_000542.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "white-nosed coati | High",
+      "animal_count": 1,
+      "latency_seconds": 7.831182959002035,
+      "vlm_latency_seconds": 4.354513040998427
+    },
+    "sa_fari_000285.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "white-nosed coati | High",
+      "animal_count": 1,
+      "latency_seconds": 8.603301126004226,
+      "vlm_latency_seconds": 5.2930621249979595
+    },
+    "sa_fari_000480.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "squirrel | High",
+      "animal_count": 3,
+      "latency_seconds": 8.564730749993032,
+      "vlm_latency_seconds": 4.333957832997839
+    },
+    "sa_fari_000252.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "white-nosed coati | High",
+      "animal_count": 2,
+      "latency_seconds": 8.134570457998052,
+      "vlm_latency_seconds": 4.4683944579956005
+    },
+    "sa_fari_000235.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "white-nosed coati | High",
+      "animal_count": 1,
+      "latency_seconds": 6.877010541000345,
+      "vlm_latency_seconds": 3.803380459001346
+    },
+    "sa_fari_000447.mp4": {
+      "species": "baird's tapir",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "baird's tapir | High",
+      "animal_count": 1,
+      "latency_seconds": 8.663383250001061,
+      "vlm_latency_seconds": 5.268892000000051
+    },
+    "sa_fari_000620.mp4": {
+      "species": "spix's guan",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "spix's guan | High",
+      "animal_count": 2,
+      "latency_seconds": 7.359987332998571,
+      "vlm_latency_seconds": 5.068459875001281
+    },
+    "caltech_6f18b44a-5567-11e8-b0ee-dca9047ef277.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "latency_seconds": 1.5722287080061506,
+      "vlm_latency_seconds": 0.0
+    },
+    "caltech_701ae4cf-5567-11e8-ba31-dca9047ef277.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "latency_seconds": 0.5893284580051841,
+      "vlm_latency_seconds": 0.0
+    },
+    "caltech_6f00a275-5567-11e8-8960-dca9047ef277.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "white-nosed coati | High",
+      "animal_count": 2,
+      "latency_seconds": 4.727906208001514,
+      "vlm_latency_seconds": 3.9059870409982977
+    },
+    "caltech_7011cde3-5567-11e8-b734-dca9047ef277.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "confidence": "low",
+      "parse_error": false,
+      "raw_output": "squirrel | Low",
+      "animal_count": 1,
+      "latency_seconds": 5.830433125000127,
+      "vlm_latency_seconds": 5.120452750001277
+    },
+    "caltech_6efed34a-5567-11e8-8d30-dca9047ef277.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "confidence": "low",
+      "parse_error": false,
+      "raw_output": "squirrel | Low",
+      "animal_count": 1,
+      "latency_seconds": 4.784020250001049,
+      "vlm_latency_seconds": 3.881511917003081
+    },
+    "caltech_6f198468-5567-11e8-9bec-dca9047ef277.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "latency_seconds": 0.6158680000007735,
+      "vlm_latency_seconds": 0.0
+    },
+    "caltech_6f1b9085-5567-11e8-bad6-dca9047ef277.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "white-nosed coati | High",
+      "animal_count": 1,
+      "latency_seconds": 4.435954541000683,
+      "vlm_latency_seconds": 3.724518667004304
+    },
+    "caltech_701989fa-5567-11e8-8c63-dca9047ef277.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "white-nosed coati | High",
+      "animal_count": 1,
+      "latency_seconds": 6.647943208001379,
+      "vlm_latency_seconds": 5.997799208998913
+    },
+    "caltech_70191f42-5567-11e8-b43f-dca9047ef277.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "white-nosed coati | High",
+      "animal_count": 1,
+      "latency_seconds": 4.415433124999254,
+      "vlm_latency_seconds": 3.6744812079996336
+    },
+    "caltech_6f17279c-5567-11e8-ab40-dca9047ef277.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "white-nosed coati | High",
+      "animal_count": 1,
+      "latency_seconds": 4.575626541001839,
+      "vlm_latency_seconds": 3.876149165997049
+    },
+    "caltech_701b2d59-5567-11e8-8958-dca9047ef277.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "latency_seconds": 0.6369383749988629,
+      "vlm_latency_seconds": 0.0
+    },
+    "caltech_701b349e-5567-11e8-a7bf-dca9047ef277.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "confidence": "low",
+      "parse_error": false,
+      "raw_output": "squirrel | Low",
+      "animal_count": 2,
+      "latency_seconds": 4.485907250000309,
+      "vlm_latency_seconds": 3.794947083995794
+    },
+    "caltech_701993dc-5567-11e8-9df5-dca9047ef277.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "latency_seconds": 0.6963122909946833,
+      "vlm_latency_seconds": 0.0
+    },
+    "caltech_6f10faf0-5567-11e8-9c96-dca9047ef277.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "latency_seconds": 0.6668067499995232,
+      "vlm_latency_seconds": 0.0
+    },
+    "caltech_6f186859-5567-11e8-b2a7-dca9047ef277.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "confidence": "low",
+      "parse_error": false,
+      "raw_output": "squirrel | Low",
+      "animal_count": 2,
+      "latency_seconds": 4.375960749996011,
+      "vlm_latency_seconds": 3.6410582499956945
+    },
+    "sa_fari_000620_low_light.mp4": {
+      "species": "spix's guan",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "spix's guan | High",
+      "animal_count": 2,
+      "latency_seconds": 5.460114084005909,
+      "vlm_latency_seconds": 4.517533332997118
+    },
+    "sa_fari_000620_blur.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "white-nosed coati | High",
+      "animal_count": 3,
+      "latency_seconds": 5.999180999999226,
+      "vlm_latency_seconds": 5.201117040996905
+    },
+    "sa_fari_000620_downscale.mp4": {
+      "species": "spix's guan",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "spix's guan | High",
+      "animal_count": 1,
+      "latency_seconds": 5.236317166996741,
+      "vlm_latency_seconds": 4.467358583999157
+    },
+    "sa_fari_000620_occlusion.mp4": {
+      "species": "spix's guan",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "spix's guan | High",
+      "animal_count": 2,
+      "latency_seconds": 5.272187000002305,
+      "vlm_latency_seconds": 4.453562125003373
+    },
+    "sa_fari_000235_low_light.mp4": {
+      "species": "paca",
+      "is_empty": false,
+      "confidence": "low",
+      "parse_error": false,
+      "raw_output": "paca | Low",
+      "animal_count": 1,
+      "latency_seconds": 5.006945540997549,
+      "vlm_latency_seconds": 3.7108611250005197
+    },
+    "sa_fari_000235_blur.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "white-nosed coati | High",
+      "animal_count": 1,
+      "latency_seconds": 4.862345459001517,
+      "vlm_latency_seconds": 3.808034708003106
+    },
+    "sa_fari_000235_downscale.mp4": {
+      "species": "paca",
+      "is_empty": false,
+      "confidence": "low",
+      "parse_error": false,
+      "raw_output": "paca | Low",
+      "animal_count": 1,
+      "latency_seconds": 4.764947874995414,
+      "vlm_latency_seconds": 3.705769958003657
+    },
+    "sa_fari_000235_occlusion.mp4": {
+      "species": "paca",
+      "is_empty": false,
+      "confidence": "low",
+      "parse_error": false,
+      "raw_output": "paca | Low",
+      "animal_count": 1,
+      "latency_seconds": 4.874861792995944,
+      "vlm_latency_seconds": 3.7115940829971805
+    },
+    "sa_fari_000805_low_light.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "confidence": "low",
+      "parse_error": false,
+      "raw_output": "squirrel | Low",
+      "animal_count": 2,
+      "latency_seconds": 4.27078433400311,
+      "vlm_latency_seconds": 3.5235481669951696
+    },
+    "sa_fari_000805_blur.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "white-nosed coati | High",
+      "animal_count": 2,
+      "latency_seconds": 4.240038666997862,
+      "vlm_latency_seconds": 3.6000200409980607
+    },
+    "sa_fari_000805_downscale.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "white-nosed coati | High",
+      "animal_count": 2,
+      "latency_seconds": 4.236443583999062,
+      "vlm_latency_seconds": 3.605412791002891
+    },
+    "sa_fari_000805_occlusion.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "white-nosed coati | High",
+      "animal_count": 2,
+      "latency_seconds": 3.8840385410003364,
+      "vlm_latency_seconds": 3.1831759169945144
+    },
+    "sa_fari_000447_low_light.mp4": {
+      "species": "baird's tapir",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "baird's tapir | High",
+      "animal_count": 2,
+      "latency_seconds": 5.956991499999276,
+      "vlm_latency_seconds": 5.033031958999345
+    },
+    "sa_fari_000447_blur.mp4": {
+      "species": "baird's tapir",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "baird's tapir | High",
+      "animal_count": 1,
+      "latency_seconds": 5.108196207995206,
+      "vlm_latency_seconds": 4.279979124999954
+    },
+    "sa_fari_000447_downscale.mp4": {
+      "species": "baird's tapir",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "baird's tapir | High",
+      "animal_count": 1,
+      "latency_seconds": 6.4963096259962185,
+      "vlm_latency_seconds": 5.670785999995132
+    },
+    "sa_fari_000447_occlusion.mp4": {
+      "species": "baird's tapir",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "baird's tapir | High",
+      "animal_count": 1,
+      "latency_seconds": 6.3319464169981075,
+      "vlm_latency_seconds": 5.44804295799986
+    },
+    "sa_fari_000542_low_light.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "white-nosed coati | High",
+      "animal_count": 1,
+      "latency_seconds": 4.668274417002976,
+      "vlm_latency_seconds": 3.7607269169966457
+    },
+    "sa_fari_000542_blur.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "white-nosed coati | High",
+      "animal_count": 1,
+      "latency_seconds": 6.58953699900303,
+      "vlm_latency_seconds": 5.796325041003001
+    },
+    "sa_fari_000542_downscale.mp4": {
+      "species": "ninebanded armadillo",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "ninebanded armadillo | High",
+      "animal_count": 1,
+      "latency_seconds": 4.61300283399396,
+      "vlm_latency_seconds": 3.866579917004856
+    },
+    "sa_fari_000542_occlusion.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "white-nosed coati | High",
+      "animal_count": 1,
+      "latency_seconds": 5.647429333992477,
+      "vlm_latency_seconds": 4.763475500003551
+    },
+    "sa_fari_000252_low_light.mp4": {
+      "species": "pacarana",
+      "is_empty": false,
+      "confidence": "low",
+      "parse_error": false,
+      "raw_output": "pacarana | Low",
+      "animal_count": 2,
+      "latency_seconds": 5.528012833998218,
+      "vlm_latency_seconds": 4.599389374998282
+    },
+    "sa_fari_000252_blur.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "latency_seconds": 0.6925373329977447,
+      "vlm_latency_seconds": 0.0
+    },
+    "sa_fari_000252_downscale.mp4": {
+      "species": "paca",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "paca | High",
+      "animal_count": 1,
+      "latency_seconds": 5.73195766599747,
+      "vlm_latency_seconds": 4.924301125000056
+    },
+    "sa_fari_000252_occlusion.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "white-nosed coati | High",
+      "animal_count": 2,
+      "latency_seconds": 5.247384082998906,
+      "vlm_latency_seconds": 4.307856083003571
+    },
+    "sa_fari_000285_low_light.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "white-nosed coati | High",
+      "animal_count": 2,
+      "latency_seconds": 6.292624500001693,
+      "vlm_latency_seconds": 5.381512583000585
+    },
+    "sa_fari_000285_blur.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "white-nosed coati | High",
+      "animal_count": 1,
+      "latency_seconds": 6.20653566600231,
+      "vlm_latency_seconds": 5.390836208993278
+    },
+    "sa_fari_000285_downscale.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "white-nosed coati | High",
+      "animal_count": 2,
+      "latency_seconds": 5.977112208001927,
+      "vlm_latency_seconds": 5.184964749998471
+    },
+    "sa_fari_000285_occlusion.mp4": {
+      "species": "puma",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "puma | High",
+      "animal_count": 2,
+      "latency_seconds": 5.963930416997755,
+      "vlm_latency_seconds": 5.09292275000189
+    },
+    "sa_fari_000160_low_light.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "white-nosed coati | High",
+      "animal_count": 2,
+      "latency_seconds": 4.850649291001901,
+      "vlm_latency_seconds": 3.7468347499961965
+    },
+    "sa_fari_000160_blur.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "latency_seconds": 0.7508297500025947,
+      "vlm_latency_seconds": 0.0
+    },
+    "sa_fari_000160_downscale.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "white-nosed coati | High",
+      "animal_count": 2,
+      "latency_seconds": 6.531489666998823,
+      "vlm_latency_seconds": 5.474354208003206
+    },
+    "sa_fari_000160_occlusion.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "white-nosed coati | High",
+      "animal_count": 3,
+      "latency_seconds": 5.486266542004159,
+      "vlm_latency_seconds": 4.307254792001913
+    },
+    "sa_fari_000480_low_light.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "white-nosed coati | High",
+      "animal_count": 2,
+      "latency_seconds": 5.022804376003478,
+      "vlm_latency_seconds": 3.9544077919999836
+    },
+    "sa_fari_000480_blur.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "white-nosed coati | High",
+      "animal_count": 1,
+      "latency_seconds": 4.806620417006343,
+      "vlm_latency_seconds": 3.9676217080050264
+    },
+    "sa_fari_000480_downscale.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "squirrel | High",
+      "animal_count": 2,
+      "latency_seconds": 5.677755499003979,
+      "vlm_latency_seconds": 4.82420433399966
+    },
+    "sa_fari_000480_occlusion.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "squirrel | High",
+      "animal_count": 2,
+      "latency_seconds": 5.109615332996327,
+      "vlm_latency_seconds": 4.0371568749978906
+    },
+    "kabr_18_01_2023_session_7-DJI_0070_000360.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "latency_seconds": 0.8024001250014408,
+      "vlm_latency_seconds": 0.0
+    },
+    "kabr_18_01_2023_session_7-DJI_0070_003060.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "white-nosed coati | High",
+      "animal_count": 1,
+      "latency_seconds": 4.223372957996617,
+      "vlm_latency_seconds": 3.399052708002273
+    },
+    "kabr_12_01_23-DJI_0002_002545.mp4": {
+      "species": "reticulated giraffe",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "reticulated giraffe | High",
+      "animal_count": 3,
+      "latency_seconds": 4.354904415999044,
+      "vlm_latency_seconds": 3.424331500005792
+    },
+    "kabr_18_01_2023_session_7-DJI_0070_003960.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "latency_seconds": 0.7241188339976361,
+      "vlm_latency_seconds": 0.0
+    },
+    "kabr_18_01_2023_session_7-DJI_0070_001260.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "white-nosed coati | High",
+      "animal_count": 2,
+      "latency_seconds": 4.274466040995321,
+      "vlm_latency_seconds": 3.4391392920006183
+    },
+    "kabr_18_01_2023_session_7-DJI_0070_002160.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "white-nosed coati | High",
+      "animal_count": 1,
+      "latency_seconds": 4.179414875001385,
+      "vlm_latency_seconds": 3.3913594170007855
+    },
+    "kabr_12_01_23-DJI_0001_005040.mp4": {
+      "species": "reticulated giraffe",
+      "is_empty": false,
+      "confidence": "high",
+      "parse_error": false,
+      "raw_output": "reticulated giraffe | High",
+      "animal_count": 8,
+      "latency_seconds": 5.037893541997619,
+      "vlm_latency_seconds": 3.549319249999826
+    }
+  }
+}

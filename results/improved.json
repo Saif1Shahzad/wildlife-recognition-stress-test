@@ -1,0 +1,4693 @@
+{
+  "signature": "4ecac4e3d6958720259d62fb707820d4ef759e518a825f7ce5d4dcb70b1b48f0",
+  "parameters": {
+    "empty_threshold": 0.4,
+    "padding": 0.4,
+    "crops_per_track": 5,
+    "template": "common",
+    "count_method": "max",
+    "confidence_threshold": 0.8
+  },
+  "predictions": {
+    "sa_fari_000640.mp4": {
+      "species": "ninebanded armadillo",
+      "is_empty": false,
+      "species_probability": 0.6109792590141296,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 6.822452000997146,
+      "stages": {
+        "detection": 4.680819708999479,
+        "tracking_and_classification": 2.1416322919976665
+      }
+    },
+    "sa_fari_000150.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "species_probability": 0.8694857358932495,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.488496166999539,
+      "stages": {
+        "detection": 2.427284666999185,
+        "tracking_and_classification": 1.0612115000003541
+      }
+    },
+    "sa_fari_000536.mp4": {
+      "species": "red-billed currasow",
+      "is_empty": false,
+      "species_probability": 0.832107424736023,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 2.789423333997547,
+      "stages": {
+        "detection": 1.7158836669987068,
+        "tracking_and_classification": 1.0735396669988404
+      }
+    },
+    "sa_fari_000467.mp4": {
+      "species": "squirrel monkey",
+      "is_empty": false,
+      "species_probability": 0.35711702704429626,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 6.192429792001349,
+      "stages": {
+        "detection": 4.731667416999699,
+        "tracking_and_classification": 1.46076237500165
+      }
+    },
+    "sa_fari_000261.mp4": {
+      "species": "blue duiker",
+      "is_empty": false,
+      "species_probability": 0.45857876539230347,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.567008292000537,
+      "stages": {
+        "detection": 2.1271495830005733,
+        "tracking_and_classification": 1.4398587089999637
+      }
+    },
+    "sa_fari_000005.mp4": {
+      "species": "jaguar",
+      "is_empty": false,
+      "species_probability": 0.8856990337371826,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 2,
+      "latency_seconds": 2.8796459999975923,
+      "stages": {
+        "detection": 1.4393435829988448,
+        "tracking_and_classification": 1.4403024169987475
+      }
+    },
+    "sa_fari_000487.mp4": {
+      "species": "squirrel monkey",
+      "is_empty": false,
+      "species_probability": 0.43112674355506897,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.7844012079985987,
+      "stages": {
+        "detection": 2.2129284999973606,
+        "tracking_and_classification": 1.571472708001238
+      }
+    },
+    "sa_fari_000171.mp4": {
+      "species": "african elephant",
+      "is_empty": false,
+      "species_probability": 0.5012695888678232,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 3,
+      "det_max_per_frame": 3,
+      "track_count": 4,
+      "latency_seconds": 2.2806113330007065,
+      "stages": {
+        "detection": 1.580069708001247,
+        "tracking_and_classification": 0.7005416249994596
+      }
+    },
+    "sa_fari_000402.mp4": {
+      "species": "squirrel monkey",
+      "is_empty": false,
+      "species_probability": 0.5840708017349243,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 2.56505854200077,
+      "stages": {
+        "detection": 1.6564466250019905,
+        "tracking_and_classification": 0.9086119169987796
+      }
+    },
+    "sa_fari_000296.mp4": {
+      "species": "crested guan",
+      "is_empty": false,
+      "species_probability": 0.7277055382728577,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 4,
+      "latency_seconds": 3.5341891680000117,
+      "stages": {
+        "detection": 2.0185938340000575,
+        "tracking_and_classification": 1.5155953339999542
+      }
+    },
+    "sa_fari_000752.mp4": {
+      "species": "night monkey",
+      "is_empty": false,
+      "species_probability": 0.9694705009460449,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.53042295799969,
+      "stages": {
+        "detection": 2.1093058330006897,
+        "tracking_and_classification": 1.4211171249990002
+      }
+    },
+    "sa_fari_000615.mp4": {
+      "species": "squirrel monkey",
+      "is_empty": false,
+      "species_probability": 0.429397314786911,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.6791547080028977,
+      "stages": {
+        "detection": 2.1590606670033594,
+        "tracking_and_classification": 1.5200940409995383
+      }
+    },
+    "sa_fari_000369.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "species_probability": 0.9975337982177734,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 7.512391625001328,
+      "stages": {
+        "detection": 3.950945333999698,
+        "tracking_and_classification": 3.56144629100163
+      }
+    },
+    "sa_fari_000367.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.3625238239765167,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.5233334160002414,
+      "stages": {
+        "detection": 2.1837715830006346,
+        "tracking_and_classification": 1.3395618329996068
+      }
+    },
+    "sa_fari_000233.mp4": {
+      "species": "squirrel monkey",
+      "is_empty": false,
+      "species_probability": 0.8421144485473633,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.203720332996454,
+      "stages": {
+        "detection": 1.8885931659970083,
+        "tracking_and_classification": 1.3151271669994458
+      }
+    },
+    "sa_fari_000611.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.7249122858047485,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 3.238870458997553,
+      "stages": {
+        "detection": 1.9461899169982644,
+        "tracking_and_classification": 1.2926805419992888
+      }
+    },
+    "sa_fari_000046.mp4": {
+      "species": "blue duiker",
+      "is_empty": false,
+      "species_probability": 0.5534031391143799,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 3,
+      "det_max_per_frame": 3,
+      "track_count": 5,
+      "latency_seconds": 1.7985530000005383,
+      "stages": {
+        "detection": 1.132683084000746,
+        "tracking_and_classification": 0.6658699159997923
+      }
+    },
+    "sa_fari_000079.mp4": {
+      "species": "red-billed currasow",
+      "is_empty": false,
+      "species_probability": 0.7158649563789368,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 4,
+      "det_max_per_frame": 4,
+      "track_count": 4,
+      "latency_seconds": 3.082570457998372,
+      "stages": {
+        "detection": 1.8378574999987904,
+        "tracking_and_classification": 1.2447129579995817
+      }
+    },
+    "sa_fari_000258.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.4686380475759506,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 5,
+      "latency_seconds": 3.49391900000046,
+      "stages": {
+        "detection": 1.9889941250003176,
+        "tracking_and_classification": 1.5049248750001425
+      }
+    },
+    "sa_fari_000603.mp4": {
+      "species": "rabbit",
+      "is_empty": false,
+      "species_probability": 0.2888872027397156,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 4.5220767079990765,
+      "stages": {
+        "detection": 2.574110000001383,
+        "tracking_and_classification": 1.9479667079976934
+      }
+    },
+    "sa_fari_000790.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "species_probability": 0.32464104890823364,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 7.342807791002997,
+      "stages": {
+        "detection": 3.8501432500015653,
+        "tracking_and_classification": 3.4926645410014316
+      }
+    },
+    "sa_fari_000618.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.7755926847457886,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 1.749082749000081,
+      "stages": {
+        "detection": 1.189997833000234,
+        "tracking_and_classification": 0.559084915999847
+      }
+    },
+    "sa_fari_000448.mp4": {
+      "species": "great tinamou, squirrel",
+      "is_empty": false,
+      "species_probability": 0.4537295401096344,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 2.090126125000097,
+      "stages": {
+        "detection": 1.3548902090005868,
+        "tracking_and_classification": 0.7352359159995103
+      }
+    },
+    "sa_fari_000035.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "species_probability": 0.6170926541090012,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 5,
+      "det_max_per_frame": 5,
+      "track_count": 4,
+      "latency_seconds": 3.809919917002844,
+      "stages": {
+        "detection": 2.2673831669999345,
+        "tracking_and_classification": 1.5425367500029097
+      }
+    },
+    "sa_fari_000468.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "species_probability": 0.34554368257522583,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 3,
+      "det_max_per_frame": 3,
+      "track_count": 4,
+      "latency_seconds": 7.260278458001267,
+      "stages": {
+        "detection": 3.8751824169994507,
+        "tracking_and_classification": 3.385096041001816
+      }
+    },
+    "sa_fari_000041.mp4": {
+      "species": "fox",
+      "is_empty": false,
+      "species_probability": 0.2255675494670868,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 1.9458493329984776,
+      "stages": {
+        "detection": 1.2767619580008613,
+        "tracking_and_classification": 0.6690873749976163
+      }
+    },
+    "sa_fari_000024.mp4": {
+      "species": "blue duiker",
+      "is_empty": false,
+      "species_probability": 0.8817810416221619,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 1.6720890420037904,
+      "stages": {
+        "detection": 1.0945424170022306,
+        "tracking_and_classification": 0.5775466250015597
+      }
+    },
+    "sa_fari_000805.mp4": {
+      "species": "red river hog",
+      "is_empty": false,
+      "species_probability": 0.7835143804550171,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 2,
+      "latency_seconds": 1.106199458001356,
+      "stages": {
+        "detection": 0.8813203749996319,
+        "tracking_and_classification": 0.2248790830017242
+      }
+    },
+    "sa_fari_000160.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "species_probability": 0.4086757302284241,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 7.0471579160002875,
+      "stages": {
+        "detection": 3.7438890830017044,
+        "tracking_and_classification": 3.303268832998583
+      }
+    },
+    "sa_fari_000542.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.2881626486778259,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.39192025000375,
+      "stages": {
+        "detection": 2.0281547920021694,
+        "tracking_and_classification": 1.3637654580015806
+      }
+    },
+    "sa_fari_000285.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.524141788482666,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.3437145419993612,
+      "stages": {
+        "detection": 1.9798324170005799,
+        "tracking_and_classification": 1.3638821249987814
+      }
+    },
+    "sa_fari_000480.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "species_probability": 0.6705639511346817,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 3,
+      "det_max_per_frame": 3,
+      "track_count": 2,
+      "latency_seconds": 4.308532290997391,
+      "stages": {
+        "detection": 2.3997801249970507,
+        "tracking_and_classification": 1.9087521660003404
+      }
+    },
+    "sa_fari_000252.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.34079939126968384,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 3.6661722079988976,
+      "stages": {
+        "detection": 2.1416502079991915,
+        "tracking_and_classification": 1.5245219999997062
+      }
+    },
+    "sa_fari_000235.mp4": {
+      "species": "wild boar",
+      "is_empty": false,
+      "species_probability": 0.2503054738044739,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.093436290997488,
+      "stages": {
+        "detection": 1.9047917499992764,
+        "tracking_and_classification": 1.1886445409982116
+      }
+    },
+    "sa_fari_000447.mp4": {
+      "species": "peters's duiker",
+      "is_empty": false,
+      "species_probability": 0.5783721804618835,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.4515792909987795,
+      "stages": {
+        "detection": 1.9960276249985327,
+        "tracking_and_classification": 1.4555516660002468
+      }
+    },
+    "sa_fari_000620.mp4": {
+      "species": "red-billed currasow",
+      "is_empty": false,
+      "species_probability": 0.5401073694229126,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 2.319986998998502,
+      "stages": {
+        "detection": 1.467156957998668,
+        "tracking_and_classification": 0.8528300409998337
+      }
+    },
+    "caltech_6f18b44a-5567-11e8-b0ee-dca9047ef277.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 1.571966416999203,
+      "stages": {
+        "detection": 1.571531875000801,
+        "tracking_and_classification": 0.0004345419984019827
+      }
+    },
+    "caltech_701ae4cf-5567-11e8-ba31-dca9047ef277.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.5890718749978987,
+      "stages": {
+        "detection": 0.5887124580003729,
+        "tracking_and_classification": 0.000359416997525841
+      }
+    },
+    "caltech_6f00a275-5567-11e8-8960-dca9047ef277.mp4": {
+      "species": "dog",
+      "is_empty": false,
+      "species_probability": 0.28947386145591736,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 0.885052583002107,
+      "stages": {
+        "detection": 0.7376260830023966,
+        "tracking_and_classification": 0.14742649999971036
+      }
+    },
+    "caltech_7011cde3-5567-11e8-b734-dca9047ef277.mp4": {
+      "species": "fox",
+      "is_empty": false,
+      "species_probability": 0.28721487522125244,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.7658315420012514,
+      "stages": {
+        "detection": 0.6531131670017203,
+        "tracking_and_classification": 0.11271837499953108
+      }
+    },
+    "caltech_6efed34a-5567-11e8-8d30-dca9047ef277.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.6130620241165161,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.9715386249990843,
+      "stages": {
+        "detection": 0.8409587499991176,
+        "tracking_and_classification": 0.1305798749999667
+      }
+    },
+    "caltech_6f198468-5567-11e8-9bec-dca9047ef277.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.6158512490037538,
+      "stages": {
+        "detection": 0.6154175830015447,
+        "tracking_and_classification": 0.0004336660022090655
+      }
+    },
+    "caltech_6f1b9085-5567-11e8-bad6-dca9047ef277.mp4": {
+      "species": "cow",
+      "is_empty": false,
+      "species_probability": 0.19517818093299866,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.7262609579993295,
+      "stages": {
+        "detection": 0.6763842079999449,
+        "tracking_and_classification": 0.04987674999938463
+      }
+    },
+    "caltech_701989fa-5567-11e8-8c63-dca9047ef277.mp4": {
+      "species": "wild boar",
+      "is_empty": false,
+      "species_probability": 0.4571942389011383,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.7197830420009268,
+      "stages": {
+        "detection": 0.6028690000021015,
+        "tracking_and_classification": 0.11691404199882527
+      }
+    },
+    "caltech_70191f42-5567-11e8-b43f-dca9047ef277.mp4": {
+      "species": "wild boar",
+      "is_empty": false,
+      "species_probability": 0.7272579669952393,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.7470277089996671,
+      "stages": {
+        "detection": 0.6831508750001376,
+        "tracking_and_classification": 0.06387683399952948
+      }
+    },
+    "caltech_6f17279c-5567-11e8-ab40-dca9047ef277.mp4": {
+      "species": "reticulated giraffe",
+      "is_empty": false,
+      "species_probability": 0.37672239542007446,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.7663471660052892,
+      "stages": {
+        "detection": 0.6492055830021854,
+        "tracking_and_classification": 0.11714158300310373
+      }
+    },
+    "caltech_701b2d59-5567-11e8-8958-dca9047ef277.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.6362806249999267,
+      "stages": {
+        "detection": 0.6358443749995786,
+        "tracking_and_classification": 0.0004362500003480818
+      }
+    },
+    "caltech_701b349e-5567-11e8-a7bf-dca9047ef277.mp4": {
+      "species": "collared peccary",
+      "is_empty": false,
+      "species_probability": 0.37587296962738037,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 3,
+      "latency_seconds": 0.8802484170009848,
+      "stages": {
+        "detection": 0.6411784999982046,
+        "tracking_and_classification": 0.23906991700278013
+      }
+    },
+    "caltech_701993dc-5567-11e8-9df5-dca9047ef277.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.6957389159979357,
+      "stages": {
+        "detection": 0.6953062079992378,
+        "tracking_and_classification": 0.0004327079986978788
+      }
+    },
+    "caltech_6f10faf0-5567-11e8-9c96-dca9047ef277.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.6662886670019361,
+      "stages": {
+        "detection": 0.6659257499995874,
+        "tracking_and_classification": 0.00036291700234869495
+      }
+    },
+    "caltech_6f186859-5567-11e8-b2a7-dca9047ef277.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.5900942087173462,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 0.8675011670020467,
+      "stages": {
+        "detection": 0.6734278750009253,
+        "tracking_and_classification": 0.19407329200112144
+      }
+    },
+    "sa_fari_000620_low_light.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "species_probability": 0.205658420920372,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 1.0192119590028597,
+      "stages": {
+        "detection": 0.7542623340013961,
+        "tracking_and_classification": 0.2649496250014636
+      }
+    },
+    "sa_fari_000620_blur.mp4": {
+      "species": "crested guan",
+      "is_empty": false,
+      "species_probability": 0.48159918189048767,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 3,
+      "det_max_per_frame": 3,
+      "track_count": 3,
+      "latency_seconds": 1.0585645829996793,
+      "stages": {
+        "detection": 0.6752865000016754,
+        "tracking_and_classification": 0.3832780829980038
+      }
+    },
+    "sa_fari_000620_downscale.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.7646206617355347,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 2,
+      "latency_seconds": 0.8593338330028928,
+      "stages": {
+        "detection": 0.6752323750006326,
+        "tracking_and_classification": 0.1841014580022602
+      }
+    },
+    "sa_fari_000620_occlusion.mp4": {
+      "species": "red-billed currasow",
+      "is_empty": false,
+      "species_probability": 0.6985819935798645,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 4,
+      "latency_seconds": 0.9754773340027896,
+      "stages": {
+        "detection": 0.7013088750027237,
+        "tracking_and_classification": 0.2741684590000659
+      }
+    },
+    "sa_fari_000235_low_light.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.9272547960281372,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.2878974589984864,
+      "stages": {
+        "detection": 0.942412249998597,
+        "tracking_and_classification": 0.34548520899988944
+      }
+    },
+    "sa_fari_000235_blur.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.4974205195903778,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.046887415999663,
+      "stages": {
+        "detection": 0.7987703750004584,
+        "tracking_and_classification": 0.24811704099920462
+      }
+    },
+    "sa_fari_000235_downscale.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.33119961619377136,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.0543479589978233,
+      "stages": {
+        "detection": 0.8013000840001041,
+        "tracking_and_classification": 0.2530478749977192
+      }
+    },
+    "sa_fari_000235_occlusion.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "species_probability": 0.29358741641044617,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.15465125099945,
+      "stages": {
+        "detection": 0.852006834000349,
+        "tracking_and_classification": 0.30264441699910094
+      }
+    },
+    "sa_fari_000805_low_light.mp4": {
+      "species": "puma",
+      "is_empty": false,
+      "species_probability": 0.646203339099884,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 0.8167108759989787,
+      "stages": {
+        "detection": 0.7203809589991579,
+        "tracking_and_classification": 0.09632991699982085
+      }
+    },
+    "sa_fari_000805_blur.mp4": {
+      "species": "wild boar",
+      "is_empty": false,
+      "species_probability": 0.39496320486068726,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 0.7880603749981674,
+      "stages": {
+        "detection": 0.6186983750012587,
+        "tracking_and_classification": 0.1693619999969087
+      }
+    },
+    "sa_fari_000805_downscale.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.31658512353897095,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 0.7758151259986334,
+      "stages": {
+        "detection": 0.6102202920010313,
+        "tracking_and_classification": 0.1655948339976021
+      }
+    },
+    "sa_fari_000805_occlusion.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.9669331312179565,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 0.7905506660026731,
+      "stages": {
+        "detection": 0.6763183750008466,
+        "tracking_and_classification": 0.11423229100182652
+      }
+    },
+    "sa_fari_000447_low_light.mp4": {
+      "species": "peters's duiker",
+      "is_empty": false,
+      "species_probability": 0.3841182291507721,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 1.0146230419995845,
+      "stages": {
+        "detection": 0.7348521249987243,
+        "tracking_and_classification": 0.2797709170008602
+      }
+    },
+    "sa_fari_000447_blur.mp4": {
+      "species": "peters's duiker",
+      "is_empty": false,
+      "species_probability": 0.28424397110939026,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.8359665829993901,
+      "stages": {
+        "detection": 0.7140071249996254,
+        "tracking_and_classification": 0.12195945799976471
+      }
+    },
+    "sa_fari_000447_downscale.mp4": {
+      "species": "red river hog",
+      "is_empty": false,
+      "species_probability": 0.3713894188404083,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.9019079579993559,
+      "stages": {
+        "detection": 0.7032220420005615,
+        "tracking_and_classification": 0.19868591599879437
+      }
+    },
+    "sa_fari_000447_occlusion.mp4": {
+      "species": "wild boar",
+      "is_empty": false,
+      "species_probability": 0.5004569292068481,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.9480213759998151,
+      "stages": {
+        "detection": 0.707187416999659,
+        "tracking_and_classification": 0.24083395900015603
+      }
+    },
+    "sa_fari_000542_low_light.mp4": {
+      "species": "dog",
+      "is_empty": false,
+      "species_probability": 0.4880577623844147,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.9148367919988232,
+      "stages": {
+        "detection": 0.7505126670002937,
+        "tracking_and_classification": 0.16432412499852944
+      }
+    },
+    "sa_fari_000542_blur.mp4": {
+      "species": "olingo",
+      "is_empty": false,
+      "species_probability": 0.27595242857933044,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.8625615000019025,
+      "stages": {
+        "detection": 0.6707409160007956,
+        "tracking_and_classification": 0.1918205840011069
+      }
+    },
+    "sa_fari_000542_downscale.mp4": {
+      "species": "grevy's zebra",
+      "is_empty": false,
+      "species_probability": 0.4910285472869873,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.7531170840011328,
+      "stages": {
+        "detection": 0.6398113340001146,
+        "tracking_and_classification": 0.11330575000101817
+      }
+    },
+    "sa_fari_000542_occlusion.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.9284089803695679,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.9407398340008513,
+      "stages": {
+        "detection": 0.7317819169984432,
+        "tracking_and_classification": 0.20895791700240807
+      }
+    },
+    "sa_fari_000252_low_light.mp4": {
+      "species": "crested guan",
+      "is_empty": false,
+      "species_probability": 0.38616281747817993,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 1.0069903330004308,
+      "stages": {
+        "detection": 0.7472291249978298,
+        "tracking_and_classification": 0.25976120800260105
+      }
+    },
+    "sa_fari_000252_blur.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.691533041994262,
+      "stages": {
+        "detection": 0.6910943329967267,
+        "tracking_and_classification": 0.00043870899753528647
+      }
+    },
+    "sa_fari_000252_downscale.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.4239940345287323,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 2,
+      "latency_seconds": 0.9005319159950886,
+      "stages": {
+        "detection": 0.6975055409966444,
+        "tracking_and_classification": 0.20302637499844423
+      }
+    },
+    "sa_fari_000252_occlusion.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "species_probability": 0.9400913119316101,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 0.9602423750002345,
+      "stages": {
+        "detection": 0.7501491250004619,
+        "tracking_and_classification": 0.21009324999977252
+      }
+    },
+    "sa_fari_000285_low_light.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.30116936564445496,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 0.9677636249980424,
+      "stages": {
+        "detection": 0.7432798749978247,
+        "tracking_and_classification": 0.2244837500002177
+      }
+    },
+    "sa_fari_000285_blur.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.6810304522514343,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.8201801659997727,
+      "stages": {
+        "detection": 0.7047175830011838,
+        "tracking_and_classification": 0.11546258299858891
+      }
+    },
+    "sa_fari_000285_downscale.mp4": {
+      "species": "chimpanzee",
+      "is_empty": false,
+      "species_probability": 0.5491429567337036,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 0.9307742919991142,
+      "stages": {
+        "detection": 0.6904380829982983,
+        "tracking_and_classification": 0.24033620900081587
+      }
+    },
+    "sa_fari_000285_occlusion.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.33682921528816223,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 0.9359884159966896,
+      "stages": {
+        "detection": 0.7292188749997877,
+        "tracking_and_classification": 0.20676954099690192
+      }
+    },
+    "sa_fari_000160_low_light.mp4": {
+      "species": "night monkey",
+      "is_empty": false,
+      "species_probability": 0.23208144307136536,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 1.0963227080028446,
+      "stages": {
+        "detection": 0.8323332910003955,
+        "tracking_and_classification": 0.26398941700244904
+      }
+    },
+    "sa_fari_000160_blur.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.7507899170013843,
+      "stages": {
+        "detection": 0.7503761670013773,
+        "tracking_and_classification": 0.0004137500000069849
+      }
+    },
+    "sa_fari_000160_downscale.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "species_probability": 0.36377400159835815,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 1.126922208997712,
+      "stages": {
+        "detection": 0.8020921669995005,
+        "tracking_and_classification": 0.3248300419982115
+      }
+    },
+    "sa_fari_000160_occlusion.mp4": {
+      "species": "squirrel monkey",
+      "is_empty": false,
+      "species_probability": 0.3634914457798004,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 3,
+      "det_max_per_frame": 3,
+      "track_count": 1,
+      "latency_seconds": 1.1625698340030794,
+      "stages": {
+        "detection": 0.8497747920009715,
+        "tracking_and_classification": 0.31279504200210795
+      }
+    },
+    "sa_fari_000480_low_light.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "species_probability": 0.36933135986328125,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 1.1719362079966231,
+      "stages": {
+        "detection": 0.8072034169999824,
+        "tracking_and_classification": 0.3647327909966407
+      }
+    },
+    "sa_fari_000480_blur.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "species_probability": 0.7598336338996887,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.8502627920024679,
+      "stages": {
+        "detection": 0.6939200000015262,
+        "tracking_and_classification": 0.1563427920009417
+      }
+    },
+    "sa_fari_000480_downscale.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "species_probability": 0.6372129619121552,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 0.9262527080027212,
+      "stages": {
+        "detection": 0.7017848329996923,
+        "tracking_and_classification": 0.2244678750030289
+      }
+    },
+    "sa_fari_000480_occlusion.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "species_probability": 0.79133141040802,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 1.1462950420027482,
+      "stages": {
+        "detection": 0.8142022499996528,
+        "tracking_and_classification": 0.3320927920030954
+      }
+    },
+    "kabr_18_01_2023_session_7-DJI_0070_000360.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.8023470420012018,
+      "stages": {
+        "detection": 0.8019179170005373,
+        "tracking_and_classification": 0.00042912500066449866
+      }
+    },
+    "kabr_18_01_2023_session_7-DJI_0070_003060.mp4": {
+      "species": "olingo",
+      "is_empty": false,
+      "species_probability": 0.3285016119480133,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.8326951259987254,
+      "stages": {
+        "detection": 0.719912166998256,
+        "tracking_and_classification": 0.11278295900046942
+      }
+    },
+    "kabr_12_01_23-DJI_0002_002545.mp4": {
+      "species": "reticulated giraffe",
+      "is_empty": false,
+      "species_probability": 0.6431943476200104,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 3,
+      "det_max_per_frame": 3,
+      "track_count": 4,
+      "latency_seconds": 1.2043614579997666,
+      "stages": {
+        "detection": 0.7918251249975583,
+        "tracking_and_classification": 0.41253633300220827
+      }
+    },
+    "kabr_18_01_2023_session_7-DJI_0070_003960.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.7240731659985613,
+      "stages": {
+        "detection": 0.7236422499991022,
+        "tracking_and_classification": 0.00043091599945910275
+      }
+    },
+    "kabr_18_01_2023_session_7-DJI_0070_001260.mp4": {
+      "species": "african elephant",
+      "is_empty": false,
+      "species_probability": 0.40265557169914246,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 0.8561172909976449,
+      "stages": {
+        "detection": 0.7349122079976951,
+        "tracking_and_classification": 0.12120508299994981
+      }
+    },
+    "kabr_18_01_2023_session_7-DJI_0070_002160.mp4": {
+      "species": "grevy's zebra",
+      "is_empty": false,
+      "species_probability": 0.3583379089832306,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.8046503340010531,
+      "stages": {
+        "detection": 0.6899757920000411,
+        "tracking_and_classification": 0.11467454200101201
+      }
+    },
+    "kabr_12_01_23-DJI_0001_005040.mp4": {
+      "species": "reticulated giraffe",
+      "is_empty": false,
+      "species_probability": 0.7503831485907236,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 8,
+      "det_max_per_frame": 8,
+      "track_count": 8,
+      "latency_seconds": 1.9033398749998014,
+      "stages": {
+        "detection": 1.3390851670010306,
+        "tracking_and_classification": 0.5642547079987708
+      }
+    },
+    "sa_fari_000269.mp4": {
+      "species": "crested guan",
+      "is_empty": false,
+      "species_probability": 0.6341023147106171,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 3,
+      "latency_seconds": 4.611192790998757,
+      "stages": {
+        "detection": 2.9687383329983277,
+        "tracking_and_classification": 1.6424544580004294
+      }
+    },
+    "sa_fari_000332.mp4": {
+      "species": "night monkey",
+      "is_empty": false,
+      "species_probability": 0.2303861677646637,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 3.9955873760045506,
+      "stages": {
+        "detection": 2.529416917001072,
+        "tracking_and_classification": 1.4661704590034788
+      }
+    },
+    "sa_fari_000636.mp4": {
+      "species": "four-eyed opossum",
+      "is_empty": false,
+      "species_probability": 0.6424428224563599,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 2,
+      "latency_seconds": 3.893556750004791,
+      "stages": {
+        "detection": 2.421510957999999,
+        "tracking_and_classification": 1.472045792004792
+      }
+    },
+    "sa_fari_000262.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.2449304312467575,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.9164730829979817,
+      "stages": {
+        "detection": 2.4616248330021335,
+        "tracking_and_classification": 1.4548482499958482
+      }
+    },
+    "sa_fari_000415.mp4": {
+      "species": "crested guan",
+      "is_empty": false,
+      "species_probability": 0.5358506441116333,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.0845418750068347,
+      "stages": {
+        "detection": 2.1249107500007085,
+        "tracking_and_classification": 0.9596311250061262
+      }
+    },
+    "sa_fari_000395.mp4": {
+      "species": "collared peccary",
+      "is_empty": false,
+      "species_probability": 0.6029560565948486,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 5,
+      "det_max_per_frame": 5,
+      "track_count": 4,
+      "latency_seconds": 9.609870916996442,
+      "stages": {
+        "detection": 7.505467791997944,
+        "tracking_and_classification": 2.1044031249984982
+      }
+    },
+    "sa_fari_000783.mp4": {
+      "species": "red-billed currasow",
+      "is_empty": false,
+      "species_probability": 0.45677074790000916,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 3,
+      "det_max_per_frame": 3,
+      "track_count": 1,
+      "latency_seconds": 3.774896875002014,
+      "stages": {
+        "detection": 2.5871315830008825,
+        "tracking_and_classification": 1.1877652920011315
+      }
+    },
+    "sa_fari_000113.mp4": {
+      "species": "crested guan",
+      "is_empty": false,
+      "species_probability": 0.7029230991999308,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 3,
+      "det_max_per_frame": 3,
+      "track_count": 4,
+      "latency_seconds": 4.586811458000739,
+      "stages": {
+        "detection": 2.5989740829973016,
+        "tracking_and_classification": 1.987837375003437
+      }
+    },
+    "sa_fari_000760.mp4": {
+      "species": "cow",
+      "is_empty": false,
+      "species_probability": 0.2107400745153427,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.0819892910039925,
+      "stages": {
+        "detection": 0.8842865410006198,
+        "tracking_and_classification": 0.19770275000337278
+      }
+    },
+    "sa_fari_000055.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "species_probability": 0.48317816853523254,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 2.541870209002809,
+      "stages": {
+        "detection": 1.660807542000839,
+        "tracking_and_classification": 0.8810626670019701
+      }
+    },
+    "sa_fari_000389.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.39100781083106995,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 6.135486667004443,
+      "stages": {
+        "detection": 4.9160603750024165,
+        "tracking_and_classification": 1.2194262920020265
+      }
+    },
+    "sa_fari_000393.mp4": {
+      "species": "olingo",
+      "is_empty": false,
+      "species_probability": 0.21856161952018738,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 4.675055042003805,
+      "stages": {
+        "detection": 3.34849291700084,
+        "tracking_and_classification": 1.3265621250029653
+      }
+    },
+    "sa_fari_000598.mp4": {
+      "species": "dove",
+      "is_empty": false,
+      "species_probability": 0.405162513256073,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 3,
+      "latency_seconds": 2.416392833998543,
+      "stages": {
+        "detection": 1.4809743750010966,
+        "tracking_and_classification": 0.9354184589974466
+      }
+    },
+    "sa_fari_000398.mp4": {
+      "species": "puma",
+      "is_empty": false,
+      "species_probability": 0.4788365960121155,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 2.6763698750000913,
+      "stages": {
+        "detection": 1.673729624999396,
+        "tracking_and_classification": 1.0026402500006952
+      }
+    },
+    "sa_fari_000106.mp4": {
+      "species": "ocelot",
+      "is_empty": false,
+      "species_probability": 0.4897316098213196,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 3.6321019580027496,
+      "stages": {
+        "detection": 2.113619917003234,
+        "tracking_and_classification": 1.5184820409995154
+      }
+    },
+    "sa_fari_000120.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.7421892881393433,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.1838794170034816,
+      "stages": {
+        "detection": 1.8659180829999968,
+        "tracking_and_classification": 1.3179613340034848
+      }
+    },
+    "sa_fari_000153.mp4": {
+      "species": "wild boar",
+      "is_empty": false,
+      "species_probability": 0.5032349228858948,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.9456927090068348,
+      "stages": {
+        "detection": 0.7390822090019356,
+        "tracking_and_classification": 0.20661050000489922
+      }
+    },
+    "sa_fari_000793.mp4": {
+      "species": "blue duiker",
+      "is_empty": false,
+      "species_probability": 0.42633453011512756,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 3.312764792000962,
+      "stages": {
+        "detection": 1.9045490000025893,
+        "tracking_and_classification": 1.4082157919983729
+      }
+    },
+    "sa_fari_000191.mp4": {
+      "species": "blue duiker",
+      "is_empty": false,
+      "species_probability": 0.5981205105781555,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.4061396249999234,
+      "stages": {
+        "detection": 1.9776083750002726,
+        "tracking_and_classification": 1.4285312499996508
+      }
+    },
+    "sa_fari_000343.mp4": {
+      "species": "night monkey",
+      "is_empty": false,
+      "species_probability": 0.5743634700775146,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.4152315410028677,
+      "stages": {
+        "detection": 1.921839208000165,
+        "tracking_and_classification": 1.4933923330027028
+      }
+    },
+    "sa_fari_000675.mp4": {
+      "species": "crested guan",
+      "is_empty": false,
+      "species_probability": 0.984276294708252,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 3.084837915994285,
+      "stages": {
+        "detection": 1.8322208329991554,
+        "tracking_and_classification": 1.2526170829951297
+      }
+    },
+    "sa_fari_000355.mp4": {
+      "species": "squirrel monkey",
+      "is_empty": false,
+      "species_probability": 0.47109560668468475,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 3,
+      "latency_seconds": 3.77749424999638,
+      "stages": {
+        "detection": 2.0881120420017396,
+        "tracking_and_classification": 1.6893822079946403
+      }
+    },
+    "sa_fari_000074.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 1.9355440419967636,
+      "stages": {
+        "detection": 1.935032957997464,
+        "tracking_and_classification": 0.0005110839992994443
+      }
+    },
+    "sa_fari_000465.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 2.4183382500013977,
+      "stages": {
+        "detection": 2.417901917000563,
+        "tracking_and_classification": 0.0004363330008345656
+      }
+    },
+    "sa_fari_000753.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 1.9612872910001897,
+      "stages": {
+        "detection": 1.9608224580006208,
+        "tracking_and_classification": 0.00046483299956889823
+      }
+    },
+    "sa_fari_000328.mp4": {
+      "species": "puma",
+      "is_empty": false,
+      "species_probability": 0.3857390880584717,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 2,
+      "latency_seconds": 2.111519499998394,
+      "stages": {
+        "detection": 1.3277406669985794,
+        "tracking_and_classification": 0.7837788329998148
+      }
+    },
+    "sa_fari_000683.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "species_probability": 0.574123203754425,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 3,
+      "latency_seconds": 4.783101708999311,
+      "stages": {
+        "detection": 2.7551850419986295,
+        "tracking_and_classification": 2.0279166670006816
+      }
+    },
+    "sa_fari_000302.mp4": {
+      "species": "wild boar",
+      "is_empty": false,
+      "species_probability": 0.5256912112236023,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 2,
+      "latency_seconds": 4.519439875002718,
+      "stages": {
+        "detection": 2.504943125000864,
+        "tracking_and_classification": 2.014496750001854
+      }
+    },
+    "sa_fari_000514.mp4": {
+      "species": "jaguar",
+      "is_empty": false,
+      "species_probability": 0.33173125982284546,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 2.6540417909964162,
+      "stages": {
+        "detection": 1.6017474159998528,
+        "tracking_and_classification": 1.0522943749965634
+      }
+    },
+    "sa_fari_000730.mp4": {
+      "species": "squirrel",
+      "is_empty": false,
+      "species_probability": 0.7691189646720886,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 4.362344333003421,
+      "stages": {
+        "detection": 2.4647542080019775,
+        "tracking_and_classification": 1.897590125001443
+      }
+    },
+    "sa_fari_000282.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.9067423343658447,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 3.2925752910014126,
+      "stages": {
+        "detection": 1.9464677910000319,
+        "tracking_and_classification": 1.3461075000013807
+      }
+    },
+    "sa_fari_000133.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 1.8952807910027332,
+      "stages": {
+        "detection": 1.8948565000027884,
+        "tracking_and_classification": 0.00042429099994478747
+      }
+    },
+    "sa_fari_000266.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.9244831800460815,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.425510375003796,
+      "stages": {
+        "detection": 2.003859625001496,
+        "tracking_and_classification": 1.4216507500023
+      }
+    },
+    "sa_fari_000386.mp4": {
+      "species": "jaguar",
+      "is_empty": false,
+      "species_probability": 0.6129953861236572,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 0.9715429589959967,
+      "stages": {
+        "detection": 0.7754003749978438,
+        "tracking_and_classification": 0.196142583998153
+      }
+    },
+    "sa_fari_000647.mp4": {
+      "species": "red river hog",
+      "is_empty": false,
+      "species_probability": 0.6266025304794312,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.9523052080039633,
+      "stages": {
+        "detection": 0.7122822910023388,
+        "tracking_and_classification": 0.2400229170016246
+      }
+    },
+    "sa_fari_000075.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.4497000575065613,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 2.6054804170053103,
+      "stages": {
+        "detection": 1.603919417000725,
+        "tracking_and_classification": 1.0015610000045854
+      }
+    },
+    "sa_fari_000521.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.9938222169876099,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.401360499996372,
+      "stages": {
+        "detection": 1.9577160829976492,
+        "tracking_and_classification": 1.4436444169987226
+      }
+    },
+    "sa_fari_000407.mp4": {
+      "species": "blue duiker",
+      "is_empty": false,
+      "species_probability": 0.3883133828639984,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.538373875999241,
+      "stages": {
+        "detection": 2.0699289170006523,
+        "tracking_and_classification": 1.4684449589985888
+      }
+    },
+    "sa_fari_000728.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 1.9809237499976007,
+      "stages": {
+        "detection": 1.9804682499998307,
+        "tracking_and_classification": 0.0004554999977699481
+      }
+    },
+    "sa_fari_000291.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.4296650215983391,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 3,
+      "latency_seconds": 2.333806041999196,
+      "stages": {
+        "detection": 1.435938750000787,
+        "tracking_and_classification": 0.8978672919984092
+      }
+    },
+    "sa_fari_000814.mp4": {
+      "species": "wild boar",
+      "is_empty": false,
+      "species_probability": 0.2422744780778885,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 2,
+      "latency_seconds": 1.0735097069955373,
+      "stages": {
+        "detection": 0.7385750409994216,
+        "tracking_and_classification": 0.33493466599611565
+      }
+    },
+    "sa_fari_000533.mp4": {
+      "species": "squirrel monkey",
+      "is_empty": false,
+      "species_probability": 0.8830127716064453,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.9114320000007865,
+      "stages": {
+        "detection": 2.6201598330007982,
+        "tracking_and_classification": 1.2912721669999883
+      }
+    },
+    "sa_fari_000689.mp4": {
+      "species": "dog",
+      "is_empty": false,
+      "species_probability": 0.6936731338500977,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 4.045485875005397,
+      "stages": {
+        "detection": 2.3606038329999137,
+        "tracking_and_classification": 1.6848820420054835
+      }
+    },
+    "sa_fari_000189.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.16507083177566528,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 2.5906996260055166,
+      "stages": {
+        "detection": 1.6381119170000602,
+        "tracking_and_classification": 0.9525877090054564
+      }
+    },
+    "sa_fari_000717.mp4": {
+      "species": "capuchin monkey",
+      "is_empty": false,
+      "species_probability": 0.2755042612552643,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.3375745420053136,
+      "stages": {
+        "detection": 0.9024887920022593,
+        "tracking_and_classification": 0.4350857500030543
+      }
+    },
+    "sa_fari_000289.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "species_probability": 0.4666144847869873,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 4.5627821249981935,
+      "stages": {
+        "detection": 2.5245017079978425,
+        "tracking_and_classification": 2.038280417000351
+      }
+    },
+    "sa_fari_000477.mp4": {
+      "species": "olingo",
+      "is_empty": false,
+      "species_probability": 0.4320586323738098,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 2.9740100000017264,
+      "stages": {
+        "detection": 1.8529820000003383,
+        "tracking_and_classification": 1.1210280000013881
+      }
+    },
+    "sa_fari_000065.mp4": {
+      "species": "red-billed currasow",
+      "is_empty": false,
+      "species_probability": 0.6488941113154093,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 4,
+      "det_max_per_frame": 4,
+      "track_count": 5,
+      "latency_seconds": 3.574776417000976,
+      "stages": {
+        "detection": 2.0358898749982473,
+        "tracking_and_classification": 1.5388865420027287
+      }
+    },
+    "sa_fari_000535.mp4": {
+      "species": "red-billed currasow",
+      "is_empty": false,
+      "species_probability": 0.4911813884973526,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 7.502096790994983,
+      "stages": {
+        "detection": 3.986151958000846,
+        "tracking_and_classification": 3.515944832994137
+      }
+    },
+    "sa_fari_000097.mp4": {
+      "species": "red howler",
+      "is_empty": false,
+      "species_probability": 0.3683622181415558,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.8542451260000234,
+      "stages": {
+        "detection": 1.374657959000615,
+        "tracking_and_classification": 0.4795871669994085
+      }
+    },
+    "sa_fari_000345.mp4": {
+      "species": "puma",
+      "is_empty": false,
+      "species_probability": 0.31562840938568115,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.302711292002641,
+      "stages": {
+        "detection": 1.9588409170028172,
+        "tracking_and_classification": 1.343870374999824
+      }
+    },
+    "sa_fari_000657.mp4": {
+      "species": "crested guan",
+      "is_empty": false,
+      "species_probability": 0.6412943303585052,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 3,
+      "det_max_per_frame": 3,
+      "track_count": 5,
+      "latency_seconds": 3.36428604199682,
+      "stages": {
+        "detection": 1.9997584999982791,
+        "tracking_and_classification": 1.364527541998541
+      }
+    },
+    "sa_fari_000594.mp4": {
+      "species": "puma",
+      "is_empty": false,
+      "species_probability": 0.2226724848151207,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 4,
+      "latency_seconds": 1.8878484990018478,
+      "stages": {
+        "detection": 1.3044590829995286,
+        "tracking_and_classification": 0.5833894160023192
+      }
+    },
+    "sa_fari_000051.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.9530814170029771,
+      "stages": {
+        "detection": 0.9526412500017614,
+        "tracking_and_classification": 0.00044016700121574104
+      }
+    },
+    "sa_fari_000248.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.42746415734291077,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.807974416999059,
+      "stages": {
+        "detection": 2.279835124998499,
+        "tracking_and_classification": 1.52813929200056
+      }
+    },
+    "sa_fari_000634.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.9873279929161072,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.324090916001296,
+      "stages": {
+        "detection": 2.0020650410006056,
+        "tracking_and_classification": 1.3220258750006906
+      }
+    },
+    "sa_fari_000059.mp4": {
+      "species": "red brocket deer",
+      "is_empty": false,
+      "species_probability": 0.7630058407783509,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 3,
+      "det_max_per_frame": 3,
+      "track_count": 5,
+      "latency_seconds": 1.8722682080042432,
+      "stages": {
+        "detection": 1.1730558749986812,
+        "tracking_and_classification": 0.699212333005562
+      }
+    },
+    "sa_fari_000064.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.6725649833679199,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 3,
+      "det_max_per_frame": 3,
+      "track_count": 3,
+      "latency_seconds": 3.1203055000005406,
+      "stages": {
+        "detection": 1.789465374997235,
+        "tracking_and_classification": 1.3308401250033057
+      }
+    },
+    "sa_fari_000173.mp4": {
+      "species": "blue duiker",
+      "is_empty": false,
+      "species_probability": 0.36971792578697205,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 7.449240500005544,
+      "stages": {
+        "detection": 3.9018038750000414,
+        "tracking_and_classification": 3.5474366250055027
+      }
+    },
+    "sa_fari_000817.mp4": {
+      "species": "red-billed currasow",
+      "is_empty": false,
+      "species_probability": 0.4469355642795563,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 2,
+      "latency_seconds": 7.797426041001017,
+      "stages": {
+        "detection": 4.162839915999939,
+        "tracking_and_classification": 3.6345861250010785
+      }
+    },
+    "sa_fari_000036.mp4": {
+      "species": "ocelot",
+      "is_empty": false,
+      "species_probability": 0.50005704164505,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 2,
+      "latency_seconds": 4.163520624999364,
+      "stages": {
+        "detection": 2.3642169579979964,
+        "tracking_and_classification": 1.799303667001368
+      }
+    },
+    "sa_fari_000421.mp4": {
+      "species": "puma",
+      "is_empty": false,
+      "species_probability": 0.3776785433292389,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 1.3941533329962112,
+      "stages": {
+        "detection": 0.9361544579987822,
+        "tracking_and_classification": 0.4579988749974291
+      }
+    },
+    "sa_fari_000038.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "species_probability": 0.22740021347999573,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 4.967631374998746,
+      "stages": {
+        "detection": 2.7683976250009437,
+        "tracking_and_classification": 2.199233749997802
+      }
+    },
+    "sa_fari_000016.mp4": {
+      "species": "peters's duiker",
+      "is_empty": false,
+      "species_probability": 0.8225909641810826,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 5,
+      "det_max_per_frame": 5,
+      "track_count": 7,
+      "latency_seconds": 2.2439385000034235,
+      "stages": {
+        "detection": 1.2908652920013992,
+        "tracking_and_classification": 0.9530732080020243
+      }
+    },
+    "sa_fari_000401.mp4": {
+      "species": "red howler",
+      "is_empty": false,
+      "species_probability": 0.8102404475212097,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 4.508519792001607,
+      "stages": {
+        "detection": 2.509443042003113,
+        "tracking_and_classification": 1.999076749998494
+      }
+    },
+    "sa_fari_000156.mp4": {
+      "species": "wild boar",
+      "is_empty": false,
+      "species_probability": 0.557507336139679,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 4,
+      "latency_seconds": 3.3670855829950597,
+      "stages": {
+        "detection": 1.9145244999999704,
+        "tracking_and_classification": 1.4525610829950892
+      }
+    },
+    "sa_fari_000526.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.37703272700309753,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 2,
+      "latency_seconds": 3.0794975419958064,
+      "stages": {
+        "detection": 1.821157750000566,
+        "tracking_and_classification": 1.2583397919952404
+      }
+    },
+    "sa_fari_000769.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.5803843239943186,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 3,
+      "det_max_per_frame": 3,
+      "track_count": 4,
+      "latency_seconds": 3.9045475410021027,
+      "stages": {
+        "detection": 2.1116866250013118,
+        "tracking_and_classification": 1.792860916000791
+      }
+    },
+    "sa_fari_000299.mp4": {
+      "species": "jaguar",
+      "is_empty": false,
+      "species_probability": 0.8258281946182251,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 3.4875719160008885,
+      "stages": {
+        "detection": 1.999575999998342,
+        "tracking_and_classification": 1.4879959160025464
+      }
+    },
+    "sa_fari_000796.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.5505847930908203,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.1666752500022994,
+      "stages": {
+        "detection": 1.8745049999997718,
+        "tracking_and_classification": 1.2921702500025276
+      }
+    },
+    "sa_fari_000807.mp4": {
+      "species": "olingo",
+      "is_empty": false,
+      "species_probability": 0.3296821117401123,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 3,
+      "det_max_per_frame": 3,
+      "track_count": 2,
+      "latency_seconds": 1.5132893749978393,
+      "stages": {
+        "detection": 1.026961791998474,
+        "tracking_and_classification": 0.4863275829993654
+      }
+    },
+    "sa_fari_000027.mp4": {
+      "species": "crested guan",
+      "is_empty": false,
+      "species_probability": 0.4923250898718834,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 2,
+      "latency_seconds": 2.9381213339984242,
+      "stages": {
+        "detection": 1.7280218339983549,
+        "tracking_and_classification": 1.2100995000000694
+      }
+    },
+    "sa_fari_000742.mp4": {
+      "species": "chimpanzee",
+      "is_empty": false,
+      "species_probability": 0.47013378143310547,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.254586291997839,
+      "stages": {
+        "detection": 1.9080457499985641,
+        "tracking_and_classification": 1.3465405419992749
+      }
+    },
+    "sa_fari_000605.mp4": {
+      "species": "red brocket deer",
+      "is_empty": false,
+      "species_probability": 0.9974015951156616,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.4342099580026115,
+      "stages": {
+        "detection": 0.9925814160014852,
+        "tracking_and_classification": 0.44162854200112633
+      }
+    },
+    "sa_fari_000061.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.586504727602005,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 2,
+      "latency_seconds": 3.0542460410033527,
+      "stages": {
+        "detection": 1.8373897500023304,
+        "tracking_and_classification": 1.2168562910010223
+      }
+    },
+    "sa_fari_000340.mp4": {
+      "species": "jaguar",
+      "is_empty": false,
+      "species_probability": 0.9273950457572937,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.791352708998602,
+      "stages": {
+        "detection": 2.528467249998357,
+        "tracking_and_classification": 1.2628854590002447
+      }
+    },
+    "sa_fari_000424.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.4968762993812561,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.85062412499974,
+      "stages": {
+        "detection": 2.4573282080018544,
+        "tracking_and_classification": 1.3932959169978858
+      }
+    },
+    "sa_fari_000277.mp4": {
+      "species": "jaguar",
+      "is_empty": false,
+      "species_probability": 0.4525410234928131,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 4.31930654199823,
+      "stages": {
+        "detection": 2.664846874999057,
+        "tracking_and_classification": 1.6544596669991734
+      }
+    },
+    "sa_fari_000146.mp4": {
+      "species": "crested guan",
+      "is_empty": false,
+      "species_probability": 0.6310268044471741,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 2.373262374996557,
+      "stages": {
+        "detection": 1.6461069159995532,
+        "tracking_and_classification": 0.7271554589970037
+      }
+    },
+    "sa_fari_000245.mp4": {
+      "species": "blue duiker",
+      "is_empty": false,
+      "species_probability": 0.7740669250488281,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.108702749996155,
+      "stages": {
+        "detection": 1.9045958749993588,
+        "tracking_and_classification": 1.2041068749967963
+      }
+    },
+    "sa_fari_000379.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.5539416670799255,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.500702542001818,
+      "stages": {
+        "detection": 1.104170292001072,
+        "tracking_and_classification": 0.396532250000746
+      }
+    },
+    "sa_fari_000139.mp4": {
+      "species": "great tinamou, squirrel",
+      "is_empty": false,
+      "species_probability": 0.7156950831413269,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 3.3240659999974014,
+      "stages": {
+        "detection": 2.0085114590001467,
+        "tracking_and_classification": 1.3155545409972547
+      }
+    },
+    "sa_fari_000653.mp4": {
+      "species": "red river hog",
+      "is_empty": false,
+      "species_probability": 0.38890063762664795,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 2.9019886249952833,
+      "stages": {
+        "detection": 1.7386842089981656,
+        "tracking_and_classification": 1.1633044159971178
+      }
+    },
+    "sa_fari_000385.mp4": {
+      "species": "collared peccary",
+      "is_empty": false,
+      "species_probability": 0.6582058668136597,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 4.492112749005173,
+      "stages": {
+        "detection": 2.5093863330002932,
+        "tracking_and_classification": 1.9827264160048799
+      }
+    },
+    "caltech_6f116461-5567-11e8-94df-dca9047ef277.mp4": {
+      "species": "wild boar",
+      "is_empty": false,
+      "species_probability": 0.6985487341880798,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.6685327910017804,
+      "stages": {
+        "detection": 0.608978541000397,
+        "tracking_and_classification": 0.05955425000138348
+      }
+    },
+    "caltech_7010740a-5567-11e8-90ce-dca9047ef277.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.5837014579956303,
+      "stages": {
+        "detection": 0.5832711670009303,
+        "tracking_and_classification": 0.0004302909947000444
+      }
+    },
+    "caltech_6f09bd47-5567-11e8-ba34-dca9047ef277.mp4": {
+      "species": "jaguar",
+      "is_empty": false,
+      "species_probability": 0.44139227271080017,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.7042985419975594,
+      "stages": {
+        "detection": 0.6529945000002044,
+        "tracking_and_classification": 0.05130404199735494
+      }
+    },
+    "caltech_6f068005-5567-11e8-9ba9-dca9047ef277.mp4": {
+      "species": "trumpeter",
+      "is_empty": false,
+      "species_probability": 0.2597852051258087,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 0.7691607919987291,
+      "stages": {
+        "detection": 0.6337835419981275,
+        "tracking_and_classification": 0.13537725000060163
+      }
+    },
+    "caltech_6f0ab3cc-5567-11e8-b152-dca9047ef277.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.3366513252258301,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.7345434580020083,
+      "stages": {
+        "detection": 0.6286231669982953,
+        "tracking_and_classification": 0.10592029100371292
+      }
+    },
+    "caltech_6f11068c-5567-11e8-a2b4-dca9047ef277.mp4": {
+      "species": "jaguar",
+      "is_empty": false,
+      "species_probability": 0.4861012101173401,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 1.0981947090040194,
+      "stages": {
+        "detection": 0.8773083749983925,
+        "tracking_and_classification": 0.22088633400562685
+      }
+    },
+    "caltech_6f0b4f3a-5567-11e8-ab80-dca9047ef277.mp4": {
+      "species": "dog",
+      "is_empty": false,
+      "species_probability": 0.3747200071811676,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 0.8598853330004204,
+      "stages": {
+        "detection": 0.6412162919987168,
+        "tracking_and_classification": 0.2186690410017036
+      }
+    },
+    "caltech_6f1c768c-5567-11e8-9a1f-dca9047ef277.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.5766802500002086,
+      "stages": {
+        "detection": 0.5762568339996506,
+        "tracking_and_classification": 0.0004234160005580634
+      }
+    },
+    "caltech_70164d26-5567-11e8-ac55-dca9047ef277.mp4": {
+      "species": "puma",
+      "is_empty": false,
+      "species_probability": 0.28961867094039917,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 0.8166207919966837,
+      "stages": {
+        "detection": 0.6072894589997304,
+        "tracking_and_classification": 0.20933133299695328
+      }
+    },
+    "caltech_6f1e8c4c-5567-11e8-a8b9-dca9047ef277.mp4": {
+      "species": "cow",
+      "is_empty": false,
+      "species_probability": 0.3805426061153412,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.9302758339945285,
+      "stages": {
+        "detection": 0.7883778750001511,
+        "tracking_and_classification": 0.1418979589943774
+      }
+    },
+    "caltech_6f11ec28-5567-11e8-80fd-dca9047ef277.mp4": {
+      "species": "cow",
+      "is_empty": false,
+      "species_probability": 0.2160978764295578,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.7020286250044592,
+      "stages": {
+        "detection": 0.626455249999708,
+        "tracking_and_classification": 0.07557337500475114
+      }
+    },
+    "caltech_6f06566b-5567-11e8-8426-dca9047ef277.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.6177681684494019,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 0.7699477919959463,
+      "stages": {
+        "detection": 0.6224900419983896,
+        "tracking_and_classification": 0.14745774999755668
+      }
+    },
+    "caltech_701dcaa6-5567-11e8-a064-dca9047ef277.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.868994414806366,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.0299008340007276,
+      "stages": {
+        "detection": 0.9556657499997527,
+        "tracking_and_classification": 0.0742350840009749
+      }
+    },
+    "caltech_701aff87-5567-11e8-bca4-dca9047ef277.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.6292770000000019,
+      "stages": {
+        "detection": 0.6288599580002483,
+        "tracking_and_classification": 0.0004170419997535646
+      }
+    },
+    "caltech_6f1d0523-5567-11e8-b207-dca9047ef277.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.7037279605865479,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 2,
+      "latency_seconds": 0.7961696660058806,
+      "stages": {
+        "detection": 0.654646082999534,
+        "tracking_and_classification": 0.1415235830063466
+      }
+    },
+    "caltech_701a5d57-5567-11e8-ae64-dca9047ef277.mp4": {
+      "species": "jaguar",
+      "is_empty": false,
+      "species_probability": 0.5881637334823608,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.7227640839955711,
+      "stages": {
+        "detection": 0.5993485420003708,
+        "tracking_and_classification": 0.12341554199520033
+      }
+    },
+    "caltech_701a5cae-5567-11e8-be1c-dca9047ef277.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.6833450409976649,
+      "stages": {
+        "detection": 0.6829148329998134,
+        "tracking_and_classification": 0.0004302079978515394
+      }
+    },
+    "caltech_6f0ebb5c-5567-11e8-8b52-dca9047ef277.mp4": {
+      "species": "squirrel monkey",
+      "is_empty": false,
+      "species_probability": 0.5462003350257874,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.7740482509980211,
+      "stages": {
+        "detection": 0.6225494169993908,
+        "tracking_and_classification": 0.1514988339986303
+      }
+    },
+    "caltech_7016371c-5567-11e8-a5da-dca9047ef277.mp4": {
+      "species": "grevy's zebra",
+      "is_empty": false,
+      "species_probability": 0.7346816062927246,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.7095332090029842,
+      "stages": {
+        "detection": 0.6245432499999879,
+        "tracking_and_classification": 0.08498995900299633
+      }
+    },
+    "caltech_6f0676d7-5567-11e8-a80b-dca9047ef277.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.5989637919992674,
+      "stages": {
+        "detection": 0.5985479579976527,
+        "tracking_and_classification": 0.0004158340016147122
+      }
+    },
+    "caltech_70163370-5567-11e8-b158-dca9047ef277.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.6082784589998482,
+      "stages": {
+        "detection": 0.6079209999988961,
+        "tracking_and_classification": 0.00035745900095207617
+      }
+    },
+    "caltech_7013d263-5567-11e8-a5df-dca9047ef277.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.6258291250051116,
+      "stages": {
+        "detection": 0.6254638329992304,
+        "tracking_and_classification": 0.0003652920058812015
+      }
+    },
+    "caltech_6f0b30cc-5567-11e8-a372-dca9047ef277.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.8276458978652954,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 0.8372538749972591,
+      "stages": {
+        "detection": 0.639232916997571,
+        "tracking_and_classification": 0.1980209579996881
+      }
+    },
+    "caltech_6f05f4ca-5567-11e8-ad0f-dca9047ef277.mp4": {
+      "species": "white-lipped peccary",
+      "is_empty": false,
+      "species_probability": 0.4155236780643463,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 0.8216602920037985,
+      "stages": {
+        "detection": 0.6700788749985804,
+        "tracking_and_classification": 0.1515814170052181
+      }
+    },
+    "caltech_701ebe97-5567-11e8-8c3a-dca9047ef277.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.6286251260025892,
+      "stages": {
+        "detection": 0.6281962089997251,
+        "tracking_and_classification": 0.000428917002864182
+      }
+    },
+    "caltech_6f12e023-5567-11e8-bfc7-dca9047ef277.mp4": {
+      "species": "red river hog",
+      "is_empty": false,
+      "species_probability": 0.7140762805938721,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.8695789579942357,
+      "stages": {
+        "detection": 0.7352876669974648,
+        "tracking_and_classification": 0.13429129099677084
+      }
+    },
+    "caltech_6f085828-5567-11e8-8d95-dca9047ef277.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.6695167500038224,
+      "stages": {
+        "detection": 0.6690990419992886,
+        "tracking_and_classification": 0.0004177080045337789
+      }
+    },
+    "caltech_6f0f836e-5567-11e8-8e12-dca9047ef277.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.610798124995199,
+      "stages": {
+        "detection": 0.6104430830018828,
+        "tracking_and_classification": 0.00035504199331626296
+      }
+    },
+    "caltech_6f10bc19-5567-11e8-ac09-dca9047ef277.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.5946555000009539,
+      "stages": {
+        "detection": 0.5943048750013986,
+        "tracking_and_classification": 0.00035062499955529347
+      }
+    },
+    "caltech_701dd014-5567-11e8-9760-dca9047ef277.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.6626608371734619,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 0.834100750995276,
+      "stages": {
+        "detection": 0.61875820899877,
+        "tracking_and_classification": 0.21534254199650604
+      }
+    },
+    "caltech_6f19353a-5567-11e8-8df3-dca9047ef277.mp4": {
+      "species": "wild boar",
+      "is_empty": false,
+      "species_probability": 0.496817022562027,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 0.9789998750056839,
+      "stages": {
+        "detection": 0.797356208000565,
+        "tracking_and_classification": 0.18164366700511891
+      }
+    },
+    "caltech_6f0ed0eb-5567-11e8-882f-dca9047ef277.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.6486900840027374,
+      "stages": {
+        "detection": 0.6482564999969327,
+        "tracking_and_classification": 0.00043358400580473244
+      }
+    },
+    "caltech_7018709c-5567-11e8-9660-dca9047ef277.mp4": {
+      "species": "red river hog",
+      "is_empty": false,
+      "species_probability": 0.8788032531738281,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.7322225000025355,
+      "stages": {
+        "detection": 0.5913398749980843,
+        "tracking_and_classification": 0.14088262500445126
+      }
+    },
+    "caltech_6f06378c-5567-11e8-942d-dca9047ef277.mp4": {
+      "species": "peccary",
+      "is_empty": false,
+      "species_probability": 0.5379425287246704,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 0.7395393749975483,
+      "stages": {
+        "detection": 0.6612235829961719,
+        "tracking_and_classification": 0.0783157920013764
+      }
+    },
+    "caltech_6f192eae-5567-11e8-970c-dca9047ef277.mp4": {
+      "species": "peccary",
+      "is_empty": false,
+      "species_probability": 0.23953799903392792,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 3,
+      "det_max_per_frame": 3,
+      "track_count": 3,
+      "latency_seconds": 1.1404465829982655,
+      "stages": {
+        "detection": 0.8467904580029426,
+        "tracking_and_classification": 0.2936561249953229
+      }
+    },
+    "sa_fari_000526_low_light.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.5786311030387878,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 2,
+      "latency_seconds": 0.9421631250006612,
+      "stages": {
+        "detection": 0.6913223329975153,
+        "tracking_and_classification": 0.2508407920031459
+      }
+    },
+    "sa_fari_000526_blur.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.66903929199907,
+      "stages": {
+        "detection": 0.6685952499974519,
+        "tracking_and_classification": 0.0004440420016180724
+      }
+    },
+    "sa_fari_000526_downscale.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.5488864779472351,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.8217149580013938,
+      "stages": {
+        "detection": 0.680109833003371,
+        "tracking_and_classification": 0.1416051249980228
+      }
+    },
+    "sa_fari_000526_occlusion.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.5373443961143494,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.887990458002605,
+      "stages": {
+        "detection": 0.7142135419999249,
+        "tracking_and_classification": 0.17377691600268008
+      }
+    },
+    "sa_fari_000139_low_light.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.7893151044845581,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.8543597499956377,
+      "stages": {
+        "detection": 0.699857207997411,
+        "tracking_and_classification": 0.15450254199822666
+      }
+    },
+    "sa_fari_000139_blur.mp4": {
+      "species": "great tinamou, squirrel",
+      "is_empty": false,
+      "species_probability": 0.8068544268608093,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.765620250000211,
+      "stages": {
+        "detection": 0.6451052909978898,
+        "tracking_and_classification": 0.12051495900232112
+      }
+    },
+    "sa_fari_000139_downscale.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.8202682137489319,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.7954510419949656,
+      "stages": {
+        "detection": 0.6816157499997644,
+        "tracking_and_classification": 0.11383529199520126
+      }
+    },
+    "sa_fari_000139_occlusion.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.450771689414978,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.8502589999989141,
+      "stages": {
+        "detection": 0.7024424170012935,
+        "tracking_and_classification": 0.14781658299762057
+      }
+    },
+    "sa_fari_000016_low_light.mp4": {
+      "species": "peters's duiker",
+      "is_empty": false,
+      "species_probability": 0.8534267544746399,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 5,
+      "det_max_per_frame": 5,
+      "track_count": 7,
+      "latency_seconds": 1.8623758329995326,
+      "stages": {
+        "detection": 1.042177208000794,
+        "tracking_and_classification": 0.8201986249987385
+      }
+    },
+    "sa_fari_000016_blur.mp4": {
+      "species": "peters's duiker",
+      "is_empty": false,
+      "species_probability": 0.8009165525436401,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 4,
+      "det_max_per_frame": 4,
+      "track_count": 5,
+      "latency_seconds": 1.2861768339935225,
+      "stages": {
+        "detection": 0.8254682499973569,
+        "tracking_and_classification": 0.46070858399616554
+      }
+    },
+    "sa_fari_000016_downscale.mp4": {
+      "species": "peters's duiker",
+      "is_empty": false,
+      "species_probability": 0.6300184011459351,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 5,
+      "det_max_per_frame": 5,
+      "track_count": 7,
+      "latency_seconds": 1.4867160419962602,
+      "stages": {
+        "detection": 0.8758123749939841,
+        "tracking_and_classification": 0.610903667002276
+      }
+    },
+    "sa_fari_000016_occlusion.mp4": {
+      "species": "peters's duiker",
+      "is_empty": false,
+      "species_probability": 0.6349329820701054,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 5,
+      "det_max_per_frame": 5,
+      "track_count": 7,
+      "latency_seconds": 1.7345058740029344,
+      "stages": {
+        "detection": 0.9836905409974861,
+        "tracking_and_classification": 0.7508153330054483
+      }
+    },
+    "sa_fari_000245_low_light.mp4": {
+      "species": "blue duiker",
+      "is_empty": false,
+      "species_probability": 0.562828540802002,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.9837889999980689,
+      "stages": {
+        "detection": 0.7198438749983325,
+        "tracking_and_classification": 0.26394512499973644
+      }
+    },
+    "sa_fari_000245_blur.mp4": {
+      "species": "puma",
+      "is_empty": false,
+      "species_probability": 0.4569721817970276,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.8263383750090725,
+      "stages": {
+        "detection": 0.6296382920045289,
+        "tracking_and_classification": 0.19670008300454356
+      }
+    },
+    "sa_fari_000245_downscale.mp4": {
+      "species": "blue duiker",
+      "is_empty": false,
+      "species_probability": 0.6445299386978149,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.8642452509957366,
+      "stages": {
+        "detection": 0.659629916997801,
+        "tracking_and_classification": 0.20461533399793552
+      }
+    },
+    "sa_fari_000245_occlusion.mp4": {
+      "species": "blue duiker",
+      "is_empty": false,
+      "species_probability": 0.5026626586914062,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.9093070420058211,
+      "stages": {
+        "detection": 0.6845594170008553,
+        "tracking_and_classification": 0.2247476250049658
+      }
+    },
+    "sa_fari_000653_low_light.mp4": {
+      "species": "night monkey",
+      "is_empty": false,
+      "species_probability": 0.4647712707519531,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 2,
+      "latency_seconds": 0.952779291990737,
+      "stages": {
+        "detection": 0.7055943749946891,
+        "tracking_and_classification": 0.24718491699604783
+      }
+    },
+    "sa_fari_000653_blur.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.7212021350860596,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 0.7802326250020997,
+      "stages": {
+        "detection": 0.6634215829981258,
+        "tracking_and_classification": 0.11681104200397385
+      }
+    },
+    "sa_fari_000653_downscale.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.7533011436462402,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.6986467510068906,
+      "stages": {
+        "detection": 0.5866079590050504,
+        "tracking_and_classification": 0.11203879200184019
+      }
+    },
+    "sa_fari_000653_occlusion.mp4": {
+      "species": "red river hog",
+      "is_empty": false,
+      "species_probability": 0.19979804754257202,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.8636705829994753,
+      "stages": {
+        "detection": 0.7041216659999918,
+        "tracking_and_classification": 0.15954891699948348
+      }
+    },
+    "sa_fari_000146_low_light.mp4": {
+      "species": "crested guan",
+      "is_empty": false,
+      "species_probability": 0.8892902135848999,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.9472019579989137,
+      "stages": {
+        "detection": 0.6988959579975926,
+        "tracking_and_classification": 0.24830600000132108
+      }
+    },
+    "sa_fari_000146_blur.mp4": {
+      "species": "great tinamou, squirrel",
+      "is_empty": false,
+      "species_probability": 0.97025066614151,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 0.7783030420032446,
+      "stages": {
+        "detection": 0.6784310420043766,
+        "tracking_and_classification": 0.09987199999886798
+      }
+    },
+    "sa_fari_000146_downscale.mp4": {
+      "species": "crested guan",
+      "is_empty": false,
+      "species_probability": 0.43894386291503906,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.836697541999456,
+      "stages": {
+        "detection": 0.6562760419983533,
+        "tracking_and_classification": 0.18042150000110269
+      }
+    },
+    "sa_fari_000146_occlusion.mp4": {
+      "species": "crested guan",
+      "is_empty": false,
+      "species_probability": 0.6337000131607056,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.8750852090015542,
+      "stages": {
+        "detection": 0.6864938750004512,
+        "tracking_and_classification": 0.18859133400110295
+      }
+    },
+    "sa_fari_000424_low_light.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.6317771673202515,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.8994929589971434,
+      "stages": {
+        "detection": 0.6861783339991234,
+        "tracking_and_classification": 0.21331462499802
+      }
+    },
+    "sa_fari_000424_blur.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.6465866250000545,
+      "stages": {
+        "detection": 0.6461519170043175,
+        "tracking_and_classification": 0.0004347079957369715
+      }
+    },
+    "sa_fari_000424_downscale.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.7855565547943115,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.8022739160005585,
+      "stages": {
+        "detection": 0.672314750001533,
+        "tracking_and_classification": 0.12995916599902557
+      }
+    },
+    "sa_fari_000424_occlusion.mp4": {
+      "species": "capuchin monkey",
+      "is_empty": false,
+      "species_probability": 0.4528738260269165,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.8444238329975633,
+      "stages": {
+        "detection": 0.6911267079995014,
+        "tracking_and_classification": 0.15329712499806192
+      }
+    },
+    "sa_fari_000061_low_light.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.5797592997550964,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.0831709590056562,
+      "stages": {
+        "detection": 0.78109733400197,
+        "tracking_and_classification": 0.3020736250036862
+      }
+    },
+    "sa_fari_000061_blur.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.5169508457183838,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.8985779159993399,
+      "stages": {
+        "detection": 0.7151885830026004,
+        "tracking_and_classification": 0.18338933299673954
+      }
+    },
+    "sa_fari_000061_downscale.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.24406187236309052,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.9621012089992291,
+      "stages": {
+        "detection": 0.7457344170034048,
+        "tracking_and_classification": 0.21636679199582431
+      }
+    },
+    "sa_fari_000061_occlusion.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.5945295095443726,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.9876216260017827,
+      "stages": {
+        "detection": 0.7489507089994731,
+        "tracking_and_classification": 0.23867091700230958
+      }
+    },
+    "sa_fari_000340_low_light.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.7021435839997139,
+      "stages": {
+        "detection": 0.7017103749967646,
+        "tracking_and_classification": 0.00043320900294929743
+      }
+    },
+    "sa_fari_000340_blur.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.6692772079913993,
+      "stages": {
+        "detection": 0.6689209999967716,
+        "tracking_and_classification": 0.0003562079946277663
+      }
+    },
+    "sa_fari_000340_downscale.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.3710014224052429,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 0.7913777499998105,
+      "stages": {
+        "detection": 0.685966124998231,
+        "tracking_and_classification": 0.10541162500157952
+      }
+    },
+    "sa_fari_000340_occlusion.mp4": {
+      "species": "great tinamou, squirrel",
+      "is_empty": false,
+      "species_probability": 0.5785722732543945,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.8439674580004066,
+      "stages": {
+        "detection": 0.6981098749965895,
+        "tracking_and_classification": 0.14585758300381713
+      }
+    },
+    "sa_fari_000027_low_light.mp4": {
+      "species": "crested guan",
+      "is_empty": false,
+      "species_probability": 0.39871400594711304,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.9624919169946224,
+      "stages": {
+        "detection": 0.7119550419956795,
+        "tracking_and_classification": 0.25053687499894295
+      }
+    },
+    "sa_fari_000027_blur.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.6472656240002834,
+      "stages": {
+        "detection": 0.6468284579968895,
+        "tracking_and_classification": 0.00043716600339394063
+      }
+    },
+    "sa_fari_000027_downscale.mp4": {
+      "species": "jaguar",
+      "is_empty": false,
+      "species_probability": 0.19616618752479553,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.8537108750024345,
+      "stages": {
+        "detection": 0.688438250006584,
+        "tracking_and_classification": 0.1652726249958505
+      }
+    },
+    "sa_fari_000027_occlusion.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.6772519946098328,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 0.9494097919960041,
+      "stages": {
+        "detection": 0.7301422919990728,
+        "tracking_and_classification": 0.2192674999969313
+      }
+    },
+    "sa_fari_000796_low_light.mp4": {
+      "species": "wild boar",
+      "is_empty": false,
+      "species_probability": 0.29292333126068115,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.9526576659991406,
+      "stages": {
+        "detection": 0.707086624999647,
+        "tracking_and_classification": 0.24557104099949356
+      }
+    },
+    "sa_fari_000796_blur.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.6704028248786926,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 2,
+      "latency_seconds": 0.9074269999982789,
+      "stages": {
+        "detection": 0.6696931669939659,
+        "tracking_and_classification": 0.23773383300431306
+      }
+    },
+    "sa_fari_000796_downscale.mp4": {
+      "species": "wild boar",
+      "is_empty": false,
+      "species_probability": 0.26689788699150085,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.8344339589966694,
+      "stages": {
+        "detection": 0.6626173749973532,
+        "tracking_and_classification": 0.1718165839993162
+      }
+    },
+    "sa_fari_000796_occlusion.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.48645368218421936,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.9146503750016564,
+      "stages": {
+        "detection": 0.701746999999159,
+        "tracking_and_classification": 0.21290337500249734
+      }
+    },
+    "sa_fari_000401_low_light.mp4": {
+      "species": "night monkey",
+      "is_empty": false,
+      "species_probability": 0.28108537197113037,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 1.083082707998983,
+      "stages": {
+        "detection": 0.7781857500012848,
+        "tracking_and_classification": 0.30489695799769834
+      }
+    },
+    "sa_fari_000401_blur.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.645303083001636,
+      "stages": {
+        "detection": 0.6448809580033412,
+        "tracking_and_classification": 0.00042212499829474837
+      }
+    },
+    "sa_fari_000401_downscale.mp4": {
+      "species": "chimpanzee",
+      "is_empty": false,
+      "species_probability": 0.6374862790107727,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.8998461669980315,
+      "stages": {
+        "detection": 0.6932857089996105,
+        "tracking_and_classification": 0.20656045799842104
+      }
+    },
+    "sa_fari_000401_occlusion.mp4": {
+      "species": "red howler",
+      "is_empty": false,
+      "species_probability": 0.48661792278289795,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.0660247919877293,
+      "stages": {
+        "detection": 0.8036247079944587,
+        "tracking_and_classification": 0.2624000839932705
+      }
+    },
+    "sa_fari_000807_low_light.mp4": {
+      "species": "paca",
+      "is_empty": false,
+      "species_probability": 0.4505596458911896,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 3,
+      "det_max_per_frame": 3,
+      "track_count": 3,
+      "latency_seconds": 0.8805827089963714,
+      "stages": {
+        "detection": 0.6868622499969206,
+        "tracking_and_classification": 0.19372045899945078
+      }
+    },
+    "sa_fari_000807_blur.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.6158512080073706,
+      "stages": {
+        "detection": 0.6154158330027713,
+        "tracking_and_classification": 0.00043537500459933653
+      }
+    },
+    "sa_fari_000807_downscale.mp4": {
+      "species": "puma",
+      "is_empty": false,
+      "species_probability": 0.47806060314178467,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.6912017909999122,
+      "stages": {
+        "detection": 0.6342846659972565,
+        "tracking_and_classification": 0.056917125002655666
+      }
+    },
+    "sa_fari_000807_occlusion.mp4": {
+      "species": "cow",
+      "is_empty": false,
+      "species_probability": 0.3099852154652278,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 3,
+      "det_max_per_frame": 3,
+      "track_count": 3,
+      "latency_seconds": 0.9471562089966028,
+      "stages": {
+        "detection": 0.7157916669966653,
+        "tracking_and_classification": 0.2313645419999375
+      }
+    },
+    "sa_fari_000742_low_light.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.8297552466392517,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.9673491669964278,
+      "stages": {
+        "detection": 0.7754421249992447,
+        "tracking_and_classification": 0.19190704199718311
+      }
+    },
+    "sa_fari_000742_blur.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.8254953622817993,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 0.8437077920025331,
+      "stages": {
+        "detection": 0.648516583001765,
+        "tracking_and_classification": 0.19519120900076814
+      }
+    },
+    "sa_fari_000742_downscale.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.5166322588920593,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 2,
+      "latency_seconds": 0.8586493330003577,
+      "stages": {
+        "detection": 0.6505719999986468,
+        "tracking_and_classification": 0.20807733300171094
+      }
+    },
+    "sa_fari_000742_occlusion.mp4": {
+      "species": "chimpanzee",
+      "is_empty": false,
+      "species_probability": 0.4107794165611267,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 0.9178143330063904,
+      "stages": {
+        "detection": 0.7138390000036452,
+        "tracking_and_classification": 0.20397533300274517
+      }
+    },
+    "sa_fari_000385_low_light.mp4": {
+      "species": "collared peccary",
+      "is_empty": false,
+      "species_probability": 0.4138496518135071,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.162923875002889,
+      "stages": {
+        "detection": 0.8208593750023283,
+        "tracking_and_classification": 0.34206450000056066
+      }
+    },
+    "sa_fari_000385_blur.mp4": {
+      "species": "puma",
+      "is_empty": false,
+      "species_probability": 0.2623791992664337,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.8474487500061514,
+      "stages": {
+        "detection": 0.6483646670021699,
+        "tracking_and_classification": 0.1990840830039815
+      }
+    },
+    "sa_fari_000385_downscale.mp4": {
+      "species": "collared peccary",
+      "is_empty": false,
+      "species_probability": 0.42168301343917847,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.9238824589992873,
+      "stages": {
+        "detection": 0.702822291998018,
+        "tracking_and_classification": 0.2210601670012693
+      }
+    },
+    "sa_fari_000385_occlusion.mp4": {
+      "species": "puma",
+      "is_empty": false,
+      "species_probability": 0.338470458984375,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 3,
+      "det_max_per_frame": 3,
+      "track_count": 2,
+      "latency_seconds": 1.2285467920009978,
+      "stages": {
+        "detection": 0.8051269170027808,
+        "tracking_and_classification": 0.423419874998217
+      }
+    },
+    "sa_fari_000299_low_light.mp4": {
+      "species": "jaguar",
+      "is_empty": false,
+      "species_probability": 0.6863710284233093,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 0.9396537080028793,
+      "stages": {
+        "detection": 0.7302388329990208,
+        "tracking_and_classification": 0.20941487500385847
+      }
+    },
+    "sa_fari_000299_blur.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.6146883339970373,
+      "stages": {
+        "detection": 0.6142520419962239,
+        "tracking_and_classification": 0.0004362920008134097
+      }
+    },
+    "sa_fari_000299_downscale.mp4": {
+      "species": "white-nosed coati",
+      "is_empty": false,
+      "species_probability": 0.46693435311317444,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 0.8554844169993885,
+      "stages": {
+        "detection": 0.6865768749994459,
+        "tracking_and_classification": 0.16890754199994262
+      }
+    },
+    "sa_fari_000299_occlusion.mp4": {
+      "species": "jaguar",
+      "is_empty": false,
+      "species_probability": 0.9116024971008301,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 3,
+      "latency_seconds": 1.0083407920028549,
+      "stages": {
+        "detection": 0.746499250002671,
+        "tracking_and_classification": 0.26184154200018384
+      }
+    },
+    "sa_fari_000156_low_light.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.6301350593566895,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 5,
+      "latency_seconds": 1.1047706240060506,
+      "stages": {
+        "detection": 0.7649387080018641,
+        "tracking_and_classification": 0.3398319160041865
+      }
+    },
+    "sa_fari_000156_blur.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.6873345830026665,
+      "stages": {
+        "detection": 0.6868383330001961,
+        "tracking_and_classification": 0.0004962500024703331
+      }
+    },
+    "sa_fari_000156_downscale.mp4": {
+      "species": "spider monkey",
+      "is_empty": false,
+      "species_probability": 0.2489406019449234,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.8287295819973224,
+      "stages": {
+        "detection": 0.699679165998532,
+        "tracking_and_classification": 0.1290504159987904
+      }
+    },
+    "sa_fari_000156_occlusion.mp4": {
+      "species": "saddleback tamarin ",
+      "is_empty": false,
+      "species_probability": 0.6024064421653748,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 4,
+      "latency_seconds": 1.0769660419973661,
+      "stages": {
+        "detection": 0.7506940000021132,
+        "tracking_and_classification": 0.32627204199525295
+      }
+    },
+    "sa_fari_000605_low_light.mp4": {
+      "species": "red brocket deer",
+      "is_empty": false,
+      "species_probability": 0.7118327021598816,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.3045560830069007,
+      "stages": {
+        "detection": 0.9142056250057067,
+        "tracking_and_classification": 0.39035045800119406
+      }
+    },
+    "sa_fari_000605_blur.mp4": {
+      "species": "blue duiker",
+      "is_empty": false,
+      "species_probability": 0.85454922914505,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.9554496250057127,
+      "stages": {
+        "detection": 0.7202222920022905,
+        "tracking_and_classification": 0.23522733300342225
+      }
+    },
+    "sa_fari_000605_downscale.mp4": {
+      "species": "red brocket deer",
+      "is_empty": false,
+      "species_probability": 0.9970073103904724,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.9836595419983496,
+      "stages": {
+        "detection": 0.7627156250018743,
+        "tracking_and_classification": 0.2209439169964753
+      }
+    },
+    "sa_fari_000605_occlusion.mp4": {
+      "species": "red brocket deer",
+      "is_empty": false,
+      "species_probability": 0.998415470123291,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.238146041003347,
+      "stages": {
+        "detection": 0.9011200000022654,
+        "tracking_and_classification": 0.33702604100108147
+      }
+    },
+    "sa_fari_000769_low_light.mp4": {
+      "species": "puma",
+      "is_empty": false,
+      "species_probability": 0.9264551997184753,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 1.3088400009946781,
+      "stages": {
+        "detection": 0.8958724169933703,
+        "tracking_and_classification": 0.41296758400130784
+      }
+    },
+    "sa_fari_000769_blur.mp4": {
+      "species": "puma",
+      "is_empty": false,
+      "species_probability": 0.5614384412765503,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 1.084506874998624,
+      "stages": {
+        "detection": 0.8313835410008323,
+        "tracking_and_classification": 0.25312333399779163
+      }
+    },
+    "sa_fari_000769_downscale.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.6971222162246704,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 3,
+      "det_max_per_frame": 3,
+      "track_count": 3,
+      "latency_seconds": 1.2293107499936013,
+      "stages": {
+        "detection": 0.8273174159985501,
+        "tracking_and_classification": 0.4019933339950512
+      }
+    },
+    "sa_fari_000769_occlusion.mp4": {
+      "species": "crab-eating raccoon",
+      "is_empty": false,
+      "species_probability": 0.7350981831550598,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 3,
+      "det_max_per_frame": 3,
+      "track_count": 4,
+      "latency_seconds": 1.3004438749994733,
+      "stages": {
+        "detection": 0.7900704580024467,
+        "tracking_and_classification": 0.5103734169970267
+      }
+    },
+    "sa_fari_000277_low_light.mp4": {
+      "species": "jaguar",
+      "is_empty": false,
+      "species_probability": 0.7893317341804504,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.9042755840055179,
+      "stages": {
+        "detection": 0.6866494170026272,
+        "tracking_and_classification": 0.21762616700289072
+      }
+    },
+    "sa_fari_000277_blur.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.7063787910010433,
+      "stages": {
+        "detection": 0.705935000005411,
+        "tracking_and_classification": 0.0004437909956322983
+      }
+    },
+    "sa_fari_000277_downscale.mp4": {
+      "species": "grevy's zebra",
+      "is_empty": false,
+      "species_probability": 0.1298513412475586,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.8151110410035471,
+      "stages": {
+        "detection": 0.6651254160024109,
+        "tracking_and_classification": 0.1499856250011362
+      }
+    },
+    "sa_fari_000277_occlusion.mp4": {
+      "species": "jaguar",
+      "is_empty": false,
+      "species_probability": 0.5214360952377319,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 0.9434474579975358,
+      "stages": {
+        "detection": 0.7226772499998333,
+        "tracking_and_classification": 0.22077020799770253
+      }
+    },
+    "sa_fari_000379_low_light.mp4": {
+      "species": "night monkey",
+      "is_empty": false,
+      "species_probability": 0.6354390978813171,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 1,
+      "det_max_per_frame": 1,
+      "track_count": 1,
+      "latency_seconds": 0.8229257499915548,
+      "stages": {
+        "detection": 0.6610872499950347,
+        "tracking_and_classification": 0.1618384999965201
+      }
+    },
+    "sa_fari_000379_blur.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.604187417004141,
+      "stages": {
+        "detection": 0.6037420420034323,
+        "tracking_and_classification": 0.0004453750007087365
+      }
+    },
+    "sa_fari_000379_downscale.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.6407161250026547,
+      "stages": {
+        "detection": 0.640356875002908,
+        "tracking_and_classification": 0.00035924999974668026
+      }
+    },
+    "sa_fari_000379_occlusion.mp4": {
+      "species": "none",
+      "is_empty": true,
+      "species_probability": null,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 0,
+      "det_max_per_frame": 0,
+      "track_count": 0,
+      "latency_seconds": 0.6921944159985287,
+      "stages": {
+        "detection": 0.6918353750006645,
+        "tracking_and_classification": 0.00035904099786421284
+      }
+    },
+    "kabr_21_01_2023_session_5-DJI_0206_002700.mp4": {
+      "species": "reticulated giraffe",
+      "is_empty": false,
+      "species_probability": 0.992924690246582,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 8,
+      "det_max_per_frame": 8,
+      "track_count": 3,
+      "latency_seconds": 1.962186999997357,
+      "stages": {
+        "detection": 1.737226291996194,
+        "tracking_and_classification": 0.22496070800116286
+      }
+    },
+    "kabr_20_01_2023_session_3-DJI_0145_001980.mp4": {
+      "species": "grevy's zebra",
+      "is_empty": false,
+      "species_probability": 0.8648731112480164,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 4,
+      "det_max_per_frame": 4,
+      "track_count": 3,
+      "latency_seconds": 1.3180445010002586,
+      "stages": {
+        "detection": 0.9444105840011616,
+        "tracking_and_classification": 0.373633916999097
+      }
+    },
+    "kabr_12_01_23-DJI_0006_005340.mp4": {
+      "species": "dog",
+      "is_empty": false,
+      "species_probability": 0.29477396607398987,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 3,
+      "det_max_per_frame": 3,
+      "track_count": 3,
+      "latency_seconds": 1.0190356669918401,
+      "stages": {
+        "detection": 0.7513169169978937,
+        "tracking_and_classification": 0.2677187499939464
+      }
+    },
+    "kabr_20_01_2023_session_3-DJI_0145_001080.mp4": {
+      "species": "grevy's zebra",
+      "is_empty": false,
+      "species_probability": 0.8884269893169403,
+      "confidence": "high",
+      "parse_error": false,
+      "animal_count": 5,
+      "det_max_per_frame": 5,
+      "track_count": 4,
+      "latency_seconds": 1.2443610419941251,
+      "stages": {
+        "detection": 0.8166450419957982,
+        "tracking_and_classification": 0.4277159999983269
+      }
+    },
+    "kabr_12_01_23-DJI_0006_008040.mp4": {
+      "species": "reticulated giraffe",
+      "is_empty": false,
+      "species_probability": 0.776835024356842,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 0.972303082999133,
+      "stages": {
+        "detection": 0.7467050830018707,
+        "tracking_and_classification": 0.22559799999726238
+      }
+    },
+    "kabr_20_01_2023_session_3-DJI_0145_000360.mp4": {
+      "species": "grevy's zebra",
+      "is_empty": false,
+      "species_probability": 0.6843783348798752,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 5,
+      "det_max_per_frame": 5,
+      "track_count": 7,
+      "latency_seconds": 1.3612915420017089,
+      "stages": {
+        "detection": 0.7521891249998589,
+        "tracking_and_classification": 0.60910241700185
+      }
+    },
+    "kabr_21_01_2023_session_5-DJI_0208_000000.mp4": {
+      "species": "cow",
+      "is_empty": false,
+      "species_probability": 0.3534393608570099,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 6,
+      "det_max_per_frame": 6,
+      "track_count": 7,
+      "latency_seconds": 1.4978314580002916,
+      "stages": {
+        "detection": 1.1948583330013207,
+        "tracking_and_classification": 0.3029731249989709
+      }
+    },
+    "kabr_20_01_2023_session_3-DJI_0145_000180.mp4": {
+      "species": "grevy's zebra",
+      "is_empty": false,
+      "species_probability": 0.7493316888809204,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 5,
+      "det_max_per_frame": 5,
+      "track_count": 5,
+      "latency_seconds": 1.2833840000021155,
+      "stages": {
+        "detection": 0.7742863329985994,
+        "tracking_and_classification": 0.5090976670035161
+      }
+    },
+    "kabr_21_01_2023_session_5-DJI_0208_001980.mp4": {
+      "species": "grevy's zebra",
+      "is_empty": false,
+      "species_probability": 0.6567550131252834,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 9,
+      "det_max_per_frame": 9,
+      "track_count": 16,
+      "latency_seconds": 2.246285750006791,
+      "stages": {
+        "detection": 1.4616393340038485,
+        "tracking_and_classification": 0.7846464160029427
+      }
+    },
+    "kabr_21_01_2023_session_5-DJI_0208_000360.mp4": {
+      "species": "grevy's zebra",
+      "is_empty": false,
+      "species_probability": 0.6056327819824219,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 6,
+      "det_max_per_frame": 6,
+      "track_count": 5,
+      "latency_seconds": 1.7756433750037104,
+      "stages": {
+        "detection": 1.2896802079994814,
+        "tracking_and_classification": 0.48596316700422904
+      }
+    },
+    "kabr_20_01_2023_session_3-DJI_0145_000000.mp4": {
+      "species": "grevy's zebra",
+      "is_empty": false,
+      "species_probability": 0.751371443271637,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 4,
+      "det_max_per_frame": 4,
+      "track_count": 4,
+      "latency_seconds": 1.3266567919927184,
+      "stages": {
+        "detection": 0.8557003339956282,
+        "tracking_and_classification": 0.4709564579970902
+      }
+    },
+    "kabr_21_01_2023_session_5-DJI_0208_001080.mp4": {
+      "species": "dog",
+      "is_empty": false,
+      "species_probability": 0.57456274330616,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 4,
+      "det_max_per_frame": 4,
+      "track_count": 7,
+      "latency_seconds": 1.2415755830006674,
+      "stages": {
+        "detection": 0.8152819169990835,
+        "tracking_and_classification": 0.4262936660015839
+      }
+    },
+    "kabr_12_01_23-DJI_0006_007140.mp4": {
+      "species": "reticulated giraffe",
+      "is_empty": false,
+      "species_probability": 0.7955034971237183,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 1,
+      "latency_seconds": 0.9734924580043298,
+      "stages": {
+        "detection": 0.7550929999997607,
+        "tracking_and_classification": 0.21839945800456917
+      }
+    },
+    "kabr_21_01_2023_session_5-DJI_0208_000180.mp4": {
+      "species": "grevy's zebra",
+      "is_empty": false,
+      "species_probability": 0.5796659886837006,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 7,
+      "det_max_per_frame": 7,
+      "track_count": 6,
+      "latency_seconds": 1.3519540000052075,
+      "stages": {
+        "detection": 0.8982688750038506,
+        "tracking_and_classification": 0.45368512500135694
+      }
+    },
+    "kabr_12_01_23-DJI_0006_006240.mp4": {
+      "species": "reticulated giraffe",
+      "is_empty": false,
+      "species_probability": 0.7910559773445129,
+      "confidence": "low",
+      "parse_error": false,
+      "animal_count": 2,
+      "det_max_per_frame": 2,
+      "track_count": 2,
+      "latency_seconds": 0.9984435829974245,
+      "stages": {
+        "detection": 0.7336152909992961,
+        "tracking_and_classification": 0.2648282919981284
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "clip_id": "caltech_6f18b44a-5567-11e8-b0ee-dca9047ef277.mp4",
+  "prediction": {
+    "species": "capuchin monkey",
+    "is_empty": false,
+    "species_probability": 0.1366519033908844,
+    "confidence": "low",
+    "parse_error": false,
+    "animal_count": 1,
+    "det_max_per_frame": 1,
+    "track_count": 1,
+    "latency_seconds": 1.7039980410008866,
+    "stages": {
+      "detection": 1.571531875000801,
+      "tracking_and_classification": 0.13246616600008565
+    }
+  }
+}

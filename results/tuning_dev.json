@@ -1,0 +1,189 @@
+{
+  "dev_clips": 94,
+  "threshold_curve": [
+    {
+      "threshold": 0.1,
+      "empty_f1": 0.0,
+      "animal_rejection": 0.012658227848101266
+    },
+    {
+      "threshold": 0.15,
+      "empty_f1": 0.11764705882352941,
+      "animal_rejection": 0.012658227848101266
+    },
+    {
+      "threshold": 0.2,
+      "empty_f1": 0.2222222222222222,
+      "animal_rejection": 0.012658227848101266
+    },
+    {
+      "threshold": 0.25,
+      "empty_f1": 0.3157894736842105,
+      "animal_rejection": 0.012658227848101266
+    },
+    {
+      "threshold": 0.3,
+      "empty_f1": 0.4,
+      "animal_rejection": 0.012658227848101266
+    },
+    {
+      "threshold": 0.35,
+      "empty_f1": 0.45454545454545453,
+      "animal_rejection": 0.02531645569620253
+    },
+    {
+      "threshold": 0.4,
+      "empty_f1": 0.48,
+      "animal_rejection": 0.05063291139240506
+    }
+  ],
+  "classifier_grid": [
+    {
+      "padding": 0.15,
+      "crops_per_track": 1,
+      "template": "common",
+      "accuracy": 0.10126582278481013
+    },
+    {
+      "padding": 0.15,
+      "crops_per_track": 1,
+      "template": "scientific",
+      "accuracy": 0.06329113924050633
+    },
+    {
+      "padding": 0.15,
+      "crops_per_track": 1,
+      "template": "photo",
+      "accuracy": 0.13924050632911392
+    },
+    {
+      "padding": 0.15,
+      "crops_per_track": 3,
+      "template": "common",
+      "accuracy": 0.10126582278481013
+    },
+    {
+      "padding": 0.15,
+      "crops_per_track": 3,
+      "template": "scientific",
+      "accuracy": 0.06329113924050633
+    },
+    {
+      "padding": 0.15,
+      "crops_per_track": 3,
+      "template": "photo",
+      "accuracy": 0.13924050632911392
+    },
+    {
+      "padding": 0.15,
+      "crops_per_track": 5,
+      "template": "common",
+      "accuracy": 0.11392405063291139
+    },
+    {
+      "padding": 0.15,
+      "crops_per_track": 5,
+      "template": "scientific",
+      "accuracy": 0.06329113924050633
+    },
+    {
+      "padding": 0.15,
+      "crops_per_track": 5,
+      "template": "photo",
+      "accuracy": 0.1518987341772152
+    },
+    {
+      "padding": 0.4,
+      "crops_per_track": 1,
+      "template": "common",
+      "accuracy": 0.1518987341772152
+    },
+    {
+      "padding": 0.4,
+      "crops_per_track": 1,
+      "template": "scientific",
+      "accuracy": 0.10126582278481013
+    },
+    {
+      "padding": 0.4,
+      "crops_per_track": 1,
+      "template": "photo",
+      "accuracy": 0.12658227848101267
+    },
+    {
+      "padding": 0.4,
+      "crops_per_track": 3,
+      "template": "common",
+      "accuracy": 0.16455696202531644
+    },
+    {
+      "padding": 0.4,
+      "crops_per_track": 3,
+      "template": "scientific",
+      "accuracy": 0.08860759493670886
+    },
+    {
+      "padding": 0.4,
+      "crops_per_track": 3,
+      "template": "photo",
+      "accuracy": 0.12658227848101267
+    },
+    {
+      "padding": 0.4,
+      "crops_per_track": 5,
+      "template": "common",
+      "accuracy": 0.17721518987341772
+    },
+    {
+      "padding": 0.4,
+      "crops_per_track": 5,
+      "template": "scientific",
+      "accuracy": 0.08860759493670886
+    },
+    {
+      "padding": 0.4,
+      "crops_per_track": 5,
+      "template": "photo",
+      "accuracy": 0.12658227848101267
+    }
+  ],
+  "count_mae": {
+    "tracks": 0.6914893617021277,
+    "max": 0.574468085106383
+  },
+  "confidence_curve": [
+    {
+      "threshold": 0.2,
+      "accuracy": 0.18666666666666668,
+      "coverage": 0.9493670886075949
+    },
+    {
+      "threshold": 0.35,
+      "accuracy": 0.22413793103448276,
+      "coverage": 0.7341772151898734
+    },
+    {
+      "threshold": 0.5,
+      "accuracy": 0.25,
+      "coverage": 0.45569620253164556
+    },
+    {
+      "threshold": 0.65,
+      "accuracy": 0.21739130434782608,
+      "coverage": 0.2911392405063291
+    },
+    {
+      "threshold": 0.8,
+      "accuracy": 0.36363636363636365,
+      "coverage": 0.13924050632911392
+    }
+  ],
+  "selected": {
+    "empty_threshold": 0.4,
+    "padding": 0.4,
+    "crops_per_track": 5,
+    "template": "common",
+    "count_method": "max",
+    "confidence_threshold": 0.8
+  }
+}

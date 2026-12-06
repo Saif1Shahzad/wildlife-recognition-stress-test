@@ -59,6 +59,65 @@ class LocalSmoke(unittest.TestCase):
             actual = read_truth(labels)
             self.assertEqual(batch_metrics([pred], actual)['improved'], measure([(actual['a.mp4'], pred)]))
 
+    def test_showcase_and_results_explorer_populated(self):
+        from app.main import preload
+        from app.showcase import (
+            case_choices,
+            kpi_banner_html,
+            showcase_analyze_payload,
+            showcase_batch_payload,
+            showcase_compare_payload,
+            study2_ablation_rows,
+            visual_gallery_items,
+        )
+        from app.tabs.results_explorer import benchmark, cached, rerun
+
+        self.assertIn('kpi-grid', kpi_banner_html())
+        choices = case_choices()
+        self.assertGreaterEqual(len(choices), 6)
+        for label in choices:
+            v_html, img_path, video_path, tracks, timings, crops, json_path, ann_path = showcase_analyze_payload(label)
+            self.assertIn('verdict', v_html)
+            self.assertTrue(Path(img_path).is_file())
+            self.assertTrue(Path(video_path).is_file())
+            self.assertGreaterEqual(len(crops), 3)
+            self.assertTrue(all(Path(p).is_file() for p, _ in crops))
+            self.assertGreaterEqual(len(timings), 3)
+            self.assertTrue(Path(json_path).is_file())
+            self.assertTrue(Path(ann_path).is_file())
+            self.assertGreater(len(tracks), 0 if 'Empty' not in label else -1)
+            cmp_payload = showcase_compare_payload(label)
+            self.assertEqual(len(cmp_payload), 13)
+            self.assertTrue(Path(cmp_payload[2]).is_file())
+            self.assertTrue(Path(cmp_payload[5]).is_file())
+            self.assertTrue(Path(cmp_payload[8]).is_file())
+            self.assertTrue(Path(cmp_payload[11]).is_file())
+            self.assertIn('delta-banner', cmp_payload[12])
+
+        b_rows, b_metrics, b_csv, b_json = showcase_batch_payload()
+        self.assertEqual(len(b_rows), 12)
+        self.assertIn('A3b_speciesnet_temporal', b_metrics)
+        self.assertTrue(Path(b_csv).is_file())
+        self.assertTrue(Path(b_json).is_file())
+
+        status_text = preload(False)
+        self.assertIsInstance(status_text, str)
+        self.assertGreater(len(status_text), 10)
+
+        bench_rows, _ = benchmark()
+        self.assertGreaterEqual(len(bench_rows), 7)
+        ab_headers, ab_rows, _ = study2_ablation_rows()
+        self.assertEqual(len(ab_headers), 9)
+        self.assertEqual(len(ab_rows), 10)
+        self.assertGreaterEqual(len(visual_gallery_items()), 6)
+        truth, base, imp = cached('sa_fari_000106.mp4', 'test')
+        self.assertEqual(truth.get('species'), 'ocelot')
+        self.assertIn('prediction', base)
+        self.assertIn('prediction', imp)
+        res = rerun('sa_fari_000106.mp4', 'test')
+        self.assertIsInstance(res, dict)
+        self.assertTrue(('prediction' in res) or ('cached_improved' in res))
+
 
 @unittest.skipUnless(os.getenv('WILDLIFE_LIVE_TESTS') == '1', 'Requires the live local Gradio app')
 class LiveSmoke(unittest.TestCase):

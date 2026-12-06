@@ -6,11 +6,11 @@ This project evaluates a local Real-Wild-VLM-style Qwen2.5-VL-7B baseline paired
 
 - **Final Research Report (LaTeX, 32 pp.):** [report/latex/main.pdf](report/latex/main.pdf) — full source in [report/latex/](report/latex/), rebuilt with `py -3.12 report/latex/make_figures.py && latexmk -pdf main.tex` (see [report/latex/README.md](report/latex/README.md))
 - **Earlier Markdown Report:** [report/final_report.md](report/final_report.md) and compiled PDF [report/final_report.pdf](report/final_report.pdf)
-- **Production-Grade Presentation:** [presentation/wildlife_stress_test_presentation.pptx](presentation/wildlife_stress_test_presentation.pptx), vector SVG assets in `presentation/assets/`, and [presentation/DESIGN_SYSTEM_AND_STORYBOARD.md](presentation/DESIGN_SYSTEM_AND_STORYBOARD.md)
+- **Presentation Deck (Canonical 10-Slide v2):** [presentation/wildlife_recognition_stress_test_deck.pptx](presentation/wildlife_recognition_stress_test_deck.pptx) (rebuilt via `presentation/build_deck_v2.py` using `presentation/assets/deck_v2/`); earlier 15-slide extended deck in [presentation/wildlife_stress_test_presentation.pptx](presentation/wildlife_stress_test_presentation.pptx) with vector SVG assets in `presentation/assets/` and [presentation/DESIGN_SYSTEM_AND_STORYBOARD.md](presentation/DESIGN_SYSTEM_AND_STORYBOARD.md)
 - **Interactive Gradio Demo (Offline + Live):** [demo/app.py](demo/app.py)
 - **MoLab GPU Experiment Notebook (Marimo):** [notebooks/molab_gpu_experiments.py](notebooks/molab_gpu_experiments.py)
 - **Audit & Failure Reports:** [docs/submission_audit.md](docs/submission_audit.md), [docs/failure_analysis.md](docs/failure_analysis.md), [docs/failure_analysis_test.md](docs/failure_analysis_test.md), [docs/dataset_card.md](docs/dataset_card.md), [docs/baseline_deviations.md](docs/baseline_deviations.md), [docs/WORKLOG.md](docs/WORKLOG.md)
-- **Automated Verification Suite:** `tests/` (32 unit and CLI smoke tests)
+- **Automated Verification Suite:** `tests/` (46 tests: 40 offline unit/CLI smoke tests + 6 opt-in live tests)
 
 ## Environment Setup
 
@@ -47,8 +47,9 @@ python -m scripts.download_models detector qwen bioclip
      ```sh
      python -m scripts.fetch_aerial_dataset
      python -m scripts.fetch_empty_clips
+     python -m scripts.fetch_public_confirmatory   # optional 130-clip 100% public confirmatory benchmark
      ```
-   - Place the 120 base SA-FARI clips (`sa_fari_*.mp4` listed in `data/ground_truth.json`) into `data/clips/` (sourced under CC BY-NC 4.0 from `facebook/SA-FARI`).
+   - The `120` base SA-FARI clips (`sa_fari_*.mp4` listed in `data/ground_truth.json`, sourced under CC BY-NC 4.0 from `facebook/SA-FARI`) can be placed in `data/clips/` directly or downloaded automatically via Step 2 of `notebooks/molab_gpu_experiments.py` from the [official SA-FARI GCS bucket](https://console.cloud.google.com/storage/browser/cxl-public-camera-trap/sa_fari/sa_fari_test/videos).
    - Build controlled degradations, grouped splits, and taxonomy files:
      ```sh
      python -m scripts.make_stress_variants
@@ -111,6 +112,38 @@ python -m eval.make_visuals --split test --baseline results/baseline_qwen_baseli
 
 ### MoLab GPU Execution (`notebooks/molab_gpu_experiments.py`)
 Open the notebook on [MoLab](https://molab.marimo.io/) or run `marimo edit notebooks/molab_gpu_experiments.py` locally. After setup, click **2. Download SA-FARI + Generate Stress Clips**. Leave the optional source fields empty. The notebook downloads the exact 120 base clips from the [official SA-FARI bucket](https://console.cloud.google.com/storage/browser/cxl-public-camera-trap/sa_fari/sa_fari_test/videos), using about 1.35 GB for the originals, and generates the 120 stress variants locally. The two sets use about 4 GB together, before the other public subsets and model weights. Completed downloads are reused if you retry. Step 2 then fetches the other public subsets and prepares the splits. Use Step 3 for the queued experiments and Step 4 to export summary metrics into `results/summary/`.
+
+## Expected Output Examples (Including Failure-Case Comparisons)
+
+Each runner writes per-clip structured JSON records under `results/`. Below is a verified prediction entry from [results/improved_speciesnet.json](results/improved_speciesnet.json) (`sa_fari_000106.mp4`, night IR ocelot clip):
+
+```json
+{
+  "species": "ocelot",
+  "is_empty": false,
+  "species_probability": 0.9887480974197388,
+  "confidence": "high",
+  "parse_error": false,
+  "animal_count": 2,
+  "det_max_per_frame": 2,
+  "track_count": 1,
+  "latency_seconds": 3.979858459006209,
+  "stages": {
+    "detection": 2.113619917003234,
+    "tracking_and_classification": 1.866238542002975
+  }
+}
+```
+
+Representative clip-level baseline vs. improved outcomes on the 218-clip test split ([results/baseline_qwen_baseline.json](results/baseline_qwen_baseline.json) vs. [results/improved_speciesnet.json](results/improved_speciesnet.json): `62` improvements, `16` regressions overall):
+
+| Clip ID | Condition | Ground Truth | Baseline (Qwen 7B) | Improved (SpeciesNet) | Outcome |
+| --- | --- | --- | --- | --- | --- |
+| `caltech_6f0676d7-5567-11e8-a80b-dca9047ef277.mp4` | `empty` | `EMPTY` (0) | `ocelot` (0, 29.60 s) | `EMPTY` (0, 0.60 s) | **Fixed hallucination** |
+| `sa_fari_000106.mp4` | `night` | `ocelot` (1) | `jaguarundi` (1, 25.45 s) | `ocelot` (2, 3.98 s) | **Fixed IR confusion** |
+| `sa_fari_000016_blur.mp4` | `stress/blur` | `red river hog` (8) | `peccary` (6, 22.12 s) | `red river hog` (4, 2.54 s) | **Fixed blur confusion** |
+| `sa_fari_000075.mp4` | `small_camouflaged` | `capuchin monkey` (1) | `squirrel` (1, 23.38 s) | `capuchin monkey` (1, 2.89 s) | **Fixed small-target miss** |
+| `kabr_12_01_23-DJI_0006_005340.mp4` | `aerial` | `reticulated giraffe` (3) | `reticulated giraffe` (3, 21.80 s) | `bird` (3, 1.85 s) | **Documented aerial regression** |
 
 ## Recorded Test-Split Findings (218 Clips: 183 Non-Empty, 35 Empty)
 

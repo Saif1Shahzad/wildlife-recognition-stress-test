@@ -12,6 +12,7 @@ def verdict(result, species='', expected_count=None):
     label = 'EMPTY' if result.is_empty else result.species
     low = result.species == 'uncertain' or result.confidence == 'low'
     caption = ('Uncertain' if low else 'Detection gate' if result.is_empty else 'Prediction')
+    variant = 'verdict--warn' if low else ('verdict--info' if result.is_empty else 'verdict--success')
     confidence = f'{result.confidence:.0%}' if isinstance(result.confidence, float) else result.confidence or '—'
     validation = []
     if species.strip():
@@ -26,10 +27,18 @@ def verdict(result, species='', expected_count=None):
                                      ('parse_error', 'Invalid model response')] if result.flags.get(key)]
     status = ' · '.join(escape(flag) for flag in flags)
     warning = ''.join(f'<li>{escape(message)}</li>' for message in result.warnings)
-    return (f'<section class="verdict"><small>{caption}</small><h2>{escape(label)}</h2>'
-            f'<div class="verdict-meta"><span>{result.animal_count} animals</span>'
-            f'<span>Confidence {escape(confidence)}</span><span>{result.timings["total"]:.2f} s</span></div>'
-            f'<p>{status}</p><div>{" · ".join(validation)}</div>'
+    checks_html = f'<div class="verdict-checks"><span>{"</span><span>".join(validation)}</span></div>' if validation else ''
+    status_html = f'<p class="verdict-note">{status}</p>' if status else ''
+    return (f'<section class="verdict {variant}">'
+            f'<div class="verdict-top"><small>{caption}</small>'
+            f'<span class="verdict-pill">{escape(result.pipeline)}</span></div>'
+            f'<h2>{escape(label)}</h2>'
+            f'<div class="verdict-meta">'
+            f'<span class="meta-chip">{result.animal_count} animals</span>'
+            f'<span class="meta-chip">Confidence {escape(confidence)}</span>'
+            f'<span class="meta-chip">{result.timings["total"]:.2f} s</span>'
+            f'</div>'
+            f'{checks_html}{status_html}'
             f'<ul>{warning}</ul></section>')
 
 

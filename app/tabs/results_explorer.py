@@ -5,6 +5,7 @@ import logging
 
 import gradio as gr
 
+from app.showcase import study2_ablation_rows, visual_gallery_items
 from common.inference import analyze
 from common.labels import active_vocabulary
 from config import DOCS, RESULTS, read_json
@@ -70,8 +71,19 @@ def failures():
 def rerun(clip, split, progress=gr.Progress()):
     if clip not in candidates('All', split):
         raise gr.Error('Select a clip from this split first.')
+    clip_path = CLIPS / clip
+    if not clip_path.is_file():
+        truth_row, base_rec, imp_rec = cached(clip, split)
+        gr.Info(f"Raw video '{clip}' is not in data/clips/. Showing verified cached prediction instead.")
+        return {
+            'source': 'Verified cached evaluation record (raw video not in local data/clips/)',
+            'ground_truth': truth_row,
+            'cached_baseline': base_rec.get('prediction', base_rec),
+            'cached_improved': imp_rec.get('prediction', imp_rec),
+            'fetch_hint': 'Run `python -m scripts.fetch_public_confirmatory` or place SA-FARI .mp4 clips in data/clips/ to run live.',
+        }
     try:
-        r = analyze(CLIPS / clip, active_vocabulary(), progress=lambda value, message: progress(value, desc=message))[0][0]
+        r = analyze(clip_path, active_vocabulary(), progress=lambda value, message: progress(value, desc=message))[0][0]
         return {'source': 'Live inference', 'prediction': r.to_json()}
     except Exception:
         logging.exception('Dataset rerun failed')
@@ -81,38 +93,40 @@ def rerun(clip, split, progress=gr.Progress()):
 def attach(tab):
     with tab:
         initial, evidence = benchmark()
-        gr.Markdown(evidence)
+        gr.Markdown(f'### Study 1 · Held-Out Benchmark (`218` Clips)\n{evidence}')
         gr.Dataframe(value=initial, headers=['Category', 'Clips', 'Qwen Acc', 'Improved Acc', 'Empty F1',
                                             'Count MAE', 'Sec / clip'], interactive=False)
-        with gr.Accordion('Ablation measurements', open=False):
-            path = RESULTS / 'ablation_summary.csv'
-            if path.is_file():
-                with path.open(newline='') as handle:
-                    header, *data = list(csv.reader(handle))
-                gr.Markdown(source(path))
-                gr.Dataframe(value=data, headers=header, interactive=False)
-            else:
-                gr.Markdown('Run the full ablation evaluation first. Recorded configurations are in the benchmark reports.')
-        gr.Markdown('### Dataset clips')
+        ab_headers, ab_rows, ab_caption = study2_ablation_rows()
+        with gr.Accordion('Study 2 · Confirmatory A0–A7 Ablation Ladder (RTX PRO 6000, n=130)', open=True):
+            gr.Markdown(ab_caption)
+            gr.Dataframe(value=ab_rows, headers=ab_headers, interactive=False)
+        gallery_items = visual_gallery_items()
+        with gr.Accordion('Visual Comparisons & Report Figures', open=True):
+            gr.Gallery(value=gallery_items, label='Before/After Plates & Benchmark Charts', columns=3, height=360)
+        gr.Markdown('### Dataset Clip Inspector (Study 1 Manifest & Cached Predictions)')
         categories = ['All', *sorted({r['category'] for r in select_rows('all')})]
+        test_clips = candidates('All', 'test')
+        default_clip = test_clips[0] if test_clips else None
+        init_truth, init_base, init_imp = cached(default_clip, 'test') if default_clip else ({}, {}, {})
         with gr.Row():
             category = gr.Dropdown(categories, value='All', label='Category')
             split = gr.Dropdown(['test', 'dev', 'all'], value='test', label='Split')
-            clip = gr.Dropdown(candidates('All', 'test'), label='Clip')
+            clip = gr.Dropdown(test_clips, value=default_clip, label='Clip')
         with gr.Row():
-            truth = gr.JSON(label='Ground truth')
-            baseline = gr.JSON(label='Cached Qwen')
-            improved = gr.JSON(label='Cached improved')
+            truth = gr.JSON(value=init_truth, label='Ground truth')
+            baseline = gr.JSON(value=init_base, label='Cached Qwen')
+            improved = gr.JSON(value=init_imp, label='Cached improved')
         run = gr.Button('Re-run improved live', variant='primary')
-        current = gr.JSON(label='Live result')
+        current = gr.JSON(value={'status': 'Select any clip above to inspect cached predictions, or click Re-run when data/clips/ is populated.'},
+                          label='Live result')
         gains, losses = failures()
         with gr.Accordion('Known baseline failures corrected by the improved pipeline', open=False):
             gr.Dataframe(gains, headers=['Clip', 'Truth', 'Baseline', 'Improved'], interactive=False)
         with gr.Accordion('Known improved-system failures', open=False):
             gr.Dataframe(losses, headers=['Clip', 'Truth', 'Baseline', 'Improved'], interactive=False)
-        with gr.Accordion('Failure analysis', open=False):
+        with gr.Accordion('Failure analysis report', open=False):
             path = DOCS / 'failure_analysis.md'
-            gr.Markdown(f'{source(path)}\n\n{path.read_text()}' if path.is_file() else 'Run the failure analysis first.')
+            gr.Markdown(f'{source(path)}\n\n{path.read_text(encoding="utf-8")}' if path.is_file() else 'Run the failure analysis first.')
         for control in (category, split):
             control.change(lambda cat, name: gr.update(choices=candidates(cat, name), value=None),
                            [category, split], clip, queue=False)

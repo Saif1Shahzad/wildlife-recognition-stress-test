@@ -1,5 +1,6 @@
 """Launch the local Wildlife Analyzer on loopback."""
 import argparse
+import inspect
 import logging
 import os
 from pathlib import Path
@@ -14,7 +15,8 @@ os.environ['TRANSFORMERS_OFFLINE'] = '1'
 os.environ['GRADIO_ANALYTICS_ENABLED'] = 'False'
 
 from app import session
-from config import ROOT, settings
+from app.showcase import kpi_banner_html
+from config import DETECTOR_PATH, DOCS, QWEN_LOCAL, ROOT, settings
 
 import gradio as gr
 
@@ -24,9 +26,45 @@ from common.model_manager import MODELS
 from improved.speciesnet_classifier import MODEL_DIR
 
 LOG = ROOT / 'logs' / 'app.log'
+CSS_PATH = ROOT / 'app' / 'style.css'
+
+
+def _theme():
+    theme = gr.themes.Base(
+        primary_hue=gr.themes.colors.emerald,
+        neutral_hue=gr.themes.colors.slate,
+        font=['system-ui', 'sans-serif'],
+        font_mono=['monospace'],
+    )
+    try:
+        return theme.set(
+            body_background_fill='#07110e',
+            body_background_fill_dark='#07110e',
+            block_background_fill='#0b1914',
+            block_background_fill_dark='#0b1914',
+            block_border_color='#1a382c',
+            block_border_color_dark='#1a382c',
+            body_text_color='#ecfdf5',
+            body_text_color_dark='#ecfdf5',
+            block_label_text_color='#98b9aa',
+            block_label_text_color_dark='#98b9aa',
+            input_background_fill='#10241d',
+            input_background_fill_dark='#10241d',
+        )
+    except Exception:
+        return theme
+
+
+def _app_css():
+    return CSS_PATH.read_text(encoding='utf-8') if CSS_PATH.is_file() else ''
 
 
 def preload(load_qwen, progress=gr.Progress()):
+    detector_ready = DETECTOR_PATH.is_file()
+    qwen_ready = (not load_qwen) or (QWEN_LOCAL / 'config.json').is_file()
+    if not (detector_ready and qwen_ready):
+        gr.Info('Local model weights are not cached on this machine yet. Showing cache status and offline-ready mode.')
+        return MODELS.cache_report()
     try:
         with MODELS.lock:
             progress(0.15, desc='Loading MegaDetector')
@@ -40,7 +78,8 @@ def preload(load_qwen, progress=gr.Progress()):
         return MODELS.status()
     except Exception:
         logging.exception('Preload failed')
-        raise gr.Error('A model could not load. Check the local model cache and Details.') from None
+        gr.Warning('Could not initialize local models in memory. Check Details for diagnostics.')
+        return MODELS.cache_report()
 
 
 def details():
@@ -52,9 +91,22 @@ def details():
 
 
 def build_app():
-    with gr.Blocks(analytics_enabled=False, title='Wildlife Analyzer', delete_cache=(60, 3600)) as demo:
-        gr.HTML('''<header class="wild-header"><div><p>CAMERA TRAP LAB</p><h1>Wildlife Analyzer</h1>
-        <span>Identify and count animals in your own footage.</span></div><div class="local-tag">Local inference</div></header>''')
+    session.SESSIONS.mkdir(parents=True, exist_ok=True)
+    launch_params = inspect.signature(gr.Blocks.launch).parameters
+    blocks_params = inspect.signature(gr.Blocks.__init__).parameters
+    blocks_kwargs = {'analytics_enabled': False, 'title': 'Wildlife Analyzer', 'delete_cache': (60, 3600)}
+    if 'theme' not in launch_params and 'theme' in blocks_params:
+        blocks_kwargs['theme'] = _theme()
+    if 'css' not in launch_params and 'css' in blocks_params:
+        blocks_kwargs['css'] = _app_css()
+    with gr.Blocks(**blocks_kwargs) as demo:
+        gr.HTML(
+            '''<header class="wild-header"><div><p>CONSERVATION VISION LAB · STRESS-TEST BENCHMARK</p>
+            <h1>Wildlife Analyzer</h1>
+            <span>Detector-first species recognition, temporal empty-burst gating, and side-by-side Qwen2.5-VL stress evaluation across camera-trap, infrared, and drone footage.</span></div>
+            <div class="local-tag"><span class="status-dot" aria-hidden="true"></span>Verified Telemetry &amp; Local Engine</div></header>'''
+        )
+        gr.HTML(kpi_banner_html())
         with gr.Tabs():
             analyze_tab = gr.Tab('Analyze')
             compare_tab = gr.Tab('Compare')
@@ -95,13 +147,31 @@ def main():
     started = perf_counter()
     page = build_app()
     print(f'Wildlife Analyzer built in {perf_counter() - started:.2f}s. Starting localhost.', flush=True)
-    theme = gr.themes.Base(primary_hue=gr.themes.colors.emerald, neutral_hue=gr.themes.colors.slate,
-                           font=['system-ui', 'sans-serif'], font_mono=['monospace'])
-    page.launch(server_name='127.0.0.1', server_port=args.port, share=False, show_error=False,
-                max_file_size='512mb', run_history=False, enable_monitoring=False, footer_links=[],
-                theme=theme, css_paths=[ROOT / 'app' / 'style.css'],
-                allowed_paths=[str(session.SESSIONS)],
-                blocked_paths=[str(ROOT / 'models_cache'), str(ROOT / '.git')])
+    launch_params = inspect.signature(gr.Blocks.launch).parameters
+    launch_kwargs = {
+        'server_name': '127.0.0.1',
+        'server_port': args.port,
+        'share': False,
+        'show_error': False,
+        'max_file_size': '512mb',
+        'enable_monitoring': False,
+        'allowed_paths': [
+            str(session.SESSIONS),
+            str(DOCS / 'report_assets'),
+            str(ROOT / 'presentation' / 'assets'),
+        ],
+        'blocked_paths': [str(ROOT / 'models_cache'), str(ROOT / '.git')],
+    }
+    optional_launch = {
+        'run_history': False,
+        'footer_links': [],
+        'theme': _theme(),
+        'css': _app_css(),
+    }
+    for key, value in optional_launch.items():
+        if key in launch_params:
+            launch_kwargs[key] = value
+    page.launch(**launch_kwargs)
 
 
 if __name__ == '__main__':

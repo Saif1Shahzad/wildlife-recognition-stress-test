@@ -6,6 +6,7 @@ from pathlib import Path
 import gradio as gr
 
 from app.session import register, workspace
+from app.showcase import showcase_batch_payload
 from common.inference import analyze
 from common.labels import active_vocabulary
 from common.model_manager import MODELS
@@ -95,19 +96,28 @@ def run_batch(files, path, truth_upload, compare, request: gr.Request, progress=
 
 
 def attach(tab, status):
+    init_rows, init_metrics, init_csv, init_json = showcase_batch_payload()
     with tab:
-        with gr.Row():
+        gr.HTML(
+            '<div class="info-banner"><strong>Batch Evaluation &amp; Parity Metrics</strong> · '
+            'Pre-loaded with the 6-clip Study 2 comparison batch (`12` runs across Qwen 7B vs. A3b SpeciesNet). '
+            'Upload new clips or point to a local folder with optional <code>ground_truth.csv</code> '
+            '(<code>clip_id,species,animal_count,is_empty</code>) to score custom batches.</div>'
+        )
+        with gr.Row(elem_classes=['workspace-grid']):
             files = gr.File(label='Upload clips and images', file_count='multiple', file_types=sorted(MEDIA_TYPES))
-            with gr.Column():
-                path = gr.Textbox(label='Local folder path', placeholder='/path/to/your/clips')
+            with gr.Column(elem_classes=['control-panel']):
+                path = gr.Textbox(label='Local folder path', placeholder='C:/path/to/clips or /path/to/your/clips')
                 compare = gr.Checkbox(False, label='Also run the Qwen 7B baseline')
                 truth = gr.File(label='Ground truth CSV (optional)', file_types=['.csv'])
-        run = gr.Button('Run batch', variant='primary')
-        table = gr.Dataframe(headers=HEADERS, interactive=False)
         with gr.Row():
-            csv_file = gr.File(label='Download CSV', interactive=False)
-            json_file = gr.File(label='Download JSON', interactive=False)
-        metrics = gr.JSON(label='Metrics on matching ground-truth clips')
+            run = gr.Button('Run batch', variant='primary')
+            load_sample = gr.Button('Load verified Study 2 sample batch', size='sm')
+        table = gr.Dataframe(value=init_rows, headers=HEADERS, interactive=False)
+        with gr.Row():
+            csv_file = gr.File(value=init_csv, label='Download CSV', interactive=False)
+            json_file = gr.File(value=init_json, label='Download JSON', interactive=False)
+        metrics = gr.JSON(value=init_metrics, label='Metrics on matching ground-truth clips')
 
         def remember(paths, request: gr.Request):
             register(request, paths)
@@ -115,6 +125,7 @@ def attach(tab, status):
         def remember_truth(file, request: gr.Request):
             register(request, [file] if file else [])
 
+        load_sample.click(showcase_batch_payload, outputs=[table, metrics, csv_file, json_file], queue=False)
         files.upload(remember, files, None, queue=False)
         truth.upload(remember_truth, truth, None, queue=False)
         run.click(run_batch, [files, path, truth, compare], [table, metrics, csv_file, json_file, status],

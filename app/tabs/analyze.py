@@ -5,6 +5,7 @@ import gradio as gr
 
 from app.rendering import media_files, result_download, track_table, verdict
 from app.session import register, workspace
+from app.showcase import case_choices, showcase_analyze_payload
 from common.inference import analyze
 from common.labels import active_vocabulary
 from common.model_manager import MODELS
@@ -63,10 +64,17 @@ def attach(tab, status):
     defaults = Options.from_config(config)
     speciesnet_ready = (MODEL_DIR / 'info.json').is_file()
     classifiers = ['speciesnet', 'bioclip'] if speciesnet_ready else ['bioclip']
+    choices = case_choices()
+    init_verdict, init_still, init_video, init_tracks, init_timings, init_crops, init_json, init_annotated = showcase_analyze_payload(choices[0])
     with tab:
         with gr.Row(elem_classes=['workspace-grid']):
             with gr.Column(scale=4, min_width=320, elem_classes=['control-panel']):
-                gr.Markdown('### Input')
+                gr.HTML(
+                    '<div class="showcase-card"><strong>Instant Verified Case Inspector</strong>'
+                    '<p>Browse Study 2 RTX PRO 6000 benchmark outputs offline, or upload your own clip below for live inference.</p></div>'
+                )
+                sample_case = gr.Dropdown(choices, value=choices[0], label='Quick-inspect verified clip')
+                gr.Markdown('### Live Upload')
                 files = gr.File(label='Video or images', file_count='multiple', file_types=sorted(MEDIA_TYPES))
                 with gr.Row():
                     classifier = gr.Dropdown(classifiers, value=classifiers[0], label='Classifier')
@@ -88,20 +96,20 @@ def attach(tab, status):
                     expected_count = gr.Number(label='Expected count', minimum=0, precision=0)
                 run = gr.Button('Analyze media', variant='primary')
             with gr.Column(scale=7, min_width=340):
-                verdict_view = gr.HTML('<section class="verdict"><h2>Analysis</h2><p>Upload a clip or image to begin.</p></section>')
+                verdict_view = gr.HTML(init_verdict)
                 with gr.Tabs():
                     with gr.Tab('Annotated frame'):
-                        still = gr.Image(label='Scanned frame', interactive=False, height=325)
+                        still = gr.Image(value=init_still, label='Scanned frame', interactive=False, height=340)
                     with gr.Tab('Sampled video'):
-                        video = gr.Video(label='Annotated sampled frames', interactive=False, height=325)
+                        video = gr.Video(value=init_video, label='Annotated sampled frames', interactive=False, height=340)
                     with gr.Tab('Classification crops'):
-                        crops = gr.Gallery(label='Sharpest crops', columns=3, height=325)
+                        crops = gr.Gallery(value=init_crops, label='Sharpest crops', columns=3, height=340)
                 with gr.Row():
-                    json_file = gr.File(label='Result JSON', interactive=False)
-                    annotated = gr.File(label='Download annotated media', interactive=False)
-        with gr.Accordion('Tracks and timings', open=False):
-            tracks = gr.Dataframe(headers=TRACK_COLUMNS, interactive=False)
-            timings = gr.Dataframe(headers=['Stage', 'Seconds'], interactive=False)
+                    json_file = gr.File(value=init_json, label='Result JSON', interactive=False)
+                    annotated = gr.File(value=init_annotated, label='Download annotated media', interactive=False)
+        with gr.Accordion('Tracks and timings', open=True):
+            tracks = gr.Dataframe(value=init_tracks, headers=TRACK_COLUMNS, interactive=False)
+            timings = gr.Dataframe(value=init_timings, headers=['Stage', 'Seconds'], interactive=False)
 
         def remember(paths, request: gr.Request):
             register(request, paths)
@@ -114,6 +122,12 @@ def attach(tab, status):
             except ValueError:
                 return 'Enter one species per line.'
 
+        sample_case.change(
+            showcase_analyze_payload,
+            sample_case,
+            [verdict_view, still, video, tracks, timings, crops, json_file, annotated],
+            queue=False,
+        )
         files.upload(remember, files, None, queue=False)
         preset.change(lambda mode: gr.update(visible=mode == 'Custom'), preset, custom, queue=False)
         preset.change(vocab_info, [preset, custom], vocab_size, queue=False)

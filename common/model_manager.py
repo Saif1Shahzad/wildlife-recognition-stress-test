@@ -60,6 +60,25 @@ class ModelManager:
         self.embeddings.move_to_end(key)
         return self.embeddings[key]
 
+    def cache_report(self):
+        """Summarize local weight cache readiness without loading models into memory."""
+        from improved.speciesnet_classifier import MODEL_DIR
+
+        checks = [
+            ('MegaDetectorV6', DETECTOR_PATH.is_file()),
+            ('SpeciesNet v4.0.3a', (MODEL_DIR / 'info.json').is_file()),
+            ('Qwen2.5-VL-7B', (QWEN_LOCAL / 'config.json').is_file()),
+        ]
+        labels = [f"{name}: {'Cached' if ready else 'Not cached'}" for name, ready in checks]
+        if all(ready for _, ready in checks):
+            return ' · '.join(labels) + ' — Click **Preload models** to warm GPU/CPU memory.'
+        return (
+            '**Offline Showcase Ready** · ' + ' · '.join(labels) + '\n\n'
+            'Browse all verified Study 1 & Study 2 cases, comparisons, batch metrics, and figures without weights. '
+            'To enable live video inference on new uploads, run:\n'
+            '`python -m scripts.download_models detector qwen bioclip` (plus SpeciesNet if needed).'
+        )
+
     def status(self):
         rows = []
         if self.detector is not None:
@@ -73,7 +92,7 @@ class ModelManager:
             rows.append(f'Qwen 7B · {gpu}')
         if self.peak_vlm_gb:
             rows.append(f'Last Qwen inference peak · {self.peak_vlm_gb:.2f} GB')
-        return '\n\n'.join(rows) if rows else 'Models load on first use.'
+        return '\n\n'.join(rows) if rows else self.cache_report()
 
 
 MODELS = ModelManager()

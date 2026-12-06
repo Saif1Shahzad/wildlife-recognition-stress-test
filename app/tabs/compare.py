@@ -5,6 +5,7 @@ import gradio as gr
 
 from app.rendering import media_files, result_download, track_table, verdict
 from app.session import register, workspace
+from app.showcase import case_choices, showcase_compare_payload
 from app.tabs.analyze import TRACK_COLUMNS
 from common.inference import analyze
 from common.labels import active_vocabulary
@@ -50,23 +51,31 @@ def run_compare(path, prompt, custom, expected_species, expected_count, request:
         raise gr.Error('Comparison failed. See Details for the local diagnostic log.') from None
 
 
-def panel(title):
-    with gr.Column(min_width=320):
+def panel(title, initial):
+    init_answer, init_still, init_video, init_tracks, init_timings, init_file = initial
+    with gr.Column(min_width=320, elem_classes=['control-panel']):
         gr.Markdown(f'### {title}')
-        answer = gr.HTML('<section class="verdict"><p>Waiting for a comparison.</p></section>')
-        still = gr.Image(label='Annotated frame', interactive=False, height=245)
-        with gr.Accordion('Sampled video, tracks and timings', open=False):
-            video = gr.Video(label='Annotated sampled frames', interactive=False)
-            tracks = gr.Dataframe(headers=TRACK_COLUMNS, interactive=False)
-            timings = gr.Dataframe(headers=['Stage', 'Seconds'], interactive=False)
-        file = gr.File(label='Result JSON', interactive=False)
+        answer = gr.HTML(init_answer)
+        still = gr.Image(value=init_still, label='Annotated frame', interactive=False, height=265)
+        with gr.Accordion('Sampled video, tracks and timings', open=True):
+            video = gr.Video(value=init_video, label='Annotated sampled frames', interactive=False)
+            tracks = gr.Dataframe(value=init_tracks, headers=TRACK_COLUMNS, interactive=False)
+            timings = gr.Dataframe(value=init_timings, headers=['Stage', 'Seconds'], interactive=False)
+        file = gr.File(value=init_file, label='Result JSON', interactive=False)
     return [answer, still, video, tracks, timings, file]
 
 
 def attach(tab, status):
+    choices = case_choices()
+    default_case = choices[1] if len(choices) > 1 else choices[0]
+    init_payload = showcase_compare_payload(default_case)
+    base_init = init_payload[:6]
+    imp_init = init_payload[6:12]
+    summary_init = init_payload[12]
     with tab:
-        with gr.Row(equal_height=False):
-            path = gr.File(label='Video or image', file_types=sorted(MEDIA_TYPES))
+        with gr.Row(elem_classes=['control-panel']):
+            showcase_case = gr.Dropdown(choices, value=default_case, label='Verified Before vs. After Showcase (Instant Offline Comparison)')
+            path = gr.File(label='Or upload live clip/image', file_types=sorted(MEDIA_TYPES))
             prompt = gr.Dropdown(['baseline', 'p1', 'p2'], value='baseline', label='Qwen 7B prompt')
         with gr.Accordion('Shared vocabulary and expected result', open=False):
             custom = gr.Textbox(label='Custom vocabulary', placeholder='One species per line. Leave blank for dataset labels.', lines=3)
@@ -74,15 +83,21 @@ def attach(tab, status):
                 expected_species = gr.Textbox(label='Expected species')
                 expected_count = gr.Number(label='Expected count', minimum=0, precision=0)
         gr.Markdown('Qwen predicts species from full frames. The baseline count comes from MegaDetector and ByteTrack.')
-        run = gr.Button('Run both pipelines', variant='primary')
-        summary = gr.Markdown()
-        with gr.Row(equal_height=False):
-            baseline = panel('Paper baseline')
-            improved = panel('Improved pipeline')
+        run = gr.Button('Run both pipelines live', variant='primary')
+        summary = gr.HTML(summary_init)
+        with gr.Row(equal_height=False, elem_classes=['workspace-grid']):
+            baseline = panel('Paper baseline · Qwen 7B', base_init)
+            improved = panel('Improved pipeline · A3b SpeciesNet', imp_init)
 
         def remember(file, request: gr.Request):
             register(request, [file] if file else [])
 
+        showcase_case.change(
+            showcase_compare_payload,
+            showcase_case,
+            [*baseline, *improved, summary],
+            queue=False,
+        )
         path.upload(remember, path, None, queue=False)
         run.click(run_compare, [path, prompt, custom, expected_species, expected_count],
                   [*baseline, *improved, summary, status], concurrency_id='local-inference', api_name='compare')

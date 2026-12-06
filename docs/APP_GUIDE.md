@@ -4,13 +4,15 @@ From the project root, run `bash run_app.sh` and open [Wildlife Analyzer](http:/
 
 The app listens on the Mac's loopback address. It sets Hugging Face and Transformers offline switches and disables Gradio analytics. It loads models on demand. The optional preload button can warm both the improved stack and the Qwen 7B model. The measured first SpeciesNet run, including startup and weight loading, took 12.87 s on the checked day clip. Warm examples took 3.22 s on a night clip and 3.37 s on an aerial clip. A checked empty clip took 0.96 s and skipped classification. Times vary with media and hardware.
 
-## Use the tabs
+## Overview and Playground
 
-- **Analyze** accepts video and images. Upload your own clip, choose a classifier, then run. The first preview shows sampled-frame boxes and track labels. Scanned frames form the downloadable annotated preview. Tracks and timings show stage times and classifier candidates. Results can be exported as JSON.
+The app opens on **Overview** with the benchmark results. Select **Open playground** to analyze uploads, compare models, or run a batch.
+
+- **Analyze** accepts video and images. Upload your clip, choose a classifier, and click **Analyze media**. Play or download the **Annotated video preview** directly below the prediction. Live previews play at the source speed and add boxes and track labels near the sampled detections. For image uploads, use **Annotated frame**. When you upload several files, the app previews the first file and the JSON includes every result.
 - **Compare** runs the paper-style Qwen and improved pipelines sequentially. Choose the Qwen prompt and enter the expected species or count to see checks against your own labels.
 - **Batch** accepts uploaded files or a local folder. A `ground_truth.csv` next to the files or uploaded separately enables the same metrics code used by the benchmark. Use the columns `clip_id,species,animal_count,is_empty`. Clip IDs must match filenames. Each failed clip gets its own status row.
-- **Results explorer** displays recorded benchmarks, filterable dataset labels, timestamped cached predictions, and both corrected and unresolved failure examples. Re-run an available dataset clip through the live engine from this tab.
-- **About** describes the models, dataset, and known limitations.
+- **Explore benchmark results by clip and category** on Overview displays recorded benchmarks, filterable dataset labels, timestamped cached predictions, and both corrected and unresolved failure examples. Re-run an available dataset clip through the live engine from this tab.
+- **About the models and datasets** on Overview describes the models, dataset, and known limitations.
 
 ## Vocabulary and options
 
@@ -20,7 +22,7 @@ The default SpeciesNet path uses the benchmark's 0.40 detector cutoff, zero crop
 
 ## Privacy and troubleshooting
 
-Uploads and previews use a private local temporary directory. Input copies are removed when the session disconnects when Gradio supplies the session identity, with a one-hour expiry sweep as a backstop. If the detector flags a person on any scanned frame, annotated previews and crops are withheld. The preview is a short video of the scanned frames. It does not play the original timeline or audio, and person detection remains fallible. You can still download the result JSON.
+Uploads and previews use a private local temporary directory. Input copies are removed when the session disconnects when Gradio supplies the session identity, with a one-hour expiry sweep as a backstop. The live preview includes the first 60 seconds at most and is silent. When a sampled frame triggers person detection, Analyze hides the video by default. Enable **Show preview if a person is detected** before running Analyze to play and download that video. The preview includes the frames between checks. Result JSON is available even when the app hides the video.
 
 If a model is missing, preload to check the cache and see the local log under **Details**. PyTorch attempts an MPS fallback for unsupported operations. Qwen requires the compatible MLX runtime and available Metal. When the H.264 encoder is unavailable, use the MP4 download or the annotated still frame. Start another local port with `bash run_app.sh --port 7861` if port 7860 is busy.
 

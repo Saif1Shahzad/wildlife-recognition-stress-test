@@ -38,7 +38,7 @@ def scan(media, manager, config, progress, sahi=False):
         evidence.append((index, boxes))
     warnings = []
     if people:
-        warnings.append('Person detected. The app withheld annotated media and crops for this clip.')
+        warnings.append('A sampled frame triggered person detection.')
     if initial_device != detector.device:
         warnings.append('Detection switched from MPS to CPU and may take longer.')
     return {'frames': frames, 'detections': evidence, 'people': people, 'night': sum(night) > len(night) / 2,

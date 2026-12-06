@@ -30,7 +30,7 @@ def run_compare(path, prompt, custom, expected_species, expected_count, request:
         for index, (output, scan, _) in enumerate(pair):
             sub = folder / str(index)
             sub.mkdir()
-            still, video, _ = media_files(output, scan, sub)
+            still, video, _ = media_files(output, scan, sub, path)
             result.extend((verdict(output, expected_species, expected_count), still, video, track_table(output),
                            [[key.replace('_', ' ').title(), round(seconds, 3)] for key, seconds in output.timings.items()],
                            result_download(output, sub)))
@@ -57,8 +57,8 @@ def panel(title, initial):
         gr.Markdown(f'### {title}')
         answer = gr.HTML(init_answer)
         still = gr.Image(value=init_still, label='Annotated frame', interactive=False, height=265)
-        with gr.Accordion('Sampled video, tracks and timings', open=True):
-            video = gr.Video(value=init_video, label='Annotated sampled frames', interactive=False)
+        with gr.Accordion('Video preview, tracks and timings', open=True):
+            video = gr.Video(value=init_video, label='Annotated video preview', interactive=False)
             tracks = gr.Dataframe(value=init_tracks, headers=TRACK_COLUMNS, interactive=False)
             timings = gr.Dataframe(value=init_timings, headers=['Stage', 'Seconds'], interactive=False)
         file = gr.File(value=init_file, label='Result JSON', interactive=False)

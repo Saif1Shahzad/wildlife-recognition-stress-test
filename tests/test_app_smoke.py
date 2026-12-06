@@ -5,7 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from app.rendering import annotated_frames
+from app.rendering import annotated_frames, media_files, verdict
 from app.tabs.batch import batch_metrics, read_truth
 from common.labels import active_vocabulary
 from common.schema import ClipResult
@@ -20,7 +20,7 @@ class LocalSmoke(unittest.TestCase):
 
         components = build_app().get_config_file()['components']
         tabs = [item['props']['label'] for item in components if item['type'] == 'tabitem']
-        self.assertEqual(tabs[:5], ['Analyze', 'Compare', 'Batch', 'Results explorer', 'About'])
+        self.assertEqual(tabs[:5], ['Overview', 'Playground', 'Analyze', 'Compare', 'Batch'])
 
     def test_bad_media_and_trim(self):
         import cv2
@@ -47,6 +47,39 @@ class LocalSmoke(unittest.TestCase):
     def test_person_flag_withholds_media(self):
         record = ClipResult('improved', 'example', False, 'uncertain', 0, [], {'person_detected': True}, {}, {}, [])
         self.assertEqual(annotated_frames(record, {}), [])
+
+    def test_empty_expected_species_does_not_block_results(self):
+        record = ClipResult('improved', 'clip.mp4', False, 'ocelot', 1, [], {}, {'total': 1.0}, {}, [])
+        self.assertIn('<h2>ocelot</h2>', verdict(record, None))
+
+    def test_preview_preserves_frames_between_detections(self):
+        import cv2
+        import numpy as np
+
+        record = ClipResult('improved', 'short.mp4', True, 'none', 0, [], {'person_detected': False}, {}, {}, [])
+        scan = {'frames': {0: np.zeros((64, 64, 3), dtype=np.uint8)}}
+        with TemporaryDirectory() as folder:
+            source = Path(folder) / 'short.mp4'
+            writer = cv2.VideoWriter(str(source), cv2.VideoWriter_fourcc(*'mp4v'), 12, (64, 64))
+            self.assertTrue(writer.isOpened())
+            try:
+                for level in range(0, 200, 20):
+                    writer.write(np.full((64, 64, 3), level, dtype=np.uint8))
+            finally:
+                writer.release()
+            _, preview, download = media_files(record, scan, Path(folder), source)
+            self.assertIsNotNone(preview, record.warnings)
+            self.assertEqual(preview, download)
+            capture = cv2.VideoCapture(preview)
+            try:
+                self.assertAlmostEqual(capture.get(cv2.CAP_PROP_FPS), 12, places=1)
+                self.assertEqual(capture.get(cv2.CAP_PROP_FRAME_COUNT), 10)
+                for level in range(0, 200, 20):
+                    ok, frame = capture.read()
+                    self.assertTrue(ok)
+                    self.assertAlmostEqual(float(frame.mean()), level, delta=8)
+            finally:
+                capture.release()
 
     def test_custom_vocabulary_and_batch_metric_parity(self):
         vocab = active_vocabulary('Custom', 'Okapi | Okapia johnstoni\nOcelot')
@@ -139,6 +172,8 @@ class LiveSmoke(unittest.TestCase):
                                    False, False, False, *thresholds, '', None, api_name='/analyze')
 
     def test_analysis_real_clips_and_threshold_config(self):
+        import cv2
+
         checks = ('sa_fari_000805.mp4', 'sa_fari_000269.mp4', 'kabr_21_01_2023_session_5-DJI_0206_002700.mp4',
                   'caltech_6f18b44a-5567-11e8-b0ee-dca9047ef277.mp4')
         for clip in checks:
@@ -148,6 +183,14 @@ class LiveSmoke(unittest.TestCase):
                 self.assertEqual(record['clip_name'], clip)
                 self.assertEqual(record['config_snapshot']['classifier'], 'speciesnet')
                 self.assertGreater(record['timings']['total'], 0)
+                if not record['flags']['person_detected']:
+                    self.assertTrue(output[2], record['warnings'])
+                    capture = cv2.VideoCapture(output[2])
+                    try:
+                        self.assertGreater(capture.get(cv2.CAP_PROP_FRAME_COUNT), 1)
+                        self.assertTrue(capture.read()[0])
+                    finally:
+                        capture.release()
                 if clip.startswith('caltech'):
                     self.assertIs(record['is_empty'], True)
                     self.assertEqual(record['timings']['vlm'], 0)

@@ -31,6 +31,7 @@ python -m pip install --no-deps PytorchWildlife==1.3.1
 
 ### Verify Local Tests (No Media or Weights Required)
 ```sh
+python -m pip install pytest
 python -m pytest -v
 ```
 

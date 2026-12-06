@@ -1,8 +1,10 @@
-"""Render only the detector-screened sampled frames, with stable track colors."""
+"""Render annotated stills and continuous local previews with stable track colors."""
+from bisect import bisect_left
 from html import escape
+import logging
 from pathlib import Path
-import subprocess
 
+from common.video_io import VIDEO_TYPES
 from config import settings, write_json
 
 COLORS = [(123, 204, 65), (255, 187, 62), (130, 172, 252), (115, 117, 250), (210, 143, 223)]
@@ -15,7 +17,7 @@ def verdict(result, species='', expected_count=None):
     variant = 'verdict--warn' if low else ('verdict--info' if result.is_empty else 'verdict--success')
     confidence = f'{result.confidence:.0%}' if isinstance(result.confidence, float) else result.confidence or '—'
     validation = []
-    if species.strip():
+    if species and species.strip():
         observed = 'empty' if result.is_empty else result.species
         wanted = species.casefold().strip()
         correct = wanted == observed.casefold() or (result.is_empty and wanted == 'none')
@@ -48,63 +50,116 @@ def track_table(result):
             for track in result.tracks]
 
 
-def annotated_frames(result, detection):
+def draw_track(frame, track, coordinates):
     import cv2
 
-    if result.flags['person_detected']:
+    height, width = frame.shape[:2]
+    x1, y1, x2, y2 = (int(value * dimension) for value, dimension in zip(coordinates, (width, height, width, height)))
+    color = COLORS[track.track_id % len(COLORS)]
+    score = f' {track.confidence:.0%}' if track.confidence is not None else ''
+    text = f'#{track.track_id} {track.species}{score}'
+    origin = (x1, max(14, y1 - 5))
+    cv2.rectangle(frame, (x1, y1), (x2, y2), color, 2)
+    cv2.putText(frame, text, origin, cv2.FONT_HERSHEY_SIMPLEX, 0.45, (0, 0, 0), 3, cv2.LINE_AA)
+    cv2.putText(frame, text, origin, cv2.FONT_HERSHEY_SIMPLEX, 0.45, color, 1, cv2.LINE_AA)
+
+
+def annotated_frames(result, detection):
+    if result.flags['person_detected'] or not detection['frames']:
         return []
     frames = {index: frame.copy() for index, frame in detection['frames'].items()}
     for track in result.tracks:
-        color = COLORS[track.track_id % len(COLORS)]
         for box in track.boxes:
             frame = frames.get(box['frame'])
-            if frame is None:
-                continue
-            h, w = frame.shape[:2]
-            x1, y1, x2, y2 = (int(value * dimension) for value, dimension in zip(box['xyxy'], (w, h, w, h)))
-            cv2.rectangle(frame, (x1, y1), (x2, y2), color, 2)
-            score = f' {track.confidence:.0%}' if track.confidence is not None else ''
-            text = f'#{track.track_id} {track.species}{score}'
-            cv2.putText(frame, text, (x1, max(14, y1 - 5)), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (0, 0, 0), 3, cv2.LINE_AA)
-            cv2.putText(frame, text, (x1, max(14, y1 - 5)), cv2.FONT_HERSHEY_SIMPLEX, 0.45, color, 1, cv2.LINE_AA)
+            if frame is not None:
+                draw_track(frame, track, box['xyxy'])
     representative = max(frames, key=lambda index: sum(box['frame'] == index for track in result.tracks for box in track.boxes))
     return list(frames.values()), frames[representative]
 
 
-def media_files(result, detection, folder):
+def video_annotations(index, samples, boxes, fps):
+    position = bisect_left(samples, index)
+    if position < len(samples) and samples[position] == index:
+        return boxes[index]
+    nearby = samples[max(0, position - 1):position + 1]
+    closest = min(nearby, key=lambda sample: abs(sample - index))
+    annotations = dict(boxes[closest]) if abs(closest - index) <= 0.15 * fps else {}
+    if len(nearby) == 2:
+        left, right = nearby
+        if right - left <= fps:
+            fraction = (index - left) / (right - left)
+            for track in boxes[left].keys() & boxes[right].keys():
+                annotations[track] = tuple(a + fraction * (b - a) for a, b in zip(boxes[left][track], boxes[right][track]))
+    return annotations
+
+
+def write_preview(source, output, result, samples):
+    import cv2
+    from imageio_ffmpeg import write_frames
+
+    tracks = {track.track_id: track for track in result.tracks}
+    boxes = {index: {} for index in samples}
+    for track in result.tracks:
+        for box in track.boxes:
+            if box['frame'] in boxes:
+                boxes[box['frame']][track.track_id] = box['xyxy']
+
+    capture = cv2.VideoCapture(str(source))
+    try:
+        fps = capture.get(cv2.CAP_PROP_FPS)
+        ok, frame = capture.read()
+        if not ok or not 0 < fps < 1000:
+            raise OSError('Could not decode the source video for playback.')
+        cap = max(1, int(fps * settings()['app']['max_duration_s']))
+        height, width = frame.shape[:2]
+        scale = min(1, 960 / max(height, width))
+        size = tuple(max(2, 2 * round(dimension * scale / 2)) for dimension in (width, height))
+        encoder = write_frames(str(output), size, pix_fmt_in='bgr24', fps=fps, codec='libx264',
+                               macro_block_size=1, output_params=['-preset', 'veryfast', '-movflags', '+faststart'])
+        try:
+            next(encoder)
+            for index in range(cap):
+                if frame.shape[1::-1] != size:
+                    frame = cv2.resize(frame, size, interpolation=cv2.INTER_AREA)
+                for track_id, coordinates in video_annotations(index, samples, boxes, fps).items():
+                    draw_track(frame, tracks[track_id], coordinates)
+                encoder.send(frame)
+                if index + 1 < cap:
+                    ok, frame = capture.read()
+                    if not ok:
+                        break
+        finally:
+            encoder.close()
+    finally:
+        capture.release()
+    if not output.is_file() or not output.stat().st_size:
+        raise OSError('The encoder did not produce a preview.')
+
+
+def media_files(result, detection, folder, source, *, allow_person_preview=False):
     import cv2
 
     rendered = annotated_frames(result, detection)
-    if not rendered:
+    is_video = Path(result.clip_name).suffix.lower() in VIDEO_TYPES
+    if not rendered and not (allow_person_preview and is_video and detection['frames']):
         return None, None, None
-    frames, representative = rendered
-    still = folder / 'annotated-frame.png'
-    if not cv2.imwrite(str(still), representative):
-        raise OSError('Could not save the annotated frame.')
-    if len(frames) == 1:
-        return str(still), None, str(still)
-    raw = folder / 'sampled-frames.mp4'
-    height, width = frames[0].shape[:2]
-    size = (width - width % 2, height - height % 2)
-    writer = cv2.VideoWriter(str(raw), cv2.VideoWriter_fourcc(*'mp4v'), settings()['app']['sample_video_fps'], size)
-    if not writer.isOpened():
-        return str(still), None, str(still)
+    still = None
+    if rendered:
+        _, representative = rendered
+        still = str(folder / 'annotated-frame.png')
+        if not cv2.imwrite(still, representative):
+            raise OSError('Could not save the annotated frame.')
+    if not is_video:
+        return still, None, still
+    preview = folder / 'preview.mp4'
     try:
-        for frame in frames:
-            writer.write(frame[:size[1], :size[0]])
-    finally:
-        writer.release()
-    converted = folder / 'preview.mp4'
-    try:
-        from imageio_ffmpeg import get_ffmpeg_exe
-
-        subprocess.run([get_ffmpeg_exe(), '-nostdin', '-hide_banner', '-loglevel', 'error', '-y', '-i', str(raw),
-                        '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', str(converted)],
-                       capture_output=True, timeout=40, check=True)
-    except (ImportError, OSError, subprocess.SubprocessError):
-        return str(still), None, str(raw)
-    raw.unlink(missing_ok=True)
-    return str(still), str(converted), str(converted)
+        write_preview(source, preview, result, sorted(detection['frames']))
+    except (ImportError, OSError, RuntimeError, cv2.error):
+        logging.exception('Preview encoding failed for %s', result.clip_name)
+        preview.unlink(missing_ok=True)
+        result.warnings.append('Video preview could not be created.')
+        return still, None, still
+    return still, str(preview), str(preview)
 
 
 def result_download(result, folder):

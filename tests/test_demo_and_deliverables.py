@@ -5,12 +5,13 @@ from demo.app import build_demo, inspect_curated_clip
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def test_demo_builds_and_inspects_offline():
+def test_demo_builds_and_inspects_offline(monkeypatch, tmp_path):
+    monkeypatch.setattr('demo.app.CLIPS', tmp_path)
     app = build_demo()
     assert app is not None
     info, video, sheet = inspect_curated_clip('stress', 'sa_fari_000542_low_light.mp4')
     assert 'ninebanded armadillo' in info
-    assert video is None  # data/clips/ is absent in CI/repo
+    assert video is None
     assert sheet is not None and Path(sheet).is_file()
 
 

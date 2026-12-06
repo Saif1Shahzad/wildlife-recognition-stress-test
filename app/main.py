@@ -100,28 +100,41 @@ def build_app():
     if 'css' not in launch_params and 'css' in blocks_params:
         blocks_kwargs['css'] = _app_css()
     with gr.Blocks(**blocks_kwargs) as demo:
-        gr.HTML(
-            '''<header class="wild-header"><div><p>CONSERVATION VISION LAB · STRESS-TEST BENCHMARK</p>
-            <h1>Wildlife Analyzer</h1>
-            <span>Detector-first species recognition, temporal empty-burst gating, and side-by-side Qwen2.5-VL stress evaluation across camera-trap, infrared, and drone footage.</span></div>
-            <div class="local-tag"><span class="status-dot" aria-hidden="true"></span>Verified Telemetry &amp; Local Engine</div></header>'''
-        )
-        gr.HTML(kpi_banner_html())
-        with gr.Tabs():
-            analyze_tab = gr.Tab('Analyze')
-            compare_tab = gr.Tab('Compare')
-            batch_tab = gr.Tab('Batch')
-            results_tab = gr.Tab('Results explorer')
-            about_tab = gr.Tab('About')
-        with gr.Accordion('Model status', open=False):
-            status = gr.Markdown(MODELS.status())
-            with gr.Row():
-                load_qwen = gr.Checkbox(False, label='Include Qwen 7B')
-                warm = gr.Button('Preload models', size='sm')
-            gr.Markdown('The first run includes model loading. Inference jobs share one GPU queue.')
-        with gr.Accordion('Details', open=False):
-            refresh = gr.Button('Read local log', size='sm')
-            text = gr.Textbox(label='Diagnostic log', interactive=False, lines=8)
+        gr.HTML('<div class="site-wordmark">Wildlife Analyzer</div>', elem_classes=['site-brand'])
+        with gr.Tabs(selected='overview', elem_id='site-navigation') as pages:
+            with gr.Tab('Overview', id='overview'):
+                with gr.Column(elem_classes=['overview-hero']):
+                    gr.Image(value=str(DOCS / 'report_assets' / 'ocelot_camera_trap.jpg'),
+                             label='Ocelot from SA-FARI camera-trap footage', show_label=False,
+                             interactive=False, buttons=[],
+                             elem_classes=['hero-photo'])
+                    with gr.Column(elem_classes=['hero-content']):
+                        gr.HTML('<header class="hero-heading"><h1>Identify wildlife<br>in your footage.</h1>'
+                                '<p>Find species and count animals in camera-trap and drone clips.</p></header>')
+                        open_playground = gr.Button('Open playground →', variant='primary', elem_id='hero-action')
+                    gr.HTML('<span class="hero-credit">Ocelot · SA-FARI camera trap</span>')
+                with gr.Column(elem_classes=['benchmark-section']):
+                    gr.Markdown('## Benchmark results\nSpeciesNet identifies animals from detector crops. '
+                                'The Qwen 7B baseline identifies them from full frames.')
+                    gr.HTML(kpi_banner_html())
+                results_tab = gr.Accordion('Explore benchmark results by clip and category', open=False)
+                about_tab = gr.Accordion('About the models and datasets', open=False)
+            with gr.Tab('Playground', id='playground'):
+                gr.Markdown('# Playground\nUpload a clip to identify species and review annotated footage.',
+                            elem_classes=['playground-heading'])
+                with gr.Tabs(elem_classes=['playground-tools']):
+                    analyze_tab = gr.Tab('Analyze')
+                    compare_tab = gr.Tab('Compare')
+                    batch_tab = gr.Tab('Batch')
+                with gr.Accordion('Model status', open=False):
+                    status = gr.Markdown(MODELS.status())
+                    with gr.Row():
+                        load_qwen = gr.Checkbox(False, label='Include Qwen 7B')
+                        warm = gr.Button('Preload models', size='sm')
+                with gr.Accordion('Details', open=False):
+                    refresh = gr.Button('Read local log', size='sm')
+                    text = gr.Textbox(label='Diagnostic log', interactive=False, lines=8)
+        open_playground.click(lambda: gr.update(selected='playground'), outputs=pages, queue=False)
         analyze.attach(analyze_tab, status)
         compare.attach(compare_tab, status)
         batch.attach(batch_tab, status)
@@ -139,7 +152,7 @@ def build_app():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--port', type=int, default=7860)
+    parser.add_argument('--port', type=int, help='Use a specific port. By default, try available ports starting at 7860.')
     args = parser.parse_args()
     LOG.parent.mkdir(exist_ok=True)
     logging.basicConfig(filename=LOG, level=logging.INFO, format='%(asctime)s %(levelname)s %(message)s')

@@ -1,4 +1,5 @@
-"""Map official SpeciesNet crop probabilities onto the project label vocabulary."""
+"""Score crops using the native SpeciesNet vocabulary or a benchmark mapping."""
+from collections import Counter
 import re
 import unicodedata
 
@@ -28,6 +29,35 @@ def normalize(name):
     return re.sub(r'[^a-z0-9]', '', clean)
 
 
+def native_label_mapping(model_labels):
+    """Give each native class a unique display name while preserving its score."""
+    records = [text.split(';') for text in model_labels]
+    if not records or any(len(parts) != 7 for parts in records):
+        raise ValueError('Unexpected SpeciesNet taxonomy format')
+    names = [parts[-1] or ' '.join(filter(None, parts[4:6])) or parts[0] for parts in records]
+    counts = Counter(name.casefold() for name in names)
+    mapping = {}
+    for name, parts in zip(names, records):
+        label = name
+        if counts[name.casefold()] > 1:
+            taxon = ' '.join(filter(None, parts[4:6])) or next((rank for rank in reversed(parts[1:4]) if rank), parts[0])
+            label = f'{name} ({taxon})'
+        if label in mapping:
+            label = f'{label} [{parts[0]}]'
+        mapping[label] = (';'.join(parts),)
+    return mapping
+
+
+def read_native_label_mapping(model_dir=None):
+    directory = MODEL_DIR if model_dir is None else model_dir
+    try:
+        info = read_json(directory / 'info.json')
+        labels = (directory / info['classifier_labels']).read_text(encoding='utf-8').splitlines()
+    except (OSError, ValueError, KeyError) as error:
+        raise ValueError('SpeciesNet classifier labels are unavailable. Check the local model cache.') from error
+    return native_label_mapping(line.strip() for line in labels)
+
+
 def label_mapping(labels, model_labels, names_path=None, *, names=None):
     records = {text: text.split(';') for text in model_labels}
     if any(len(parts) != 7 for parts in records.values()):
@@ -54,14 +84,19 @@ def label_mapping(labels, model_labels, names_path=None, *, names=None):
 
 
 class SpeciesNet:
-    def __init__(self, labels, names_path=None, *, names=None, model=None):
+    def __init__(self, labels, names_path=None, *, names=None, model=None, native=False):
         from speciesnet.classifier import SpeciesNetClassifier
         from speciesnet.utils import BBox
 
-        self.labels = labels
         self.model = SpeciesNetClassifier(str(MODEL_DIR)) if model is None else model
         self.full_crop = BBox(xmin=0.0, ymin=0.0, width=1.0, height=1.0)
-        self.mapping = label_mapping(labels, self.model.labels.values(), names_path=names_path, names=names)
+        self.native = native
+        if native:
+            self.mapping = native_label_mapping(self.model.labels.values())
+            self.labels = list(self.mapping)
+        else:
+            self.labels = labels
+            self.mapping = label_mapping(labels, self.model.labels.values(), names_path=names_path, names=names)
         if not any(self.mapping.values()):
             raise ValueError('SpeciesNet taxonomy did not match any project label')
 

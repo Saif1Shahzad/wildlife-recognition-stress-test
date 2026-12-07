@@ -16,3 +16,5 @@ logs/
 report/*.aux
 report/*.log
 report/*.out
+config.bat
+node_modules

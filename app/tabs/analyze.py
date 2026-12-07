@@ -8,7 +8,7 @@ from app.rendering import media_files, result_download, track_table, verdict
 from app.session import register, workspace
 from app.showcase import case_choices, showcase_analyze_payload
 from common.inference import analyze
-from common.labels import WILDLIFE_PRESET, active_vocabulary
+from common.labels import SPECIESNET_PRESET, WILDLIFE_PRESET, active_vocabulary
 from common.model_manager import MODELS
 from common.video_io import MEDIA_TYPES, VIDEO_TYPES
 from config import settings
@@ -25,7 +25,10 @@ def run_analysis(files, preset, custom, classifier, cascade, sahi, ir, fallback,
         raise gr.Error('Upload a video or image first.')
     try:
         vocab = active_vocabulary(preset, custom)
-        classifier = 'bioclip' if preset == 'Custom' else classifier
+        if vocab.native_speciesnet:
+            classifier = 'speciesnet'
+        elif preset == 'Custom':
+            classifier = 'bioclip'
         options = Options.from_config(settings(), classifier=classifier, cascade=cascade, sahi=sahi,
                                       enhance_ir=ir, vlm_fallback=fallback, merge_tracks=merge,
                                       empty_threshold=empty_cutoff, unknown_threshold=unknown_cutoff,
@@ -72,17 +75,28 @@ def attach(tab, status):
     defaults = Options.from_config(config)
     speciesnet_ready = (MODEL_DIR / 'info.json').is_file()
     classifiers = ['speciesnet', 'bioclip'] if speciesnet_ready else ['bioclip']
+    presets = [WILDLIFE_PRESET, 'Dataset species', 'Custom'] if speciesnet_ready else ['Dataset species', 'Custom']
+    native_count = 0
+    if speciesnet_ready:
+        try:
+            native_count = len(active_vocabulary(SPECIESNET_PRESET).labels)
+        except ValueError:
+            logging.warning('Full SpeciesNet vocabulary is unavailable. Check the cached classifier labels.')
+        else:
+            presets.insert(0, SPECIESNET_PRESET)
+    initial_vocab = (f'{native_count:,} native SpeciesNet classes' if native_count else
+                     f'{len(active_vocabulary(presets[0]).labels)} active labels')
     choices = case_choices()
     with tab:
         with gr.Row(elem_classes=['workspace-grid']):
             with gr.Column(scale=4, min_width=320, elem_classes=['control-panel']):
                 files = gr.File(label='Video or images', file_count='multiple', file_types=sorted(MEDIA_TYPES))
                 with gr.Row():
-                    classifier = gr.Dropdown(classifiers, value=classifiers[0], label='Classifier')
-                    presets = [WILDLIFE_PRESET, 'Dataset species', 'Custom'] if speciesnet_ready else ['Dataset species', 'Custom']
+                    classifier = gr.Dropdown(classifiers, value=classifiers[0], label='Classifier',
+                                             interactive=presets[0] != SPECIESNET_PRESET)
                     preset = gr.Dropdown(presets, value=presets[0], label='Vocabulary')
                 custom = gr.Textbox(label='Species list', lines=4, placeholder='Common name | scientific name', visible=False)
-                vocab_size = gr.Markdown(f'{len(active_vocabulary(presets[0]).labels)} active labels')
+                vocab_size = gr.Markdown(initial_vocab)
                 with gr.Accordion('Pipeline options', open=False):
                     cascade = gr.Checkbox(True, label='Empty gate')
                     sahi = gr.Checkbox(False, label='Adaptive SAHI')
@@ -124,10 +138,18 @@ def attach(tab, status):
         def vocab_info(mode, text):
             try:
                 count = len(active_vocabulary(mode, text).labels)
-                more = ' Large vocabularies can increase confusion.' if count > 80 else ''
-                return f'{count} active labels.' + (' Custom labels use BioCLIP.' if mode == 'Custom' else '') + more
+                if mode == SPECIESNET_PRESET:
+                    return f'{count:,} native SpeciesNet classes'
+                return f'{count} active labels.' + (' Custom labels use BioCLIP.' if mode == 'Custom' else '')
             except ValueError:
                 return 'Enter one species per line.'
+
+        def select_classifier(mode, current):
+            if mode == SPECIESNET_PRESET:
+                return gr.update(value='speciesnet', interactive=False)
+            if mode == 'Custom':
+                return gr.update(value='bioclip', interactive=False)
+            return gr.update(value=current, interactive=True)
 
         sample_case.change(
             showcase_analyze_payload,
@@ -137,6 +159,7 @@ def attach(tab, status):
         )
         files.upload(remember, files, None, queue=False)
         preset.change(lambda mode: gr.update(visible=mode == 'Custom'), preset, custom, queue=False)
+        preset.change(select_classifier, [preset, classifier], classifier, queue=False)
         preset.change(vocab_info, [preset, custom], vocab_size, queue=False)
         custom.change(vocab_info, [preset, custom], vocab_size, queue=False)
         reset.click(lambda: (defaults.empty_threshold, defaults.unknown_threshold, defaults.crop_count),

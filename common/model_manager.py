@@ -42,12 +42,13 @@ class ModelManager:
         if name == 'speciesnet':
             from improved.speciesnet_classifier import MODEL_DIR, SpeciesNet
 
-            if self.speciesnet is None:
-                if not (MODEL_DIR / 'info.json').is_file():
-                    raise ValueError('SpeciesNet weights are missing. Select BioCLIP or cache SpeciesNet.')
-                self.speciesnet = SpeciesNet(list(vocab.labels), names=vocab.names)
-            elif tuple(self.speciesnet.labels) != vocab.labels:
-                self.speciesnet = SpeciesNet(list(vocab.labels), names=vocab.names, model=self.speciesnet.model)
+            current = self.speciesnet
+            if current is None and not (MODEL_DIR / 'info.json').is_file():
+                raise ValueError('SpeciesNet weights are missing. Select BioCLIP or cache SpeciesNet.')
+            if current is None or current.native != vocab.native_speciesnet or tuple(current.labels) != vocab.labels:
+                self.speciesnet = SpeciesNet(list(vocab.labels), names=vocab.names,
+                                             model=current.model if current is not None else None,
+                                             native=vocab.native_speciesnet)
             return self.speciesnet
         from improved.bioclip_classifier import Classifier
         from models import BioCLIP

@@ -251,6 +251,8 @@ def build_demo():
 def main():
     import argparse
 
+import utils.transport
+import utils.session
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--port', type=int, default=7860)
     parser.add_argument('--share', action='store_true')

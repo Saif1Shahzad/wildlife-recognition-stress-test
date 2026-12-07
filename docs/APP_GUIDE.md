@@ -10,7 +10,7 @@ The app opens on **Overview** with the benchmark results. Select **Open playgrou
 
 Live detection samples six frames per second, up to 360 frames for a 60-second clip. On lower-frame-rate videos it can use every source frame. Result JSON reports the number of frames the detector scanned.
 
-Analyze defaults to **Extended wildlife** when SpeciesNet is available. This includes the dataset labels plus additional deer labels such as European roe deer, white-tailed deer, and mule deer. Select **Dataset species** to use the benchmark vocabulary.
+Analyze defaults to **Full SpeciesNet vocabulary** when the SpeciesNet classifier labels are cached. SpeciesNet v4.0.3a supplies 2,498 classes in this cache, including broad taxa and special labels such as `blank` and `vehicle`. The display uses the native common name when available, adds a taxonomic qualifier for duplicate names, and uses the scientific name when the common name is missing. Class names come from the installed model's label file.
 
 - **Analyze** accepts video and images. Upload your clip, choose a classifier, and click **Analyze media**. Play or download the **Annotated video preview** directly below the prediction. Live previews play at the source speed and add boxes and track labels near the sampled detections. For image uploads, use **Annotated frame**. When you upload several files, the app previews the first file and the JSON includes every result.
 - **Compare** runs the paper-style Qwen and improved pipelines sequentially. Choose the Qwen prompt and enter the expected species or count to see checks against your own labels.
@@ -20,7 +20,9 @@ Analyze defaults to **Extended wildlife** when SpeciesNet is available. This inc
 
 ## Vocabulary and options
 
-SpeciesNet uses the mapped dataset vocabulary. Choose **Custom** to enter one common or scientific name pair per line, such as `Okapi | Okapia johnstoni`. The app uses BioCLIP for custom vocabularies and reuses embeddings when you repeat a vocabulary. A score below the uncertainty threshold triggers the uncertain label unless optional Qwen fallback agrees with high confidence. The default 0.20 threshold was checked on development SpeciesNet clip scores. Of the 79 animal clips, 34 passed that cutoff and 31 of those predicted the correct label. The setting is an app abstention heuristic. The benchmark used full prediction coverage, and the scores are not calibrated probabilities.
+Choose **Dataset species** for the benchmark label set or **Extended wildlife** for the dataset labels plus extra deer group and species labels. In **Compare** and **Batch**, enable **Full SpeciesNet vocabulary** to classify with native labels. Qwen keeps the dataset vocabulary in that mode. Batch species metrics match reference labels exactly, so use native display names in the truth CSV when scoring that mode.
+
+Choose **Custom** to enter one common or scientific name pair per line, such as `Okapi | Okapia johnstoni`. The app uses BioCLIP for custom vocabularies and reuses embeddings when you repeat a vocabulary. A score below the uncertainty threshold triggers the uncertain label unless optional Qwen fallback agrees with high confidence. The default 0.20 threshold was checked on development scores using the benchmark vocabulary. The setting is an app abstention heuristic, and the scores are uncalibrated. The detector still controls the animal count and the empty decision in native mode.
 
 The default SpeciesNet path uses the benchmark's 0.40 detector cutoff, zero crop padding, and up to five crops. The optional SAHI, CLAHE, Qwen fallback, and track merging controls are live experiments. They do not change the saved benchmark files or imply a measured accuracy gain. For clips over 60 seconds the app analyzes the first 60 seconds. For a single image the count is the number of detections in that frame.
 
@@ -34,5 +36,6 @@ If a model is missing, preload to check the cache and see the local log under **
 
 ```bash
 python scripts/infer_cli.py --input /path/to/clip.mp4 --classifier speciesnet --out results/cli/
+python scripts/infer_cli.py --input /path/to/clip.mp4 --speciesnet-full
 python scripts/infer_cli.py --input /path/to/folder --pipeline baseline --prompt p2
 ```

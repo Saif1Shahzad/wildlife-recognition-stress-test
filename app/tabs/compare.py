@@ -8,7 +8,7 @@ from app.session import register, workspace
 from app.showcase import case_choices, showcase_compare_payload
 from app.tabs.analyze import TRACK_COLUMNS
 from common.inference import analyze
-from common.labels import active_vocabulary
+from common.labels import SPECIESNET_PRESET, active_vocabulary
 from common.model_manager import MODELS
 from common.video_io import MEDIA_TYPES
 from config import settings
@@ -16,12 +16,16 @@ from improved.infer import Options
 from improved.speciesnet_classifier import MODEL_DIR
 
 
-def run_compare(path, prompt, custom, expected_species, expected_count, request: gr.Request, progress=gr.Progress()):
+def run_compare(path, prompt, custom, expected_species, expected_count, request: gr.Request, progress=gr.Progress(),
+                full_speciesnet=False):
     if not path:
         raise gr.Error('Upload a video or image to compare.')
     try:
-        vocabulary = active_vocabulary('Custom', custom) if custom.strip() else active_vocabulary()
-        classifier = 'speciesnet' if not custom.strip() and (MODEL_DIR / 'info.json').is_file() else 'bioclip'
+        if full_speciesnet and custom.strip():
+            raise ValueError('Choose either the full SpeciesNet vocabulary or a custom vocabulary for BioCLIP.')
+        preset = SPECIESNET_PRESET if full_speciesnet else 'Custom' if custom.strip() else 'Dataset species'
+        vocabulary = active_vocabulary(preset, custom)
+        classifier = 'speciesnet' if preset != 'Custom' and (MODEL_DIR / 'info.json').is_file() else 'bioclip'
         options = Options.from_config(settings(), classifier=classifier)
         folder = workspace(request, [path])
         pair = analyze(path, vocabulary, 'compare', prompt, options,
@@ -42,6 +46,8 @@ def run_compare(path, prompt, custom, expected_species, expected_count, request:
             notes.append('Species decisions differ.')
         if baseline.animal_count != improved.animal_count:
             notes.append('The pipelines returned different counts.')
+        if full_speciesnet:
+            notes.append('Qwen used dataset labels. SpeciesNet used its full native vocabulary.')
         return (*result, ' '.join(notes) or 'The two pipelines agree on species and count.', MODELS.status())
     except ValueError as error:
         logging.exception('Compare rejected input')
@@ -77,8 +83,10 @@ def attach(tab, status):
             showcase_case = gr.Dropdown(choices, value=default_case, label='Verified Before vs. After Showcase (Instant Offline Comparison)')
             path = gr.File(label='Or upload live clip/image', file_types=sorted(MEDIA_TYPES))
             prompt = gr.Dropdown(['baseline', 'p1', 'p2'], value='baseline', label='Qwen 7B prompt')
-        with gr.Accordion('Shared vocabulary and expected result', open=False):
+        with gr.Accordion('Vocabulary and expected result', open=False):
             custom = gr.Textbox(label='Custom vocabulary', placeholder='One species per line. Leave blank for dataset labels.', lines=3)
+            full_speciesnet = gr.Checkbox(False, label=SPECIESNET_PRESET, visible=(MODEL_DIR / 'info.json').is_file(),
+                                          info='Applies to SpeciesNet. Qwen keeps the dataset labels.')
             with gr.Row():
                 expected_species = gr.Textbox(label='Expected species')
                 expected_count = gr.Number(label='Expected count', minimum=0, precision=0)
@@ -99,5 +107,5 @@ def attach(tab, status):
             queue=False,
         )
         path.upload(remember, path, None, queue=False)
-        run.click(run_compare, [path, prompt, custom, expected_species, expected_count],
+        run.click(run_compare, [path, prompt, custom, expected_species, expected_count, full_speciesnet],
                   [*baseline, *improved, summary, status], concurrency_id='local-inference', api_name='compare')

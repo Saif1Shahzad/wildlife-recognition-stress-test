@@ -46,6 +46,7 @@ def analyze_clip_baseline(media, models, vocab, prompt, config, progress, detect
     if prompt == 'baseline':
         warnings.append('The plain paper prompt requires a species choice, including on empty input.')
     snapshot = {'model': 'qwen', 'prompt': prompt, 'detection_threshold': config['baseline_detector_confidence'],
+                'detector_frames': len(detection['frames']), 'detector_fps': config['app']['detector_fps'],
                 'vlm_frames': len(images), 'image_long_side': config['vlm_long_side'], 'seed': config['seed'],
                 'active_labels': list(vocab.labels), 'shared_detection': shared_detection}
     elapsed = perf_counter() - started + (detection['elapsed'] if shared_detection else 0)

@@ -7,6 +7,7 @@ from config import CONFIGS, MODELS, read_json
 MODEL_DIR = MODELS / 'speciesnet-v4.0.3a'
 # These manifest labels describe an entire group, including its named species.
 GROUPS = {
+    'deer (species uncertain)': (3, {'cervidae'}),
     'capuchin monkey': (4, {'cebus', 'sapajus'}),
     'dove': (3, {'columbidae'}),
     'four-eyed opossum': (4, {'philander'}),
@@ -27,11 +28,12 @@ def normalize(name):
     return re.sub(r'[^a-z0-9]', '', clean)
 
 
-def label_mapping(labels, model_labels, names_path=None):
+def label_mapping(labels, model_labels, names_path=None, *, names=None):
     records = {text: text.split(';') for text in model_labels}
     if any(len(parts) != 7 for parts in records.values()):
         raise ValueError('Unexpected SpeciesNet taxonomy format')
-    names = read_json(names_path or (CONFIGS / 'species_names.json'))
+    if names is None:
+        names = read_json(names_path or (CONFIGS / 'species_names.json'))
     mapping = {}
     for label in labels:
         config = names[label]
@@ -52,14 +54,14 @@ def label_mapping(labels, model_labels, names_path=None):
 
 
 class SpeciesNet:
-    def __init__(self, labels, names_path=None):
+    def __init__(self, labels, names_path=None, *, names=None, model=None):
         from speciesnet.classifier import SpeciesNetClassifier
         from speciesnet.utils import BBox
 
         self.labels = labels
-        self.model = SpeciesNetClassifier(str(MODEL_DIR))
+        self.model = SpeciesNetClassifier(str(MODEL_DIR)) if model is None else model
         self.full_crop = BBox(xmin=0.0, ymin=0.0, width=1.0, height=1.0)
-        self.mapping = label_mapping(labels, self.model.labels.values(), names_path=names_path)
+        self.mapping = label_mapping(labels, self.model.labels.values(), names_path=names_path, names=names)
         if not any(self.mapping.values()):
             raise ValueError('SpeciesNet taxonomy did not match any project label')
 

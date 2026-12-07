@@ -5,6 +5,18 @@ from baseline.parse_output import alias_map, normalize
 from config import CONFIGS, read_json
 from dataset import vocabulary
 
+WILDLIFE_PRESET = 'Extended wildlife'
+ADDITIONAL_WILDLIFE_LABELS = {
+    'white-tailed deer': 'Odocoileus virginianus',
+    'mule deer': 'Odocoileus hemionus',
+    'European roe deer': 'Capreolus capreolus',
+    'red deer': 'Cervus elaphus',
+    'sika deer': 'Cervus nippon',
+    'elk': 'Cervus canadensis',
+    'moose': 'Alces alces',
+    'deer (species uncertain)': None,
+}
+
 
 @dataclass(frozen=True)
 class Vocabulary:
@@ -21,8 +33,14 @@ class Vocabulary:
 
 def active_vocabulary(preset='Dataset species', text=''):
     known = read_json(CONFIGS / 'species_names.json')
-    if preset == 'Dataset species':
-        return Vocabulary(tuple(vocabulary()), known)
+    if preset in ('Dataset species', WILDLIFE_PRESET):
+        labels = tuple(vocabulary())
+        if preset == WILDLIFE_PRESET:
+            extra = {label: {'common': 'deer' if taxon is None else label, 'scientific': taxon}
+                     for label, taxon in ADDITIONAL_WILDLIFE_LABELS.items()}
+            known.update(extra)
+            labels += tuple(label for label in extra if label not in labels)
+        return Vocabulary(labels, known)
     custom = {}
     normalized = set()
     for line in text.splitlines():

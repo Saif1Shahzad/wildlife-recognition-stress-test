@@ -63,6 +63,7 @@ tuned:
 app:
   max_duration_s: 60
   max_width: 1920
+  detector_fps: 6
   max_frames: 30
   person_threshold: 0.25
   unknown_threshold: 0.20

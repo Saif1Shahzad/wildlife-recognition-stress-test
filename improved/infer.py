@@ -82,7 +82,7 @@ def analyze_clip_improved(media, models, vocab, config, options, progress):
                'classification': 0.0, 'vlm': 0.0, 'model_load': 0.0}
     warnings = media.warnings + observed['warnings']
     snapshot = {**asdict(options), 'seed': config['seed'], 'active_labels': list(vocab.labels),
-                'detector_frames': min(config['detector_frames'], config['app']['max_frames']),
+                'detector_frames': len(observed['frames']), 'detector_fps': config['app']['detector_fps'],
                 'count_method': 'max' if media.image else ('tracks' if options.merge_tracks else config['tuned']['count_method'])}
     if not maximum and options.cascade:
         timings['total'] = perf_counter() - started

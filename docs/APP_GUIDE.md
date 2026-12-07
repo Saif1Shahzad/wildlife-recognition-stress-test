@@ -8,6 +8,10 @@ The app listens on the Mac's loopback address. It sets Hugging Face and Transfor
 
 The app opens on **Overview** with the benchmark results. Select **Open playground** to analyze uploads, compare models, or run a batch.
 
+Live detection samples six frames per second, up to 360 frames for a 60-second clip. On lower-frame-rate videos it can use every source frame. Result JSON reports the number of frames the detector scanned.
+
+Analyze defaults to **Extended wildlife** when SpeciesNet is available. This includes the dataset labels plus additional deer labels such as European roe deer, white-tailed deer, and mule deer. Select **Dataset species** to use the benchmark vocabulary.
+
 - **Analyze** accepts video and images. Upload your clip, choose a classifier, and click **Analyze media**. Play or download the **Annotated video preview** directly below the prediction. Live previews play at the source speed and add boxes and track labels near the sampled detections. For image uploads, use **Annotated frame**. When you upload several files, the app previews the first file and the JSON includes every result.
 - **Compare** runs the paper-style Qwen and improved pipelines sequentially. Choose the Qwen prompt and enter the expected species or count to see checks against your own labels.
 - **Batch** accepts uploaded files or a local folder. A `ground_truth.csv` next to the files or uploaded separately enables the same metrics code used by the benchmark. Use the columns `clip_id,species,animal_count,is_empty`. Clip IDs must match filenames. Each failed clip gets its own status row.

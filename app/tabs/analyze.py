@@ -8,7 +8,7 @@ from app.rendering import media_files, result_download, track_table, verdict
 from app.session import register, workspace
 from app.showcase import case_choices, showcase_analyze_payload
 from common.inference import analyze
-from common.labels import active_vocabulary
+from common.labels import WILDLIFE_PRESET, active_vocabulary
 from common.model_manager import MODELS
 from common.video_io import MEDIA_TYPES, VIDEO_TYPES
 from config import settings
@@ -79,9 +79,10 @@ def attach(tab, status):
                 files = gr.File(label='Video or images', file_count='multiple', file_types=sorted(MEDIA_TYPES))
                 with gr.Row():
                     classifier = gr.Dropdown(classifiers, value=classifiers[0], label='Classifier')
-                    preset = gr.Dropdown(['Dataset species', 'Custom'], value='Dataset species', label='Vocabulary')
+                    presets = [WILDLIFE_PRESET, 'Dataset species', 'Custom'] if speciesnet_ready else ['Dataset species', 'Custom']
+                    preset = gr.Dropdown(presets, value=presets[0], label='Vocabulary')
                 custom = gr.Textbox(label='Species list', lines=4, placeholder='Common name | scientific name', visible=False)
-                vocab_size = gr.Markdown(f'{len(active_vocabulary().labels)} active labels')
+                vocab_size = gr.Markdown(f'{len(active_vocabulary(presets[0]).labels)} active labels')
                 with gr.Accordion('Pipeline options', open=False):
                     cascade = gr.Checkbox(True, label='Empty gate')
                     sahi = gr.Checkbox(False, label='Adaptive SAHI')

@@ -8,7 +8,8 @@ def scan(media, manager, config, progress, sahi=False):
     started = perf_counter()
     detector = manager.get_detector()
     initial_device = detector.device
-    count = min(config['detector_frames'], config['app']['max_frames'])
+    target_fps = config['app']['detector_fps']
+    count = min(media.count, max(1, round(media.count * target_fps / media.fps)))
     progress(0.08, 'Sampling frames')
     sampled = media.sample(count)
     frames = dict(sampled)

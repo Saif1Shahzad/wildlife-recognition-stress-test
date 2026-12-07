@@ -81,6 +81,18 @@ class LocalSmoke(unittest.TestCase):
             finally:
                 capture.release()
 
+    def test_extended_vocabulary_maps_roe_deer(self):
+        from common.labels import WILDLIFE_PRESET
+        from improved.speciesnet_classifier import label_mapping
+
+        label = 'European roe deer'
+        native = 'roe-id;mammalia;artiodactyla;cervidae;capreolus;capreolus;european roe deer'
+        vocab = active_vocabulary(WILDLIFE_PRESET)
+        self.assertNotIn(label, active_vocabulary().labels)
+        mapping = label_mapping(vocab.labels, [native], names=vocab.names)
+        self.assertEqual(mapping[label], [native])
+        self.assertEqual(mapping['deer (species uncertain)'], [])
+
     def test_custom_vocabulary_and_batch_metric_parity(self):
         vocab = active_vocabulary('Custom', 'Okapi | Okapia johnstoni\nOcelot')
         self.assertEqual(vocab.aliases()['okapia johnstoni'], 'Okapi')

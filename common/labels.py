@@ -1,4 +1,4 @@
-"""Build a single vocabulary for both models in a comparison."""
+"""Build benchmark, custom, and native SpeciesNet vocabularies."""
 from dataclasses import dataclass
 
 from baseline.parse_output import alias_map, normalize
@@ -6,6 +6,7 @@ from config import CONFIGS, read_json
 from dataset import vocabulary
 
 WILDLIFE_PRESET = 'Extended wildlife'
+SPECIESNET_PRESET = 'Full SpeciesNet vocabulary'
 ADDITIONAL_WILDLIFE_LABELS = {
     'white-tailed deer': 'Odocoileus virginianus',
     'mule deer': 'Odocoileus hemionus',
@@ -22,6 +23,7 @@ ADDITIONAL_WILDLIFE_LABELS = {
 class Vocabulary:
     labels: tuple[str, ...]
     names: dict
+    native_speciesnet: bool = False
 
     def aliases(self):
         aliases = alias_map(self.labels)
@@ -32,6 +34,10 @@ class Vocabulary:
 
 
 def active_vocabulary(preset='Dataset species', text=''):
+    if preset == SPECIESNET_PRESET:
+        from improved.speciesnet_classifier import read_native_label_mapping
+
+        return Vocabulary(tuple(read_native_label_mapping()), {}, native_speciesnet=True)
     known = read_json(CONFIGS / 'species_names.json')
     if preset in ('Dataset species', WILDLIFE_PRESET):
         labels = tuple(vocabulary())

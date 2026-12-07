@@ -8,7 +8,7 @@ import gradio as gr
 from app.session import register, workspace
 from app.showcase import showcase_batch_payload
 from common.inference import analyze
-from common.labels import active_vocabulary
+from common.labels import SPECIESNET_PRESET, active_vocabulary
 from common.model_manager import MODELS
 from common.video_io import MEDIA_TYPES
 from config import settings, write_json
@@ -46,9 +46,9 @@ def batch_metrics(entries, truth):
     return {pipeline: measure(pairs) for pipeline, pairs in matching.items()}
 
 
-def batch_process(paths, compare, options, progress):
+def batch_process(paths, compare, options, progress, full_speciesnet=False):
     rows, entries = [], []
-    vocab = active_vocabulary()
+    vocab = active_vocabulary(SPECIESNET_PRESET if full_speciesnet else 'Dataset species')
     for index, path in enumerate(paths):
         try:
             outputs = analyze(path, vocab, pipeline='compare' if compare else 'improved', options=options,
@@ -64,7 +64,7 @@ def batch_process(paths, compare, options, progress):
     return rows, entries
 
 
-def run_batch(files, path, truth_upload, compare, request: gr.Request, progress=gr.Progress()):
+def run_batch(files, path, truth_upload, compare, request: gr.Request, progress=gr.Progress(), full_speciesnet=False):
     try:
         candidates = list(files or [])
         folder = Path(path.strip()).expanduser() if path.strip() else None
@@ -78,7 +78,8 @@ def run_batch(files, path, truth_upload, compare, request: gr.Request, progress=
         truth = read_truth(truth_upload or (folder / 'ground_truth.csv' if folder and (folder / 'ground_truth.csv').exists() else None))
         output = workspace(request, [*(files or []), *([truth_upload] if truth_upload else [])])
         options = Options.from_config(settings(), classifier='speciesnet' if (MODEL_DIR/'info.json').is_file() else 'bioclip')
-        rows, entries = batch_process(paths, compare, options, lambda value, message: progress(value, desc=message))
+        rows, entries = batch_process(paths, compare, options, lambda value, message: progress(value, desc=message),
+                                      full_speciesnet=full_speciesnet)
         report = batch_metrics(entries, truth)
         table, data = output / 'batch.csv', output / 'batch.json'
         with table.open('w', newline='', encoding='utf-8') as handle:
@@ -109,6 +110,8 @@ def attach(tab, status):
             with gr.Column(elem_classes=['control-panel']):
                 path = gr.Textbox(label='Local folder path', placeholder='C:/path/to/clips or /path/to/your/clips')
                 compare = gr.Checkbox(False, label='Also run the Qwen 7B baseline')
+                full_speciesnet = gr.Checkbox(False, label=SPECIESNET_PRESET, visible=(MODEL_DIR / 'info.json').is_file(),
+                                              info='Use native labels in the truth CSV when scoring SpeciesNet.')
                 truth = gr.File(label='Ground truth CSV (optional)', file_types=['.csv'])
         with gr.Row():
             run = gr.Button('Run batch', variant='primary')
@@ -128,5 +131,5 @@ def attach(tab, status):
         load_sample.click(showcase_batch_payload, outputs=[table, metrics, csv_file, json_file], queue=False)
         files.upload(remember, files, None, queue=False)
         truth.upload(remember_truth, truth, None, queue=False)
-        run.click(run_batch, [files, path, truth, compare], [table, metrics, csv_file, json_file, status],
+        run.click(run_batch, [files, path, truth, compare, full_speciesnet], [table, metrics, csv_file, json_file, status],
                   concurrency_id='local-inference', api_name='batch')

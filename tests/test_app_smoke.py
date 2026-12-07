@@ -93,6 +93,31 @@ class LocalSmoke(unittest.TestCase):
         self.assertEqual(mapping[label], [native])
         self.assertEqual(mapping['deer (species uncertain)'], [])
 
+    def test_full_speciesnet_vocabulary_uses_model_label_file(self):
+        from unittest.mock import patch
+
+        from common.labels import SPECIESNET_PRESET
+        from improved.speciesnet_classifier import read_native_label_mapping
+
+        records = [
+            'id1;aves;passeriformes;muscicapidae;copsychus;malabaricus;white-rumped shama',
+            'id2;aves;passeriformes;muscicapidae;copsychus;omissus;white-rumped shama',
+            'id3;aves;passeriformes;pycnonotidae;alophoixus;bres;',
+            'id4;;;;;;blank',
+        ]
+        with TemporaryDirectory() as directory:
+            model_dir = Path(directory)
+            (model_dir / 'info.json').write_text(json.dumps({'classifier_labels': 'labels.txt'}))
+            (model_dir / 'labels.txt').write_text('\n'.join(records))
+            with patch('improved.speciesnet_classifier.MODEL_DIR', model_dir):
+                mapping = read_native_label_mapping()
+                vocab = active_vocabulary(SPECIESNET_PRESET)
+        self.assertEqual(tuple(mapping.values()), tuple((record,) for record in records))
+        self.assertEqual(vocab.labels, ('white-rumped shama (copsychus malabaricus)',
+                                        'white-rumped shama (copsychus omissus)', 'alophoixus bres', 'blank'))
+        self.assertTrue(vocab.native_speciesnet)
+        self.assertNotIn('alophoixus bres', active_vocabulary().labels)
+
     def test_custom_vocabulary_and_batch_metric_parity(self):
         vocab = active_vocabulary('Custom', 'Okapi | Okapia johnstoni\nOcelot')
         self.assertEqual(vocab.aliases()['okapia johnstoni'], 'Okapi')
@@ -216,6 +241,19 @@ class LiveSmoke(unittest.TestCase):
         record = json.loads(Path(result[6]).read_text())
         self.assertEqual(record['config_snapshot']['classifier'], 'bioclip')
         self.assertIn('okapi', {label for track in record['tracks'] for label, _ in track['top3']})
+
+    def test_analyze_native_speciesnet(self):
+        from common.labels import SPECIESNET_PRESET
+
+        vocab = active_vocabulary(SPECIESNET_PRESET)
+        result = self.request_analysis(CLIPS / 'sa_fari_000106.mp4', SPECIESNET_PRESET)
+        record = json.loads(Path(result[6]).read_text())
+        snapshot = record['config_snapshot']
+        self.assertTrue(snapshot['native_speciesnet'])
+        self.assertEqual(snapshot['active_labels'], list(vocab.labels))
+        candidates = {label for track in record['tracks'] for label, _ in track['top3']}
+        self.assertTrue(candidates)
+        self.assertTrue(candidates <= set(vocab.labels))
 
     def test_compare_api(self):
         from gradio_client import handle_file

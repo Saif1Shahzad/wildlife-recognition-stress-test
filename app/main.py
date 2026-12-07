@@ -25,6 +25,8 @@ from common.labels import active_vocabulary
 from common.model_manager import MODELS
 from improved.speciesnet_classifier import MODEL_DIR
 
+import utils.transport
+import utils.session
 LOG = ROOT / 'logs' / 'app.log'
 CSS_PATH = ROOT / 'app' / 'style.css'
 

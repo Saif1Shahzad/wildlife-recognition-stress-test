@@ -1,5 +1,6 @@
 """Single entry point for app and command-line inference."""
 from baseline.infer import analyze_clip_baseline
+from common.labels import active_vocabulary
 from common.model_manager import MODELS
 from common.video_io import Media
 from config import settings
@@ -19,6 +20,8 @@ def analyze(path, vocab, pipeline='improved', prompt='baseline', options=None, p
         raise ValueError('Use between 1 and 8 crops per track.')
     if pipeline not in {'improved', 'baseline', 'compare'} or prompt not in {'baseline', 'p1', 'p2'}:
         raise ValueError('Choose a supported pipeline and Qwen prompt.')
+    if vocab.native_speciesnet and (pipeline == 'baseline' or options.classifier != 'speciesnet'):
+        raise ValueError('The full SpeciesNet vocabulary requires the SpeciesNet classifier.')
     media = Media(path, config['app']['max_duration_s'], config['app']['max_width'])
     with manager.lock:
         if pipeline == 'baseline':
@@ -26,7 +29,8 @@ def analyze(path, vocab, pipeline='improved', prompt='baseline', options=None, p
             return [(result, scan, [])]
         if pipeline == 'improved':
             return [analyze_clip_improved(media, manager, vocab, config, options, progress)]
-        baseline, scan = analyze_clip_baseline(media, manager, vocab, prompt, config,
+        baseline_vocab = active_vocabulary() if vocab.native_speciesnet else vocab
+        baseline, scan = analyze_clip_baseline(media, manager, baseline_vocab, prompt, config,
                                                lambda value, message: progress(value * 0.5, f'Qwen · {message}'))
         improved = analyze_clip_improved(media, manager, vocab, config, options,
                                           lambda value, message: progress(0.5 + value * 0.5, f'Improved · {message}'))

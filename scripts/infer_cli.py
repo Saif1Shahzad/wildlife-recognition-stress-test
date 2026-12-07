@@ -10,7 +10,7 @@ os.environ['HF_HUB_OFFLINE'] = '1'
 os.environ['TRANSFORMERS_OFFLINE'] = '1'
 
 from common.inference import analyze
-from common.labels import active_vocabulary
+from common.labels import SPECIESNET_PRESET, active_vocabulary
 from common.video_io import MEDIA_TYPES
 from config import RESULTS, settings, write_json
 from improved.infer import Options
@@ -23,7 +23,9 @@ def main():
     parser.add_argument('--model', choices=('qwen',), default='qwen')
     parser.add_argument('--prompt', choices=('baseline', 'p1', 'p2'), default='baseline')
     parser.add_argument('--out', type=Path, default=RESULTS / 'cli')
-    parser.add_argument('--vocabulary', type=Path)
+    vocab_args = parser.add_mutually_exclusive_group()
+    vocab_args.add_argument('--vocabulary', type=Path)
+    vocab_args.add_argument('--speciesnet-full', action='store_true', help='Use every native SpeciesNet class')
     parser.add_argument('--classifier', choices=('speciesnet', 'bioclip'))
     parser.add_argument('--cascade', action=argparse.BooleanOptionalAction, default=True)
     parser.add_argument('--sahi', action=argparse.BooleanOptionalAction, default=False)
@@ -34,7 +36,14 @@ def main():
     parser.add_argument('--unknown-threshold', type=float)
     parser.add_argument('--crop-count', type=int)
     args = parser.parse_args()
-    if args.vocabulary:
+    if args.speciesnet_full:
+        if args.pipeline == 'baseline' or args.classifier == 'bioclip':
+            parser.error('--speciesnet-full requires SpeciesNet in the improved or compare pipeline.')
+        try:
+            vocab = active_vocabulary(SPECIESNET_PRESET)
+        except ValueError as error:
+            parser.error(str(error))
+    elif args.vocabulary:
         vocab = active_vocabulary('Custom', args.vocabulary.read_text())
     else:
         vocab = active_vocabulary()
